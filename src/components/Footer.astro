@@ -37,8 +37,8 @@ const link = 'flex min-h-11 items-center hover:underline';
         <h2 class={heading}>Contact</h2>
         <ul>
           <li class="flex min-h-11 items-center">{business.base}</li>
-          <li class="flex min-h-11 items-center">{business.phone}</li>
-          <li class="flex min-h-11 items-center">{business.email}</li>
+          <li><a href={`tel:+1${business.phone.replace(/\D/g, '')}`} class={link}>{business.phone}</a></li>
+          <li><a href={`mailto:${business.email}`} class={link}>{business.email}</a></li>
           <li><a href="/contact/" class="flex min-h-11 items-center gap-2 underline underline-offset-4">Get in Touch <Icon name="arrow" size={18} /></a></li>
         </ul>
       </div>
