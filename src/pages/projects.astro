@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { projects as page } from '../data/content';
+import { toPhoto } from '../data/images';
+import { inquiry } from '../data/site';
+---
+
+<PageLayout title={page.seo.title} description={page.seo.description} cta={false}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Projects' }]}>
+    <p>{page.text}</p>
+    <a slot="actions" href={inquiry.quote} class="btn">{page.button} <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section aria-label="Project references">
+    <div class="wrap section">
+      <ul class="grid gap-10 lg:grid-cols-3 lg:gap-8">
+        {page.items.map((item) => {
+          const photo = toPhoto(item.photo)!;
+          return (
+            <li>
+              <Image src={photo.src} alt={photo.alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 33vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+              <h2 class="h3-caps mt-4 lg:text-[1.75rem]">{item.title}</h2>
+              <p class="mt-1">{item.text}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</PageLayout>

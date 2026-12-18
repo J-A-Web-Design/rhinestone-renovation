@@ -1,25 +1,34 @@
 {
-  "title": "About | BeeTheLotus",
-  "description": "About BeeTheLotus, house cleaning in Edmonton with prices and task lists you can see before you book.",
-  "eyebrow": "About BeeTheLotus",
-  "intro": "",
-  "whoHeading": "Who we clean for",
-  "whoText": "BeeTheLotus tailors cleaning to your home. We clean for homeowners, families, tenants, landlords and busy professionals.",
-  "whoLinks": "Take a look at [our house cleaning services](/services/) and [the areas we clean](/areas/).",
-  "whyHeading": "Why book BeeTheLotus",
-  "reasons": [
-    {
-      "title": "You see the price first",
-      "text": "Choose your service and home size online and see your total."
-    },
-    {
-      "title": "You know what gets done",
-      "text": "Every package has a room by room task list."
-    },
-    {
-      "title": "Vacuum your way",
-      "text": "We can bring a clean vacuum for {vacuumFee}, or you supply your own."
-    }
-  ],
-  "whyFooter": "Have something to ask first? [Send us a message](/contact/)."
+  "seo": {
+    "title": "About | Rhinestone Renovation Services Inc.",
+    "description": "A female-founded renovation and construction support company in Calgary with roots in independent tile setting."
+  },
+  "eyebrow": "About Rhinestone",
+  "heading": "Built on Calgary trade experience",
+  "text": "A female-founded renovation and construction support company with roots in independent tile setting.",
+  "story": {
+    "eyebrow": "Our story",
+    "heading": "An independent trade business, since 2018",
+    "paragraphs": [
+      "We started with tile setting. That work taught us where the details matter: at transitions, at finishes and in the final walkthrough.",
+      "Today we combine hands-on trade and project management experience to help Calgary contractors, developers and property teams coordinate work through to turnover."
+    ],
+    "photo": { "src": "/src/assets/photos/project-planning.jpg", "alt": "A person sketching a building section on a drawing sheet, with a scale ruler beside it." }
+  },
+  "founder": {
+    "eyebrow": "Founder",
+    "name": "[FOUNDER NAME]",
+    "quote": "[Two or three sentences from the founder on why she started Rhinestone.]",
+    "portraitLabel": "Founder portrait",
+    "mission": "Deliver dependable renovation and construction support that protects people and raises site standards.",
+    "vision": "Be the partner Calgary contractors and property teams call first, from construction to handover."
+  },
+  "values": {
+    "heading": "What we stand for",
+    "items": [
+      { "title": "Protect people on site", "text": "Plan work around site safety and keep work areas organized." },
+      { "title": "Check details before handover", "text": "Document what needs attention and recheck items after corrective work." },
+      { "title": "Make room for tradeswomen", "text": "Help create more opportunities for women to enter and grow in the trades." }
+    ]
+  }
 }

@@ -1,103 +1,88 @@
 ---
+import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
-import ServiceCards from '../components/ServiceCards.astro';
-import MeetCleaner from '../components/MeetCleaner.astro';
-import Steps from '../components/Steps.astro';
-import TownCards from '../components/TownCards.astro';
-import Faq from '../components/Faq.astro';
-import BeforeAfter from '../components/BeforeAfter.astro';
-import timeIcon from '../assets/figma/problem-time.svg?url';
-import priceIcon from '../assets/figma/problem-price.svg?url';
-import listIcon from '../assets/figma/problem-list.svg?url';
-import HeroArt from '../components/HeroArt.astro';
-import Cta from '../components/Cta.astro';
-import Reviews from '../components/Reviews.astro';
-import stars from '../assets/figma/stars.svg?url';
-import Rich from '../components/Rich.astro';
-import { homeFaqs } from '../data/faqs';
-import { fill, home } from '../data/content';
-import { REVIEWS_URL, business, towns } from '../data/site';
-import { townList } from '../data/towns';
+import Icon from '../components/Icon.astro';
+import Why from '../components/Why.astro';
+import { home } from '../data/content';
+import { services } from '../data/services';
+import { toPhoto } from '../data/images';
+import { inquiry } from '../data/site';
 
-const title = fill(home.title);
-const description = fill(home.description);
-
-const icons = [timeIcon, priceIcon, listIcon];
-const problems = home.problems.map((item, i) => ({ ...item, icon: icons[i] ?? listIcon }));
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'HouseCleaningService',
-  name: business.name,
-  description,
-  url: Astro.site?.href,
-  telephone: business.phoneHref.replace('tel:', ''),
-  email: business.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Edmonton', addressRegion: 'AB', addressCountry: 'CA' },
-  areaServed: townList.filter((town) => town.published).map((town) => ({ '@type': 'City', name: town.name })),
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '17:00',
-    },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '12:00' },
-  ],
-  sameAs: [business.instagramUrl],
-};
+const { hero, about, services: svc, why } = home;
+const heroPhoto = toPhoto(hero.photo)!;
+const aboutPhoto = toPhoto(about.photo)!;
 ---
 
-<PageLayout title={title} description={description}>
-  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
-
-  <section aria-labelledby="page-title" class="flex flex-col items-center gap-4 bg-cream px-6 py-5 lg:min-h-[clamp(27rem,calc(100svh-12.3125rem),48rem)] lg:flex-row lg:gap-20 lg:py-0 lg:pr-0 lg:pl-20">
-    <div class="flex w-full flex-1 flex-col items-start gap-3 lg:gap-5 lg:py-6">
-      <h1 id="page-title" class="font-bold">{fill(home.eyebrow)}</h1>
-      <p class="font-display text-[2.125rem] leading-[1.1] lg:max-w-[33rem] lg:text-[3.25rem] xl:text-[4.5rem]">{business.tagline}</p>
-      <p class="text-lg">{fill(home.intro)}</p>
-      <Cta variant="hero" onPhones />
-      <p class="flex items-center gap-2.5">
-        <img src={stars} alt={`Rated ${home.rating} out of 5`} width="120" height="24" />
-        <span><strong>{home.rating}</strong> on <a href={REVIEWS_URL} class="underline">Google</a></span>
-      </p>
+<PageLayout title={home.seo.title} description={home.seo.description}>
+  <section class="on-dark bg-maroon text-white">
+    <div class="grid lg:grid-cols-2">
+      <div class="relative overflow-hidden px-4 py-12 sm:px-8 lg:py-[4.5rem] lg:pr-16 lg:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]">
+        <svg class="pointer-events-none absolute bottom-0 left-0 hidden h-[26rem] w-[44rem] text-white opacity-[0.12] lg:block" viewBox="0 0 704 416" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M0 416 L260 80 L420 416 M260 80 L704 200 M420 416 L704 120 M0 330 L420 416 M260 80 L360 0" />
+        </svg>
+        <div class="relative">
+          <h1 class="eyebrow text-rose">{hero.eyebrow}</h1>
+          <p class="display mt-5 lg:text-[4rem]">{hero.heading.split(/(?<=\.)\s+/).map((line) => <span class="block">{line}</span>)}</p>
+          <p class="mt-6 max-w-[32rem] text-[1.25rem] leading-normal">{hero.text}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={inquiry.quote} class="btn">{hero.primaryButton} <Icon name="arrow" /></a>
+            <a href="/services/" class="btn btn-light">{hero.secondaryButton} <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+      <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" class="h-56 w-full object-cover sm:h-80 lg:h-full lg:min-h-[28rem]" />
     </div>
-    <HeroArt />
+    <div class="bg-plum">
+      <ul class="wrap grid gap-3 py-5 text-center font-semibold lg:grid-cols-3 lg:gap-0 lg:py-6">
+        {hero.badges.map((badge) => <li>{badge}</li>)}
+      </ul>
+    </div>
   </section>
 
-  <section aria-labelledby="problems-title" class="flex flex-col gap-8 px-6 pt-7 pb-12 lg:px-20 lg:pt-12 lg:pb-[5.5rem]">
-    <h2 id="problems-title" class="heading">{fill(home.problemsHeading)}</h2>
-    <ul class="grid gap-4 lg:grid-cols-3 lg:gap-5">
-      {problems.map(({ icon, title: name, problem, solution }) => (
-        <li class="card flex flex-col items-start gap-3 rounded-2xl bg-cream p-6">
-          <span class="flex size-11 items-center justify-center rounded-full bg-honey">
-            <img src={icon} alt="" width="24" height="24" />
-          </span>
-          <h3 class="subheading">{name}</h3>
-          <p>{problem}</p>
-          <p class="font-bold"><Rich text={solution} /></p>
-        </li>
-      ))}
-    </ul>
+  <section aria-labelledby="about-title" class="bg-cream">
+    <div class="wrap section grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <Image src={aboutPhoto.src} alt={aboutPhoto.alt} widths={[640, 960, 1200]} sizes="(min-width: 1024px) 55vw, 100vw" class="aspect-[16/10] w-full object-cover max-lg:order-2" />
+      <div>
+        <p class="eyebrow text-crimson">{about.eyebrow}</p>
+        <h2 id="about-title" class="h2 mt-3">{about.heading}</h2>
+        <p class="mt-5 max-w-[34rem]">{about.text}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href="/about/" class="btn">{about.primaryButton} <Icon name="arrow" /></a>
+          <a href="/projects/" class="link flex min-h-11 items-center gap-2">{about.secondaryLink} <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <ServiceCards heading={fill(home.servicesHeading)} class="bg-cream" prices="full">
-    <Cta />
-  </ServiceCards>
-  <MeetCleaner white />
-  <BeforeAfter pairs={['Living room', 'Chair']} bee cream />
-  <Steps bee cards />
-
-  <Reviews cream>
-    <Cta label="Book your clean" />
-  </Reviews>
-
-  <section aria-labelledby="areas-title" class="flex flex-col items-start gap-6 px-6 py-12 lg:p-20">
-    <h2 id="areas-title" class="heading">{fill(home.areasHeading)}</h2>
-    <p class="text-lg"><Rich text={home.areasText} /></p>
-    <div class="w-full"><TownCards names={towns.slice(0, 3)} tall /></div>
-    <a href="/areas/" class="button self-center bg-ink text-white">{fill(home.areasButton)}</a>
+  <section aria-labelledby="services-title">
+    <div class="wrap section">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="eyebrow text-crimson">{svc.eyebrow}</p>
+          <h2 id="services-title" class="h2 mt-3">{svc.heading}</h2>
+        </div>
+        <p class="max-w-[22rem]">{svc.text}</p>
+      </div>
+      <ul class="mt-8 grid border-y border-rule lg:grid-cols-4 lg:divide-x lg:divide-rule">
+        {services.map((service) => (
+          <li class="flex flex-col gap-3 border-b border-rule py-6 last:border-b-0 lg:border-b-0 lg:px-6 lg:first:pl-0 lg:last:pr-0">
+            <h3 class="h3-caps">{service.shortName}</h3>
+            <p class="flex-1">{service.summary}</p>
+            <a href={service.href} class="link flex min-h-11 items-center">{service.status === 'upcoming' ? 'See service status' : 'View service scope'}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
-  <Faq heading={fill(home.faqHeading)} items={homeFaqs} markup />
+  <section aria-labelledby="why-title" class="bg-cream">
+    <div class="wrap section grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="eyebrow text-crimson">{why.eyebrow}</p>
+        <h2 id="why-title" class="h2 mt-3">{why.heading}</h2>
+        <p class="mt-5 max-w-[24rem]">{why.text}</p>
+      </div>
+      <Why />
+    </div>
+  </section>
 </PageLayout>

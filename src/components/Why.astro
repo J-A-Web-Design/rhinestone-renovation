@@ -1,0 +1,11 @@
+---
+import { shared } from '../data/content';
+---
+<div class="divide-y divide-rule">
+  {shared.why.points.map((point) => (
+    <div class="py-6 first:pt-0 last:pb-0">
+      <h3 class="h3">{point.title}</h3>
+      <p class="mt-2 max-w-[38rem]">{point.text}</p>
+    </div>
+  ))}
+</div>

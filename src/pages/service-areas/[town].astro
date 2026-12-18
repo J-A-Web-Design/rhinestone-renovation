@@ -1,0 +1,90 @@
+---
+// One template for every town page, fed by src/content/towns/*.json and src/content/townTemplate.json
+import { Image } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import Why from '../../components/Why.astro';
+import Icon from '../../components/Icon.astro';
+import { townList, townBySlug, type Town } from '../../data/towns';
+import { services } from '../../data/services';
+import { townTemplate as t, shared, fill } from '../../data/content';
+import { toPhoto } from '../../data/images';
+import { inquiry } from '../../data/site';
+
+export function getStaticPaths() {
+  return townList.map((town) => ({ params: { town: town.slug }, props: { entry: town } }));
+}
+
+interface Props {
+  entry: Town;
+}
+const { entry } = Astro.props;
+const say = (line: string) => fill(line, { town: entry.name });
+const nearby = entry.nearby.map((slug) => townBySlug(slug)).filter((town): town is Town => Boolean(town));
+const faqs = [
+  ...t.faqs.slice(0, 1),
+  shared.quoteFaq,
+  ...t.faqs.slice(1),
+].map((item) => ({ question: say(item.question), answer: say(item.answer) }));
+const photo = toPhoto(t.workPhoto)!;
+---
+
+<PageLayout title={say(t.seo.title)} description={say(t.seo.description)} ctaHeading={say(t.cta.heading)}>
+  <PageHero eyebrow={entry.name} heading={say(t.heading)} crumbs={[{ label: 'Service areas', href: '/service-areas/' }, { label: entry.name }]}>
+    <p>{say(entry.intro || t.intro)}</p>
+    <p class="mt-4 text-[1.125rem]">{say(entry.localDetail || t.localDetail)}</p>
+    <a slot="actions" href={inquiry.quoteIn(entry.name)} class="btn">{say(t.button)} <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section aria-labelledby="do-title">
+    <div class="wrap section">
+      <h2 id="do-title" class="h2">{say(t.servicesHeading)}</h2>
+      <ul class="mt-6 border-b border-rule">
+        {services.map((service) => (
+          <li class="grid gap-2 border-t border-rule py-5 lg:grid-cols-[2fr_3fr] lg:gap-8">
+            <h3 class="h3-caps">{service.name}</h3>
+            <div>
+              <p>{service.townLine}</p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {service.status === 'upcoming' && <span class="badge mt-2">Status: Upcoming</span>}
+                <a href={service.href} class="link flex min-h-11 items-center">View service details</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="bg-cream">
+    <div class="wrap section grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <h2 id="why-title" class="h2 max-w-[28rem]">{say(t.whyHeading)}</h2>
+      <Why />
+    </div>
+  </section>
+
+  <section aria-labelledby="work-title">
+    <div class="wrap section">
+      <h2 id="work-title" class="h2">{say(t.workHeading)}</h2>
+      <figure class="mt-6 max-w-[32rem]">
+        <div class="relative">
+          <Image src={photo.src} alt={photo.alt} widths={[480, 720]} sizes="(min-width: 1024px) 32rem, 100vw" class="aspect-[4/3] w-full object-cover" />
+          <span class="absolute bottom-4 left-4 bg-plum px-3 py-1.5 font-semibold text-white">{t.conceptLabel}</span>
+        </div>
+        <figcaption class="h3 mt-4">{say(t.workCaption)}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="nearby-title" class="border-t border-rule">
+    <div class="wrap section">
+      <h2 id="nearby-title" class="h2">{t.nearbyHeading}</h2>
+      <ul class="mt-6 flex flex-wrap gap-x-6">
+        {nearby.map((town) => <li><a href={town.href} class="link flex min-h-11 items-center">{town.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+</PageLayout>

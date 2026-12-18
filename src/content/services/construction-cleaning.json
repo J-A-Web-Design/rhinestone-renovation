@@ -1,0 +1,23 @@
+{
+  "name": "Construction cleaning",
+  "shortName": "Construction cleaning",
+  "order": 2,
+  "status": "available",
+  "summary": "Final cleaning and turnover support for spaces ready to hand back to owners or occupants.",
+  "townLine": "Final cleaning and turnover support.",
+  "heroText": "Final cleaning and turnover support for spaces ready to hand back to owners or occupants in Greater Calgary.",
+  "included": [
+    "Post-construction detail cleaning",
+    "Dust and residue removal from finishes",
+    "Cleaning ahead of walkthroughs and turnover"
+  ],
+  "includedNote": "",
+  "who": [
+    "General and prime contractors",
+    "Residential and commercial developers",
+    "Property managers and real estate professionals",
+    "Homeowners and business owners"
+  ],
+  "faqs": [],
+  "seoDescription": "Post-construction detail cleaning and turnover support in Greater Calgary."
+}

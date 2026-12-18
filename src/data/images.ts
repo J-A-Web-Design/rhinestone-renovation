@@ -1,4 +1,4 @@
-// The images uploaded through /keystatic. A spot with no upload keeps its placeholder.
+// Photos picked in /keystatic live in src/assets/photos. The JSON stores their path.
 import type { ImageMetadata } from 'astro';
 
 export interface Photo {
@@ -6,11 +6,7 @@ export interface Photo {
   alt: string;
 }
 
-type Entry = { src?: string | null; alt?: string };
-
-const saved = import.meta.glob<Record<string, any>>('../content/images.json', { eager: true, import: 'default' });
-const files = import.meta.glob<ImageMetadata>('/src/assets/uploads/**/*.{jpg,jpeg,png,webp,avif,gif,svg}', { eager: true, import: 'default' });
-const data = Object.values(saved)[0] ?? {};
+const files = import.meta.glob<ImageMetadata>('/src/assets/photos/**/*.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default' });
 
 /** The imported image behind a path saved by the editor */
 export function imageFile(path: string): ImageMetadata {
@@ -19,11 +15,7 @@ export function imageFile(path: string): ImageMetadata {
   return file;
 }
 
-/** photo('hero'), or photo('beforeAfter', 'chairBefore') */
-export function photo(slot: string, inner?: string): Photo | undefined {
-  const entry: Entry | undefined = inner ? data[slot]?.[inner] : data[slot];
-  if (!entry?.src) return undefined;
-  const src = files[entry.src];
-  if (!src) throw new Error(`Image "${entry.src}" is listed in src/content/images.json but the file is missing`);
-  return { src, alt: entry.alt?.trim() ?? '' };
+/** Turns { src, alt } from a content file into a photo, or nothing when no image is set */
+export function toPhoto(entry?: { src?: string | null; alt?: string } | null): Photo | undefined {
+  return entry?.src ? { src: imageFile(entry.src), alt: entry.alt?.trim() ?? '' } : undefined;
 }

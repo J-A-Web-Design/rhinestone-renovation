@@ -1,16 +1,12 @@
 {
   "name": "Calgary",
-  "cityOption": "Calgary",
-  "heading": "House cleaning in Calgary",
-  "intro": "Choose your clean, pick Calgary under City and see your total before you pay.",
-  "text": "BeeTheLotus is based in Edmonton and also cleans homes in Calgary. We clean houses near the Bow River and in newer communities. You choose your clean and see your total before you pay.",
-  "description": "BeeTheLotus is based in Edmonton and also cleans homes in Calgary. Choose your clean online and see your total before you pay.",
+  "order": 1,
+  "intro": "We are based in Calgary. We support contractors, developers, property managers and owners across the city with renovations, construction cleaning and deficiency closeout.",
+  "localDetail": "",
   "nearby": [
-    "airdrie"
-  ],
-  "published": true,
-  "photo": {},
-  "cityPhoto": "/src/assets/uploads/towns/calgary-station.webp",
-  "cityPhotoAlt": "Stone railway station with red trim and a Calgary sign on a sunny day",
-  "cityPhotoCredit": ""
+    "airdrie",
+    "cochrane",
+    "chestermere",
+    "okotoks"
+  ]
 }

@@ -1,16 +1,11 @@
 {
   "name": "Airdrie",
-  "cityOption": "Surrounding area",
-  "heading": "Cleaning in Airdrie",
-  "intro": "Empty house in Airdrie? We clean inside it from walls to vents, ready for handover or move-in day.",
-  "text": "BeeTheLotus is based in Edmonton and also cleans homes in Airdrie. Airdrie is a fast-growing city north of Calgary. A Move In/Out clean covers walls, vents and behind appliances.",
-  "description": "BeeTheLotus is based in Edmonton and also cleans homes in Airdrie. A Move In/Out clean covers walls, vents and behind appliances.",
+  "order": 2,
+  "intro": "",
+  "localDetail": "",
   "nearby": [
-    "calgary"
-  ],
-  "published": true,
-  "photo": {},
-  "cityPhoto": null,
-  "cityPhotoAlt": "",
-  "cityPhotoCredit": ""
+    "calgary",
+    "cochrane",
+    "chestermere"
+  ]
 }

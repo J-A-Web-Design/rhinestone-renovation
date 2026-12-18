@@ -3,7 +3,6 @@
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Cta from '../components/Cta.astro';
-import StickyBar from '../components/StickyBar.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
@@ -11,20 +10,17 @@ interface Props {
   description: string;
   noindex?: boolean;
   cta?: boolean;
-  // The call and quote bar on phones. The booking page has its own.
-  bar?: boolean;
+  ctaHeading?: string;
 }
 
-const { cta = true, bar = true, ...meta } = Astro.props;
+const { cta = true, ctaHeading, ...meta } = Astro.props;
 ---
 
 <BaseLayout {...meta}>
-  <slot name="head" slot="head" />
   <Header />
   <main id="main">
     <slot />
-    {cta && <Cta variant="closing" />}
+    {cta && <Cta heading={ctaHeading} />}
   </main>
   <Footer />
-  {bar && <StickyBar />}
 </BaseLayout>

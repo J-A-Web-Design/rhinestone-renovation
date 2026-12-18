@@ -1,0 +1,11 @@
+{
+  "name": "Chestermere",
+  "order": 4,
+  "intro": "",
+  "localDetail": "",
+  "nearby": [
+    "calgary",
+    "airdrie",
+    "strathmore"
+  ]
+}

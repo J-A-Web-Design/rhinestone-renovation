@@ -1,13 +1,9 @@
 {
-  "name": "BeeTheLotus",
-  "tagline": "Find happiness in a clean home",
-  "phone": "(780) 860-0158",
-  "email": "beethelotus.xo@gmail.com",
-  "instagramHandle": "@bee.the.lotus",
-  "instagramUrl": "https://instagram.com/bee.the.lotus",
-  "base": "Edmonton, AB",
-  "hours": "Monday to Friday 9 am to 5 pm, Saturday 9 am to 12 pm",
-  "closed": "Closed Sunday",
-  "reviewsUrl": "https://share.google/sVXlxL0dktsAQWaQk",
-  "ehsUrl": "https://www.yeghomeservices.ca/directory/beethelotus-residential-cleaning-services-edmonton/"
+  "name": "Rhinestone Renovation Services Inc.",
+  "shortName": "Rhinestone",
+  "base": "Calgary, Alberta",
+  "phone": "[PHONE NUMBER]",
+  "email": "[EMAIL ADDRESS]",
+  "footerBlurb": "Renovation and construction support in Greater Calgary.",
+  "serviceArea": "Calgary and surrounding communities"
 }

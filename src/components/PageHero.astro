@@ -1,40 +1,25 @@
 ---
-import BeeDoodle from './BeeDoodle.astro';
+// Maroon page opener. The eyebrow is the page's only h1. The large text below it is a paragraph.
 import Breadcrumbs from './Breadcrumbs.astro';
-import Cta from './Cta.astro';
-import PhotoSlot from './PhotoSlot.astro';
-import type { Photo } from '../data/images';
 
 interface Props {
   eyebrow: string;
   heading: string;
-  intro?: string;
-  book?: boolean;
-  bee?: boolean;
-  // Sits to the right of the text, and above it on phones
-  photo?: Photo;
-  // Holds that space until there is a photo
-  photoLabel?: string;
+  crumbs: { label: string; href?: string }[];
 }
-
-const { eyebrow, heading, intro, book = false, bee = true, photo, photoLabel } = Astro.props;
-const split = Boolean(photo || photoLabel);
+const { eyebrow, heading, crumbs } = Astro.props;
 ---
 
-<section aria-labelledby="page-title" class:list={['relative flex flex-col bg-cream px-6 lg:px-20', split ? 'gap-6 pt-6 pb-12 lg:flex-row lg:items-center lg:gap-10' : 'py-12', book ? 'lg:py-[5.5rem]' : 'lg:py-20']}>
-  {bee && !split && <BeeDoodle class={`right-[5.625rem] hidden w-[13.5rem] lg:block ${book ? 'top-2' : 'top-0'}`} />}
-  <div class:list={['flex w-full min-w-0 flex-col items-start lg:flex-1', book ? 'gap-5' : 'gap-4']}>
-    <Breadcrumbs />
-    <h1 id="page-title" class="font-bold">{eyebrow}</h1>
-    <p class="font-display text-[2.5rem] leading-[1.12] lg:text-[3.75rem]">{heading}</p>
-    {(intro || Astro.slots.has('default')) && <p class="text-lg"><slot>{intro}</slot></p>}
-    {book && <Cta variant="buttons" />}
-    <slot name="actions" />
+<section class="on-dark bg-maroon text-white">
+  <div class="wrap pt-2 pb-12 lg:pb-16">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="eyebrow mt-4 text-rose lg:mt-8">{eyebrow}</h1>
+    <p class="display mt-4 max-w-[62rem]">{heading}</p>
+    <div class="mt-5 max-w-[40rem] text-[1.25rem] leading-normal">
+      <slot />
+    </div>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <slot name="actions" />
+    </div>
   </div>
-  {split && (
-    <Fragment>
-      {bee && <BeeDoodle class="top-1 left-[31%] hidden w-[9rem] xl:block" />}
-      <PhotoSlot label={photoLabel ?? eyebrow} photo={photo} eager class="h-[13.75rem] max-lg:order-first lg:h-[26.25rem] lg:w-[46.5%] lg:max-w-[32.5rem] lg:flex-none" />
-    </Fragment>
-  )}
 </section>

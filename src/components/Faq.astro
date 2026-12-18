@@ -1,41 +1,22 @@
 ---
-import down from '../assets/figma/chevron-down.svg?url';
-import up from '../assets/figma/chevron-up.svg?url';
+import { shared } from '../data/content';
 
 interface Props {
-  heading: string;
   items: { question: string; answer: string }[];
-  // Adds FAQPage data for search engines and AI tools
-  markup?: boolean;
 }
-
-const { heading, items, markup = false } = Astro.props;
-// Splits into [text, linkText, href, text, ...]
-const parts = (answer: string) => answer.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
-// Answers still waiting on the client stay out of the data
-const answered = items
-  .map((item) => ({ ...item, text: item.answer.replace(/\[([^\]]+)\]\(\/[^)]*\)/g, '$1') }))
-  .filter((item) => !item.text.includes('['));
-const faqPage = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: answered.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.text } })),
-};
+const { items } = Astro.props;
 ---
 
-{markup && <script type="application/ld+json" is:inline set:html={JSON.stringify(faqPage)} />}
-<section id="faq" aria-labelledby="faq-title" class="bg-cream px-5 py-8 lg:px-20 lg:py-12">
-  <div class="mx-auto flex max-w-[52.5rem] flex-col gap-2">
-    <h2 id="faq-title" class="text-center font-display text-[1.625rem] leading-[1.12] lg:text-[2rem]">{heading}</h2>
-    {items.map((item) => (
-      <details class="card group rounded-[0.625rem] bg-white">
-        <summary class="faq-question rounded-[0.625rem] flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold group-open:pb-1.5 [&::-webkit-details-marker]:hidden">
-          {item.question}
-          <img src={down} alt="" width="16" height="16" class="group-open:hidden" />
-          <img src={up} alt="" width="16" height="16" class="hidden group-open:block" />
-        </summary>
-        <p class="px-4 pb-3 text-[15px]">{parts(item.answer).map((part, i, all) => (i % 3 === 0 ? part : i % 3 === 1 ? <a href={all[i + 1]} class="link">{part}</a> : null))}</p>
-      </details>
-    ))}
+<section aria-labelledby="faq-title" class="border-t border-rule">
+  <div class="wrap section">
+    <h2 id="faq-title" class="h2">{shared.faqHeading}</h2>
+    <dl class="mt-8 max-w-[52rem]">
+      {items.map((item) => (
+        <div class="border-b border-rule py-5 first:pt-0 last:border-b-0">
+          <dt class="font-bold">{item.question}</dt>
+          <dd class="mt-1">{item.answer}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

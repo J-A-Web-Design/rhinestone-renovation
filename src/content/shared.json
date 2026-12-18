@@ -1,25 +1,34 @@
 {
-  "stepsHeading": "How booking works",
-  "steps": [
-    {
-      "title": "Choose your clean",
-      "text": "Pick a service and home size. Your total updates as you add extras."
-    },
-    {
-      "title": "Pay online",
-      "text": "Check your quote and pay securely before booking."
-    },
-    {
-      "title": "Pick your time",
-      "text": "Choose the date and time that suit you."
-    }
-  ],
-  "closingHeading": "Ready for a clean home?",
-  "closingText": "Get your price online in a few taps, whether you want a one-time deep clean or regular upkeep.",
-  "meetHeading": "Meet the person behind BeeTheLotus",
-  "meetText": "",
-  "priceFootnote": "Prices in CAD, before GST. A {vacuumFee} vacuum charge applies unless you supply one.",
-  "addOnsFootnote": "Prices in CAD, before GST.",
-  "vacuumText": "We can bring a clean vacuum for {vacuumFee}, or you supply your own.",
-  "notIncluded": "Chandeliers, fragile items, biohazards, infestation, paint removal, mold and mildew, exterior windows, heavy items, hard-to-reach areas and balconies."
+  "cta": {
+    "heading": "Bring us into your next project",
+    "text": "Tell us what needs doing, where the site is and when you need the work done.",
+    "button": "Partner With Us"
+  },
+  "why": {
+    "points": [
+      { "title": "Trade experience shapes the scope", "text": "Our tile-setting roots inform how we plan finish work, from where materials meet to what gets checked in the final walkthrough." },
+      { "title": "Deficiencies tracked by location", "text": "Walkthrough notes and photos show what needs attention and where. Rechecks confirm which items are ready to close." },
+      { "title": "Final cleaning timed for handover", "text": "We coordinate post-construction cleaning around final walkthroughs and turnover so spaces are ready for owners or occupants." }
+    ]
+  },
+  "quoteFaq": {
+    "question": "What do I include in a quote request?",
+    "answer": "Your site location, expected dates and the work you need quoted. For bids, include the submission deadline."
+  },
+  "faqHeading": "Frequently asked questions",
+  "steps": {
+    "heading": "How it works",
+    "items": [
+      { "title": "Share the scope", "text": "Tell us the site location, dates and the work you need." },
+      { "title": "Get a quote", "text": "" },
+      { "title": "Work through to handover", "text": "" }
+    ],
+    "note": "[Brooke to confirm steps]"
+  },
+  "whoWeWorkWith": [
+    "General and prime contractors",
+    "Residential and commercial developers",
+    "Property managers and real estate professionals",
+    "Homeowners and business owners"
+  ]
 }

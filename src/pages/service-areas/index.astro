@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { areasPage as page } from '../../data/content';
+import { townList } from '../../data/towns';
+---
+
+<PageLayout title={page.seo.title} description={page.seo.description}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Service areas' }]}>
+    <p>{page.text}</p>
+  </PageHero>
+
+  <section aria-label="Towns we serve">
+    <div class="wrap section">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {townList.map((town) => (
+          <li class="border border-rule bg-cream p-6 lg:px-7 lg:py-8">
+            <h2 class="h3-caps lg:text-[2rem]">{town.name}</h2>
+            <a href={town.href} class="link mt-3 flex min-h-11 items-center">View {town.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</PageLayout>

@@ -1,9 +1,9 @@
 {
-  "title": "Areas We Clean | BeeTheLotus",
-  "description": "BeeTheLotus is based in Edmonton and cleans homes in surrounding towns and Calgary.",
+  "seo": {
+    "title": "Service areas | Rhinestone Renovation Services Inc.",
+    "description": "We work in Calgary, Airdrie, Cochrane, Chestermere, Okotoks, High River, Strathmore and Canmore."
+  },
   "eyebrow": "Service areas",
-  "heading": "Where we clean",
-  "intro": "BeeTheLotus is based in Edmonton. We clean homes in nearby towns and Calgary.",
-  "townsHeading": "Find your town",
-  "footer": "Not sure we reach you? [Ask us about your address](/contact/)."
+  "heading": "Serving Greater Calgary",
+  "text": "We work in Calgary and nearby towns."
 }

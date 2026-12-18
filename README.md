@@ -1,23 +1,27 @@
-# BeeTheLotus
+# Rhinestone Renovation Services Inc.
 
-Website for BeeTheLotus house cleaning, built with Astro and Tailwind from the Figma file
-https://www.figma.com/design/wrw0LtkQaQKNHIStJTmJSv. Quotes and booking are on the `/book/` page.
+Website for Rhinestone Renovation Services Inc. (Calgary, Alberta), built with Astro, Tailwind 4 and Keystatic from the Figma designs.
+
+## Run it
 
 ```
 pnpm install
-pnpm dev
-pnpm build
+pnpm dev       # site at http://localhost:4321, editor at /keystatic
+pnpm build     # static build in dist/
 ```
 
-- Contact details, towns and links: `src/data/site.ts`
-- Service pages, task lists and add-on prices: `src/data/services.ts`
-- Quote prices and settings: `src/data/quote.ts`. Set `PUBLIC_STRIPE_LINK` and `PUBLIC_WEB3FORMS_KEY` in Netlify, and in `.env` locally (see `.env.example`). Use a Stripe test-mode link locally.
-- Page text, questions, prices and business details: edit them in /keystatic (saved as `src/content/*.json`, read through `src/data/content.ts`)
-- Colours and shared styles: `src/styles/global.css`
-- Contact form: Netlify Forms. Turn on form detection and email notifications in the Netlify dashboard.
+## Where things are
 
-## Before launch
+- Words for every page: `src/content/*.json`, edited in `/keystatic`.
+- Service pages: one template, `src/pages/services/[service].astro`, fed by `src/content/services/`.
+- Town pages: one template, `src/pages/service-areas/[town].astro`, fed by `src/content/towns/` and `src/content/townTemplate.json` (use `{town}` in shared text).
+- Colours: CSS variables at the top of `src/styles/global.css`.
+- Fonts (Oswald and Source Sans 3, self-hosted) and their licences: `src/assets/fonts/`.
+- Photos: `src/assets/photos/`. Logo gem: `src/assets/brand/`.
 
-Text in [square brackets] is a placeholder carried over from the design. Find it with `grep -rn "\[[A-Z]" src`.
-Also still needed: logo, bee mascot, owner photo, town photos, page photos and before and after pairs.
-Photo slots use `src/components/PhotoSlot.astro`; replace each with a real image.
+## Still open
+
+- Text in [square brackets] is waiting on the client. Search the site for `[` to find it.
+- The contact form is a preview. It sends and stores nothing. See the TODO in `src/pages/contact.astro`.
+- Keystatic saves locally only. Set up Keystatic Cloud before the first deploy (TODO in `keystatic.config.ts`).
+- Not deployed or pushed.

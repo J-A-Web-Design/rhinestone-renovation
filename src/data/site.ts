@@ -1,24 +1,35 @@
-// Contact details and links. Edit them in /keystatic under "Business details".
+// Business details. Edit them in /keystatic under "Business details".
 import settings from '../content/settings.json';
-
-export const BOOKING_URL = '/book/';
-export const REVIEWS_URL = settings.reviewsUrl;
-export const EHS_URL = settings.ehsUrl;
 
 export const business = {
   name: settings.name,
-  tagline: settings.tagline,
-  phone: settings.phone,
-  phoneHref: `tel:+1${settings.phone.replace(/\D/g, '')}`,
-  email: settings.email,
-  instagramHandle: settings.instagramHandle,
-  instagramUrl: settings.instagramUrl,
+  shortName: settings.shortName,
   base: settings.base,
-  hours: settings.hours,
-  closed: settings.closed,
+  phone: settings.phone,
+  email: settings.email,
+  footerBlurb: settings.footerBlurb,
+  serviceArea: settings.serviceArea,
 };
 
-export const towns = [
-  'Edmonton', 'Sherwood Park', 'St. Albert', 'Spruce Grove', 'Stony Plain', 'Leduc', 'Devon',
-  'Beaumont', 'Morinville', 'Fort Saskatchewan', 'Gibbons', 'Ardrossan', 'Calgary', 'Airdrie',
+// Inquiry links. The contact page reads ?type= and ?town= to preselect the form.
+export const inquiry = {
+  quote: '/contact/?type=quote',
+  bid: '/contact/?type=bid',
+  partner: '/contact/?type=partnership',
+  quoteIn: (town: string) => `/contact/?type=quote&town=${encodeURIComponent(town)}`,
+};
+
+export const inquiryTypes = [
+  { value: 'general', label: 'General inquiry' },
+  { value: 'quote', label: 'Quote request' },
+  { value: 'bid', label: 'Bid invitation' },
+  { value: 'partnership', label: 'Partnership inquiry' },
+];
+
+export const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/contact/', label: 'Contact' },
 ];

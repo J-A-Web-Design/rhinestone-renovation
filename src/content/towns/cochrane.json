@@ -1,0 +1,11 @@
+{
+  "name": "Cochrane",
+  "order": 3,
+  "intro": "",
+  "localDetail": "",
+  "nearby": [
+    "calgary",
+    "airdrie",
+    "canmore"
+  ]
+}

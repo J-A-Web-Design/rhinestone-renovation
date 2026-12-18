@@ -1,8 +1,10 @@
 {
-  "title": "House Cleaning Services | BeeTheLotus",
-  "description": "Six house cleaning services, including standard, deep and move in/out. See your total online before you pay.",
-  "eyebrow": "House cleaning services",
-  "heading": "Pick the clean your home needs",
-  "intro": "BeeTheLotus offers six cleaning services in Edmonton. You see your total online before you pay.",
-  "cardsHeading": "Our cleaning services"
+  "seo": {
+    "title": "Services | Rhinestone Renovation Services Inc.",
+    "description": "Home and business renovations, construction cleaning and quality control in Greater Calgary. Health and safety consulting is planned."
+  },
+  "eyebrow": "Services",
+  "heading": "Renovation work and site support",
+  "text": "Choose a specific scope or talk to us about coordinating work through to handover in Greater Calgary.",
+  "button": "Request a Quote"
 }

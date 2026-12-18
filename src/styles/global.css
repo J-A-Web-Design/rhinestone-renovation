@@ -1,126 +1,70 @@
 @import "tailwindcss";
 
+/* Colours sampled from the Rhinestone designs. Light mode only. */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ink: #121212;
-  --color-honey: #ffc62a;
-  --color-honey-deep: #eeb100;
-  --color-ink-soft: #383838;
-  --color-cream: #fff7e0;
-  --color-sand: #ede3c4;
-  --color-field: #8a8a8a;
-  --color-rule: #3a3a3a;
-  --color-mute: #bdbdbd;
+  --color-maroon: #651d3c;
+  --color-crimson: #ad1f4a;
+  --color-crimson-deep: #8e1840;
+  --color-plum: #2e1f2e;
+  --color-cream: #f5f1e6;
+  --color-rose: #eba9bf;
+  --color-rule: #d8d2c8;
+  --color-rule-dark: #5b4759;
+  --color-field: #7a6678;
 }
 
 @theme inline {
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-body: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), sans-serif;
+  --font-body: var(--font-source-sans), sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  /* Keeps in-page links clear of the sticky header */
-  html { scroll-padding-top: 5.5rem; }
-  body { @apply bg-white font-body text-base leading-[1.45] text-ink antialiased; }
-  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
+  html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  /* 18px base for all body copy, lists, navigation, form fields and buttons */
+  body { @apply bg-white font-body text-[1.125rem] leading-[1.55] text-plum antialiased; }
+  h1, h2, h3, h4, h5, h6, .display, .h2, .h3, .h3-caps { text-wrap: balance; }
+  p, li, dd, dt, label, figcaption, summary { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-crimson); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-white); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
+  .wrap { @apply mx-auto w-full max-w-[90rem] px-4 sm:px-8 lg:px-16; }
+  .section { @apply py-12 lg:py-[5.5rem]; }
+
+  /* Eyebrows are text only and may be smaller than the base size */
+  .eyebrow { @apply font-body text-[0.8125rem] font-bold uppercase tracking-[0.16em]; }
+
+  .display { @apply font-display text-[2.75rem] font-semibold uppercase leading-[1.1] sm:text-6xl lg:text-[5rem]; }
+  .h2 { @apply font-display text-4xl font-semibold uppercase leading-[1.1] lg:text-[2.75rem]; }
+  .h3-caps { @apply font-display text-[1.5rem] font-semibold uppercase leading-[1.2]; }
+  .h3 { @apply font-display text-[1.5rem] font-medium leading-[1.2]; }
+
+  /* Solid buttons only */
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 bg-crimson px-6 py-3 text-center font-semibold text-white; }
+  .btn:hover { background-color: var(--color-crimson-deep); }
+  .btn-light { @apply bg-white text-maroon; }
+  .btn-light:hover { background-color: var(--color-cream); }
+
+  .link { @apply font-semibold text-crimson underline underline-offset-4 decoration-1; }
+  .link:hover { @apply decoration-2; }
+  .link-light { @apply underline underline-offset-4 decoration-1; }
+  .link-light:hover { @apply decoration-2; }
+
+  .badge { @apply inline-flex items-center bg-plum px-3 py-1.5 font-semibold text-white; }
+
   .mobile-menu {
-    @apply fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-4/5 max-w-xs border-l border-rule bg-ink p-0 text-white;
+    @apply fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-4/5 max-w-sm border-0 bg-plum p-0 text-white;
     translate: 100% 0;
   }
   .mobile-menu[open] { translate: 0 0; }
-  .mobile-menu::backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: blur(8px); }
+  .mobile-menu::backdrop { background: rgb(46 31 46 / 0.7); }
   html:has(.mobile-menu[open]) { overflow: hidden; }
-
   @media (prefers-reduced-motion: no-preference) {
     .mobile-menu { transition: translate 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
-    .mobile-menu[open] { transition-duration: 0.25s; }
-    @starting-style {
-      .mobile-menu[open] { translate: 100% 0; }
-    }
+    @starting-style { .mobile-menu[open] { translate: 100% 0; } }
   }
-
-  /* Fraunces is only loaded in SemiBold, as in the design */
-  .font-display { font-weight: 600; }
-
-  /* Every card: the yellow edge and a soft lift. Linked cards deepen the lift on hover. */
-  .card, .card-link { border: 1.5px solid var(--color-honey); box-shadow: 0 2px 12px rgb(18 18 18 / 0.08); }
-
-  /* Links inside body copy */
-  .link { @apply underline underline-offset-2 decoration-1 hover:decoration-2; }
-
-  /* Phone call and quote bar. The footer has matching bottom padding so it is never covered. */
-  .sticky-bar {
-    @apply fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-sand bg-white px-4 pt-3;
-    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
-  }
-  .sticky-bar[hidden] { display: none; }
-  body:has(:is(input, textarea):focus) .sticky-bar { display: none; }
-  @media (width < 48rem) {
-    html { scroll-padding-bottom: 5.5rem; }
-  }
-
-  /* Total and "View quote" bar on the booking page, with room left for it under the footer */
-  .quote-bar {
-    @apply fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-sand bg-white px-6 pt-3;
-    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
-  }
-  @media (width < 64rem) {
-    html:has(.quote-bar) { scroll-padding-bottom: 6rem; }
-    body:has(.quote-bar) footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
-  }
-
-  .section { @apply px-6 py-12 lg:px-20 lg:py-[5.5rem]; }
-  .section-tight { @apply px-6 py-8 lg:px-20 lg:py-14; }
-  .heading { @apply font-display font-semibold text-[2rem] leading-[1.12] lg:text-[2.75rem]; }
-  .subheading { @apply font-display font-semibold text-2xl leading-[1.12]; }
-  .button { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-lg px-7 py-3.5 text-center font-bold; }
-}
-
-/* Hover, focus and tap states. Outside the layers so they win over the background utilities.
-   Hover only applies on devices that can hover, so a tap on a phone does not leave it stuck. */
-.button, .card-link, .faq-question { -webkit-tap-highlight-color: transparent; }
-
-@media (hover: hover) {
-  .button.bg-honey:hover { background-color: var(--color-honey-deep); }
-  .button.bg-ink:hover { background-color: var(--color-ink-soft); }
-  .button.bg-white:hover { background-color: var(--color-cream); }
-  .card-link:hover { box-shadow: 0 6px 18px rgb(18 18 18 / 0.14); }
-  .faq-question:hover { background-color: rgb(255 198 42 / 0.18); }
-}
-
-/* Keyboard focus. The default ring takes the text colour, which can vanish against the page */
-.button:focus-visible, .card-link:focus-visible { outline-color: var(--color-ink); }
-header .button:focus-visible, .mobile-menu .button:focus-visible { outline-color: var(--color-honey); }
-.card-link:focus-visible { box-shadow: 0 6px 18px rgb(18 18 18 / 0.14); }
-
-.button.bg-honey:active { background-color: var(--color-honey-deep); }
-.button.bg-ink:active { background-color: var(--color-ink-soft); }
-.button.bg-white:active { background-color: var(--color-cream); }
-.faq-question:active { background-color: rgb(255 198 42 / 0.3); }
-.card-link:active { box-shadow: 0 2px 8px rgb(18 18 18 / 0.18); }
-
-/* Movement and easing only for people who have not asked for reduced motion */
-@media (prefers-reduced-motion: no-preference) {
-  .button, .faq-question { transition: background-color 0.15s ease, translate 0.15s ease; }
-  .card-link { transition: box-shadow 0.2s ease, translate 0.2s ease, scale 0.1s ease; }
-  .button:active { translate: 0 1px; }
-  @media (hover: hover) {
-    .card-link:hover { translate: 0 -2px; }
-  }
-  .card-link:active { scale: 0.99; }
-}
-
-/* On phones the photo leads and the hero below it is white, as in the design */
-@media (width < 64rem) {
-  .photo-first { display: flex; flex-direction: column; }
-  .photo-first > div { order: -1; }
-  .photo-first > section { background-color: var(--color-white); padding-top: 0.5rem; }
 }

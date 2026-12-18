@@ -1,0 +1,15 @@
+{
+  "seo": {
+    "title": "Projects | Rhinestone Renovation Services Inc.",
+    "description": "Stock photography illustrating Rhinestone service scopes. It does not show completed Rhinestone projects."
+  },
+  "eyebrow": "Projects",
+  "heading": "A closer look at the work",
+  "text": "This preview uses stock photography to illustrate service scopes. It does not represent completed Rhinestone projects.",
+  "button": "Request a Quote",
+  "items": [
+    { "title": "Interior finishes", "text": "A visual reference for working with tile, flooring and millwork in existing spaces.", "photo": { "src": "/src/assets/photos/interior-finishes.jpg", "alt": "Open-plan dining area with a black table, grey chairs and a staircase beside a tiled concrete-look wall." } },
+    { "title": "Turnover-ready spaces", "text": "A visual reference for the clean, finished condition a space needs before occupancy.", "photo": { "src": "/src/assets/photos/turnover-ready.jpg", "alt": "Bright living room with a grey sofa and coffee table, a timber staircase and tall windows, with a dog resting on the floor." } },
+    { "title": "Project planning", "text": "A visual reference for coordinating scope and tracking details through to handover.", "photo": { "src": "/src/assets/photos/project-planning.jpg", "alt": "A person sketching a building section on a drawing sheet, with a scale ruler beside it." } }
+  ]
+}

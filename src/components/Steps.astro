@@ -1,34 +1,27 @@
 ---
-import BeeDoodle from './BeeDoodle.astro';
-import step1 from '../assets/figma/step-1.svg?url';
-import step2 from '../assets/figma/step-2.svg?url';
-import step3 from '../assets/figma/step-3.svg?url';
-import { fill, shared } from '../data/content';
-
-const icons = [step1, step2, step3];
-const steps = shared.steps.map((step, i) => ({ ...step, icon: icons[i] ?? step3 }));
-
-interface Props {
-  cream?: boolean;
-  bee?: boolean;
-  cards?: boolean;
-}
+// A sequence, so arrows lead from one step to the next (down on phones, across on desktop)
+import Icon from './Icon.astro';
+import { shared } from '../data/content';
+const { heading, items, note } = shared.steps;
 ---
 
-<section id="how" aria-labelledby="how-title" class:list={['section relative flex flex-col gap-7', Astro.props.cream && 'bg-cream']}>
-  {Astro.props.bee && <BeeDoodle class="top-6 right-[5.625rem] hidden w-[11.25rem] lg:block" />}
-  <h2 id="how-title" class="heading">{fill(shared.stepsHeading)}</h2>
-  <ol class="grid gap-7 lg:grid-cols-3">
-    {steps.map((step, i) => (
-      <li class:list={['flex gap-3.5 lg:flex-col', Astro.props.cards && ['card rounded-2xl p-6', Astro.props.cream ? 'bg-white' : 'bg-cream']]}>
-        <span class="flex size-11 flex-none items-center justify-center rounded-full bg-honey">
-          <img src={step.icon} alt="" width="24" height="24" />
-        </span>
-        <div class="flex flex-col gap-1">
-          <h3 class="text-[1.1875rem] font-bold">{i + 1}. {fill(step.title)}</h3>
-          <p>{fill(step.text)}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
+<section aria-labelledby="steps-title" class="bg-cream">
+  <div class="wrap section">
+    <h2 id="steps-title" class="h2">{heading}</h2>
+    <ol class="mt-8 grid gap-0 border-t border-rule lg:grid-cols-3 lg:gap-8">
+      {items.map((step, i) => (
+        <li class="py-6">
+          {i > 0 && <Icon name="arrow" class="mb-3 rotate-90 text-crimson lg:hidden" />}
+          <div class="flex items-start gap-3">
+            {i > 0 && <Icon name="arrow" class="mt-1.5 hidden flex-none text-crimson lg:block" />}
+            <div>
+              <h3 class="h3">{step.title}</h3>
+              {step.text && <p class="mt-2 max-w-[22rem]">{step.text}</p>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    {note && <p class="border-t border-rule pt-5">{note}</p>}
+  </div>
 </section>

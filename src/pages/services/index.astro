@@ -1,0 +1,44 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { servicesPage as page } from '../../data/content';
+import { services } from '../../data/services';
+import { inquiry } from '../../data/site';
+---
+
+<PageLayout title={page.seo.title} description={page.seo.description}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Services' }]}>
+    <p>{page.text}</p>
+    <a slot="actions" href={inquiry.quote} class="btn">{page.button} <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section aria-label="All services">
+    <div class="wrap py-8 lg:py-[4.5rem]">
+      <ul class="border-b border-rule">
+        {services.map((service) => (
+          <li class="grid gap-4 border-t border-rule py-8 first:border-t-0 lg:grid-cols-2 lg:gap-8">
+            <h2 class="h3-caps lg:text-[1.75rem] lg:pl-6">{service.shortName}</h2>
+            <div>
+              <p>{service.summary}</p>
+              {service.status === 'available' ? (
+                <>
+                  <ul class="mt-4 list-disc space-y-1 pl-5 marker:text-plum">
+                    {service.included.map((item) => <li>{item}</li>)}
+                  </ul>
+                  <a href={inquiry.quote} class="link mt-5 flex min-h-11 items-center">Request a Quote</a>
+                </>
+              ) : (
+                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span class="badge">Status: Upcoming</span>
+                  <a href="/contact/" class="link flex min-h-11 items-center">Ask about timing</a>
+                </div>
+              )}
+              <a href={service.href} class="link flex min-h-11 items-center">View service details</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</PageLayout>

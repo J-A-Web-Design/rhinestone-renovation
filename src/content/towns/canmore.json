@@ -1,0 +1,10 @@
+{
+  "name": "Canmore",
+  "order": 8,
+  "intro": "",
+  "localDetail": "",
+  "nearby": [
+    "cochrane",
+    "calgary"
+  ]
+}

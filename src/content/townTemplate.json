@@ -1,56 +1,26 @@
 {
-  "title": "House Cleaning {town} | BeeTheLotus",
-  "eyebrow": "House cleaning in {town}",
-  "heading": "A clean home in {town}, booked online",
-  "servicesHeading": "Cleaning services in {town}",
-  "recurringNote": "Want us back regularly? Choose weekly, bi-weekly or monthly. Recurring Standard cleans start at {standardRecurringFrom}, before GST.",
-  "includedHeading": "What is included",
-  "notIncludedLabel": "Not included:",
-  "photoLabel": "Photo of a recent {town} clean",
-  "fitsHeading": "Which clean fits your home?",
-  "fits": [
-    {
-      "need": "Keeping on top of things",
-      "service": "Standard Cleaning"
-    },
-    {
-      "need": "Due for a proper reset",
-      "service": "Deep Cleaning"
-    },
-    {
-      "need": "Moving in or out",
-      "service": "Move In/Out"
-    }
-  ],
+  "seo": {
+    "title": "Renovation and construction support in {town} | Rhinestone",
+    "description": "Renovations, construction cleaning and deficiency closeout support in {town}, Alberta, for contractors, developers, property managers and owners."
+  },
+  "heading": "Renovation and construction support in {town}",
+  "intro": "We support contractors, developers, property managers and owners in {town} with renovations, construction cleaning and deficiency closeout.",
+  "localDetail": "[Local detail from Brooke: neighbourhoods, project types or sites she has worked in {town}]",
+  "button": "Request a Quote in {town}",
+  "servicesHeading": "What we do in {town}",
+  "whyHeading": "Why teams in {town} call Rhinestone",
+  "workHeading": "Work in {town}",
+  "workCaption": "[Project in {town}, if Brooke has one]",
+  "conceptLabel": "Concept image",
+  "workPhoto": { "src": "/src/assets/photos/interior-finishes.jpg", "alt": "Open-plan dining area with a black table, grey chairs and a staircase beside a tiled concrete-look wall." },
   "nearbyHeading": "Nearby areas",
-  "nearbyHeadingFar": "Other areas",
-  "nearbyLead": "We also clean in",
-  "nearbyLinkText": "every town we clean in",
-  "questionsHeading": "{town} cleaning questions",
-  "questions": [
-    {
-      "question": "Do you clean in {town}?",
-      "answer": "Yes. We're based in Edmonton and clean homes in {town}. Choose your clean online, pick {cityOption} under City and add your street address."
-    },
-    {
-      "question": "How soon can you clean my {town} home?",
-      "answer": "You choose your date and time right after you pay online. Need it by a certain day? Call {phone} before you book."
-    },
-    {
-      "question": "How much is a house cleaning in {town}?",
-      "answer": "Standard cleans start at {standardFrom}, Deep at {deepFrom} and Move In/Out at {moveFrom} for homes up to {smallest}. GST is extra, and so is a {vacuumFee} vacuum charge unless you supply one."
-    },
-    {
-      "question": "Do you do move-out cleaning in {town}?",
-      "answer": "Yes. Move In/Out covers everything in a Deep clean, plus walls spot cleaned, vents and behind appliances. It starts at {moveFrom}, before GST."
-    },
-    {
-      "question": "Can you clean if I have pets?",
-      "answer": "Yes. Add the pets in home option, {petsFee}, when you book."
-    },
-    {
-      "question": "Do you bring a vacuum?",
-      "answer": "{vacuumText}"
-    }
-  ]
+  "faqs": [
+    { "question": "Do you work in {town}?", "answer": "Yes. We serve {town} and the rest of Greater Calgary." },
+    { "question": "Do you work on both residential and commercial sites?", "answer": "Yes." }
+  ],
+  "cta": {
+    "heading": "Bring us into your next project in {town}",
+    "text": "Tell us what needs doing, where the site is and when you need the work done.",
+    "button": "Partner With Us"
+  }
 }

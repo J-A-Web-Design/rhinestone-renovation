@@ -1,11 +1,18 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import Icon from '../components/Icon.astro';
 ---
 
-<BaseLayout title="Page not found | BeeTheLotus" description="This page does not exist." noindex>
-  <main id="main" class="section flex flex-col items-start gap-5">
-    <h1 class="text-sm font-bold">Page not found</h1>
-    <p class="heading">We could not find that page</p>
-    <a href="/" class="button bg-honey">Back to the home page</a>
-  </main>
-</BaseLayout>
+<PageLayout title="Page not found | Rhinestone Renovation Services Inc." description="That page does not exist." noindex cta={false}>
+  <section class="on-dark bg-maroon text-white">
+    <div class="wrap py-16 lg:py-24">
+      <h1 class="eyebrow text-rose">Page not found</h1>
+      <p class="display mt-4">We could not find that page</p>
+      <p class="mt-5 max-w-[34rem] text-[1.25rem]">The link may be old or mistyped. Go back to the home page or see our services.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/" class="btn">Go to the home page <Icon name="arrow" /></a>
+        <a href="/services/" class="btn btn-light">See our services <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

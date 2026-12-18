@@ -1,0 +1,28 @@
+{
+  "name": "Home and business renovations",
+  "shortName": "Home & business renovations",
+  "order": 1,
+  "status": "available",
+  "summary": "Tile, flooring, painting and millwork upgrades for existing homes and commercial spaces.",
+  "townLine": "Tile, flooring, painting and millwork upgrades.",
+  "heroText": "Tile, flooring, painting and millwork upgrades for existing homes and commercial spaces in Greater Calgary.",
+  "included": [
+    "Tile installation and replacement",
+    "Flooring and paint refreshes",
+    "Finish carpentry and millwork upgrades"
+  ],
+  "includedNote": "We began as a tile-setting business in 2018, so finish detail is where we start.",
+  "who": [
+    "General and prime contractors",
+    "Residential and commercial developers",
+    "Property managers and real estate professionals",
+    "Homeowners and business owners"
+  ],
+  "faqs": [
+    {
+      "question": "What kinds of spaces do you renovate?",
+      "answer": "Existing homes and commercial spaces."
+    }
+  ],
+  "seoDescription": "Tile, flooring, painting and millwork upgrades for existing homes and commercial spaces in Greater Calgary."
+}

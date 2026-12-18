@@ -1,0 +1,11 @@
+{
+  "name": "High River",
+  "order": 6,
+  "intro": "",
+  "localDetail": "",
+  "nearby": [
+    "okotoks",
+    "calgary",
+    "strathmore"
+  ]
+}

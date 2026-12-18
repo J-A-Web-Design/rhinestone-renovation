@@ -1,28 +1,27 @@
 // A plain summary of the site for AI tools, built from the same data as the pages
 import type { APIRoute } from 'astro';
 import { services } from '../data/services';
-import { fill } from '../data/content';
-import { business, towns } from '../data/site';
+import { townList } from '../data/towns';
+import { business } from '../data/site';
 
 export const GET: APIRoute = ({ site }) => {
   const link = (name: string, path: string) => `- [${name}](${new URL(path, site).href})`;
   const text = [
     `# ${business.name}`,
     '',
-    '> House cleaning in Edmonton and Calgary. Standard, deep and move in/out cleaning, with the price shown online before you pay.',
+    '> Renovation and construction support in Greater Calgary: renovations, construction cleaning and deficiency closeout.',
     '',
-    `- Phone: ${business.phone}`,
-    `- Email: ${business.email}`,
-    `- Hours: ${business.hours}. ${business.closed}.`,
-    `- Areas served: ${towns.join(', ')}`,
+    `- Based in: ${business.base}`,
+    `- Areas served: ${townList.map((town) => town.name).join(', ')}`,
     '',
     '## Services',
-    ...Object.values(services).map((service) => `${link(service.name, service.href)}: ${fill(service.card)}`),
+    ...services.map((service) => `${link(service.name, service.href)}: ${service.summary}`),
     '',
     '## More',
     link('All services', '/services/'),
-    link('Service areas', '/areas/'),
+    link('Service areas', '/service-areas/'),
     link('About', '/about/'),
+    link('Projects', '/projects/'),
     link('Contact', '/contact/'),
     '',
   ].join('\n');

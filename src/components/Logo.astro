@@ -1,0 +1,17 @@
+---
+// The Rhinestone gem with the name set in text, so the name stays sharp at every size.
+import { Image } from 'astro:assets';
+import gem from '../assets/brand/gem.webp';
+
+interface Props {
+  tone?: 'dark' | 'light';
+}
+const { tone = 'dark' } = Astro.props;
+---
+<span class="flex items-center gap-2.5">
+  <Image src={gem} alt="" width={96} height={96} class="size-10 flex-none lg:size-12" />
+  <span class:list={['flex flex-col', tone === 'dark' ? 'text-maroon' : 'text-white']}>
+    <span class="font-display text-[1.625rem] leading-none font-semibold tracking-[0.06em] uppercase lg:text-[1.875rem]">Rhinestone</span>
+    <span class="mt-1 text-[0.5625rem] leading-none font-bold tracking-[0.14em] uppercase lg:text-[0.625rem]">Renovation Services Inc.</span>
+  </span>
+</span>

@@ -1,0 +1,61 @@
+---
+// One template for every service page, fed by src/content/services/*.json
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Steps from '../../components/Steps.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { services, type Service } from '../../data/services';
+import { townList } from '../../data/towns';
+import { shared } from '../../data/content';
+import { inquiry } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { service: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const upcoming = service.status === 'upcoming';
+const faqs = [...service.faqs, shared.quoteFaq];
+---
+
+<PageLayout title={`${service.name} | Rhinestone Renovation Services Inc.`} description={service.seoDescription}>
+  <PageHero eyebrow="Services" heading={service.name} crumbs={[{ label: 'Services', href: '/services/' }, { label: service.name }]}>
+    <p>{service.heroText}</p>
+    <a slot="actions" href={upcoming ? '/contact/' : inquiry.quote} class="btn">{upcoming ? 'Ask About Timing' : 'Request a Quote'} <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section aria-label="Scope">
+    <div class="wrap section grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="h2">What is included</h2>
+        <ul class="mt-5 list-disc space-y-1 pl-5 marker:text-plum">
+          {service.included.map((item) => <li>{item}</li>)}
+        </ul>
+        {service.includedNote && <p class="mt-5 max-w-[30rem]">{service.includedNote}</p>}
+      </div>
+      <div>
+        <h2 class="h2">Who we work with</h2>
+        <ul class="mt-5 list-disc space-y-1 pl-5 marker:text-plum">
+          {service.who.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Steps />
+
+  <section aria-labelledby="where-title">
+    <div class="wrap section">
+      <h2 id="where-title" class="h2">Where we work</h2>
+      <ul class="mt-6 flex flex-wrap gap-x-6">
+        {townList.map((town) => <li><a href={town.href} class="link flex min-h-11 items-center">{town.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+</PageLayout>

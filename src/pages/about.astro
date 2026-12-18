@@ -1,48 +1,63 @@
 ---
+import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import MeetCleaner from '../components/MeetCleaner.astro';
-import PhotoSlot from '../components/PhotoSlot.astro';
-import Cta from '../components/Cta.astro';
-import { business } from '../data/site';
-import { photo } from '../data/images';
-import Rich from '../components/Rich.astro';
-import { about as page, fill, hideDrafts } from '../data/content';
+import { about } from '../data/content';
+import { toPhoto } from '../data/images';
 
-// Items still waiting on the client show only while developing
-const reasons = page.reasons.filter((reason) => import.meta.env.DEV || !reason.title.startsWith('['));
-const intro = page.intro.trim() || (import.meta.env.DEV ? '[One or two lines on who Kendra is and where she is based]' : undefined);
+const { story, founder, values } = about;
+const storyPhoto = toPhoto(story.photo)!;
+const portrait = toPhoto(founder.portrait);
 ---
 
-<PageLayout
-  title={fill(page.title)}
-  description={fill(page.description)}
->
-  <PageHero eyebrow={fill(page.eyebrow)} heading={business.tagline} intro={intro && hideDrafts(fill(intro))} book />
-  <section aria-labelledby="who-title" class="flex flex-col gap-3 px-6 py-8 lg:px-20 lg:py-16">
-    <h2 id="who-title" class="heading">{fill(page.whoHeading)}</h2>
-    <p class="text-lg">{fill(page.whoText)}</p>
-    <p class="text-lg"><Rich text={page.whoLinks} /></p>
-  </section>
-  <MeetCleaner />
-  <div class="flex flex-col gap-8 px-6 py-8 lg:px-20 lg:py-16">
-    <div class="grid gap-4 lg:grid-cols-3">
-    {[['Photo of the team', 'aboutTeam'], ['Photo of supplies', 'aboutSupplies'], ['Photo of a finished room', 'aboutRoom']].map(([label, slot]) => (
-      <PhotoSlot label={label} photo={photo(slot)} class="h-[12.5rem] lg:h-[18.75rem]" />
-    ))}
+<PageLayout title={about.seo.title} description={about.seo.description}>
+  <PageHero eyebrow={about.eyebrow} heading={about.heading} crumbs={[{ label: 'About' }]}>
+    <p>{about.text}</p>
+  </PageHero>
+
+  <section aria-labelledby="story-title">
+    <div class="wrap section grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="eyebrow text-crimson">{story.eyebrow}</p>
+        <h2 id="story-title" class="h2 mt-3">{story.heading}</h2>
+        <div class="mt-5 max-w-[34rem] space-y-4">
+          {story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      <Image src={storyPhoto.src} alt={storyPhoto.alt} widths={[640, 960, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[16/10] w-full object-cover" />
     </div>
-    <Cta />
-  </div>
-  <section aria-labelledby="why-title" class="flex flex-col gap-6 bg-cream px-6 py-12 lg:p-20">
-    <h2 id="why-title" class="heading">{fill(page.whyHeading)}</h2>
-    <ul class="flex flex-col gap-6">
-      {reasons.map(({ title: name, text }) => (
-        <li class="grid gap-2 lg:grid-cols-2 lg:gap-12">
-          <h3 class="font-display text-[1.375rem] leading-[1.12]">{name}</h3>
-          <p>{fill(text)}</p>
-        </li>
-      ))}
-    </ul>
-    <p><Rich text={page.whyFooter} /></p>
+  </section>
+
+  <section aria-labelledby="founder-title" class="border-y border-rule bg-cream">
+    <div class="wrap section grid items-center gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+      {portrait ? (
+        <Image src={portrait.src} alt={portrait.alt} widths={[480, 720]} sizes="(min-width: 1024px) 25vw, 100vw" class="aspect-[4/5] w-full max-w-[26rem] object-cover" />
+      ) : (
+        <div class="flex aspect-[4/5] w-full max-w-[26rem] items-center justify-center bg-plum font-semibold text-white">{founder.portraitLabel}</div>
+      )}
+      <div>
+        <p class="eyebrow text-crimson">{founder.eyebrow}</p>
+        <h2 id="founder-title" class="h2 mt-3">{founder.name}</h2>
+        <p class="mt-4 max-w-[38rem]">{founder.quote}</p>
+        <h3 class="h3 mt-6">Mission</h3>
+        <p class="mt-1 max-w-[38rem]">{founder.mission}</p>
+        <h3 class="h3 mt-6">Vision</h3>
+        <p class="mt-1 max-w-[38rem]">{founder.vision}</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="values-title" class="bg-cream">
+    <div class="wrap py-12 lg:py-16">
+      <h2 id="values-title" class="h2">{values.heading}</h2>
+      <ul class="mt-6 grid gap-6 lg:grid-cols-3 lg:gap-8">
+        {values.items.map((item) => (
+          <li>
+            <h3 class="h3">{item.title}</h3>
+            <p class="mt-2">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 </PageLayout>

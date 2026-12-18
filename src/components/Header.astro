@@ -1,39 +1,26 @@
 ---
-import { Image } from 'astro:assets';
-import { photo } from '../data/images';
+import Logo from './Logo.astro';
 import MobileMenu from './MobileMenu.astro';
-import ServicesMenu from './ServicesMenu.astro';
-import { BOOKING_URL, business } from '../data/site';
+import Icon from './Icon.astro';
+import { inquiry, navLinks } from '../data/site';
 
-const links = [
-  { href: '/about/', label: 'About' },
-  { href: '/services/', label: 'Services' },
-  { href: '/areas/', label: 'Service Areas' },
-  { href: '/contact/', label: 'Contact' },
-];
-const logo = photo('logo');
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<header class="sticky top-0 z-30 flex items-center justify-between gap-3 bg-ink px-6 py-4 text-white shadow-[0_2px_8px_rgb(18_18_18/0.15)] lg:px-20 lg:py-3.5">
-  <a href="/" class="flex items-center gap-2.5">
-    {logo ? (
-      <Image src={logo.src} alt={logo.alt} width={Math.min(112, logo.src.width)} class="size-11 rounded-full object-cover max-[20rem]:hidden lg:size-14" />
-    ) : (
-      <span class="flex size-11 items-center justify-center rounded-full bg-cream text-[11px] text-ink max-[20rem]:hidden lg:size-14" aria-hidden="true">Logo</span>
-    )}
-    <span class="font-display text-[1.375rem] leading-[1.12]">{business.name}</span>
-  </a>
-  <nav aria-label="Main" class="ml-auto">
-    <ul class="flex items-center gap-8">
-      {links.map((link) => (
-        link.href === '/services/' ? <ServicesMenu /> : (
-          <li class="hidden lg:block">
-            <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined} class="flex h-11 items-center text-[17px] font-bold whitespace-nowrap hover:text-honey aria-[current=page]:text-honey focus-visible:outline-honey">{link.label}</a>
+<header class="sticky top-0 z-30 border-b border-rule bg-white">
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <a href="/" aria-label="Rhinestone Renovation Services Inc., home"><Logo /></a>
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-10">
+        {navLinks.map((link) => (
+          <li>
+            <a href={link.href} aria-current={current(link.href) ? 'page' : undefined} class="flex h-11 items-center font-semibold whitespace-nowrap hover:text-crimson aria-[current=page]:text-crimson aria-[current=page]:underline aria-[current=page]:underline-offset-4">{link.label}</a>
           </li>
-        )
-      ))}
-      <li class="hidden md:block"><a href={BOOKING_URL} class="button bg-honey text-ink">Book now</a></li>
-    </ul>
-  </nav>
-  <MobileMenu />
+        ))}
+      </ul>
+    </nav>
+    <a href={inquiry.quote} class="btn hidden lg:inline-flex">Request a Quote <Icon name="arrow" /></a>
+    <MobileMenu links={navLinks} />
+  </div>
 </header>

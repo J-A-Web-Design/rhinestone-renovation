@@ -1,59 +1,40 @@
 ---
 // The trail back to the home page, with the same data for search engines.
-// It works out where it is from the address, so pages do not have to pass anything.
-import { services } from '../data/services';
-import { townList } from '../data/towns';
+import Icon from './Icon.astro';
 
 interface Crumb {
   label: string;
-  href: string;
+  href?: string;
+}
+interface Props {
+  crumbs: Crumb[];
 }
 
-const path = Astro.url.pathname.replace(/\/?$/, '/');
-const servicesCrumb = { label: 'Services', href: '/services/' };
-const areasCrumb = { label: 'Service Areas', href: '/areas/' };
-const contactCrumb = { label: 'Contact', href: '/contact/' };
-
-const trails: Record<string, Crumb[]> = {
-  '/about/': [{ label: 'About', href: '/about/' }],
-  '/services/': [servicesCrumb],
-  '/areas/': [areasCrumb],
-  '/contact/': [contactCrumb],
-  '/contact/success/': [contactCrumb, { label: 'Message sent', href: '/contact/success/' }],
-  '/book/': [{ label: 'Get your quote', href: '/book/' }],
-  '/privacy/': [{ label: 'Privacy policy', href: '/privacy/' }],
-  '/terms/': [{ label: 'Terms of service', href: '/terms/' }],
-  ...Object.fromEntries(Object.values(services).map((s) => [s.href, [servicesCrumb, { label: s.name, href: s.href }]])),
-  ...Object.fromEntries(townList.filter((town) => town.href).map((town) => [town.href, [areasCrumb, { label: town.name, href: town.href! }]])),
-};
-
-const trail = trails[path] ? [{ label: 'Home', href: '/' }, ...trails[path]] : [];
+const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...Astro.props.crumbs];
 const data = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: trail.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, name: crumb.label, item: new URL(crumb.href, Astro.site).href })),
+  itemListElement: trail.map((crumb, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: crumb.label,
+    item: new URL(crumb.href ?? Astro.url.pathname, Astro.site).href,
+  })),
 };
-const link = 'flex h-11 min-w-6 items-center hover:underline';
 ---
 
-{trail.length > 0 && (
-  <nav aria-label="Breadcrumb" class="-my-3 text-sm">
-    <ol class="flex flex-wrap items-center gap-x-1.5">
-      {trail.map((crumb, i) => (
-        <li class="flex items-center gap-1.5">
-          {i > 0 && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>}
-          {i === trail.length - 1 ? (
-            <span aria-current="page" class="flex h-11 items-center font-bold">{crumb.label}</span>
-          ) : i === 0 ? (
-            <a href={crumb.href} class={link} aria-label="Home">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6" /></svg>
-            </a>
-          ) : (
-            <a href={crumb.href} class={link}>{crumb.label}</a>
-          )}
-        </li>
-      ))}
-    </ol>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
-  </nav>
-)}
+<nav aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-x-2">
+    {trail.map((crumb, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <Icon name="chevron" size={16} />}
+        {crumb.href ? (
+          <a href={crumb.href} class="flex min-h-11 items-center underline underline-offset-4 hover:decoration-2">{crumb.label}</a>
+        ) : (
+          <span aria-current="page" class="flex min-h-11 items-center">{crumb.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
+</nav>
