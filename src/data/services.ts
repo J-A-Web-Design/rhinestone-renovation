@@ -2,6 +2,8 @@
 interface Entry {
   name: string;
   shortName: string;
+  // Two lines for the home page cards, split with |
+  cardTitle: string;
   order: number;
   status: 'available' | 'upcoming';
   summary: string;

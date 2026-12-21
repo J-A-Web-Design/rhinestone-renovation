@@ -63,6 +63,7 @@ export default config({
       schema: {
         name: fields.slug({ name: { label: 'Service name' }, slug: { label: 'Page address' } }),
         shortName: text('Short name', 'Used on cards. For example: Home & business renovations.'),
+        cardTitle: text('Title on the home page cards', 'Two lines, split with a | where the line breaks. For example: Construction|cleaning.'),
         order: fields.integer({ label: 'Order in lists', validation: { min: 1 } }),
         status: fields.select({
           label: 'Status',

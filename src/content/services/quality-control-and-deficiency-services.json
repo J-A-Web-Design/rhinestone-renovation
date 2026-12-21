@@ -1,6 +1,7 @@
 {
   "name": "Quality control and deficiency services",
   "shortName": "Quality control & deficiency services",
+  "cardTitle": "Quality control &|deficiency services",
   "order": 3,
   "status": "available",
   "summary": "Walkthroughs, photo documentation and rechecks that help teams close out deficiencies.",

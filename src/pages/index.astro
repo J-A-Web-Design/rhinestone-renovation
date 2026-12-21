@@ -63,10 +63,10 @@ const aboutPhoto = toPhoto(about.photo)!;
         </div>
         <p class="max-w-[22rem]">{svc.text}</p>
       </div>
-      <ul class="mt-8 grid border-y border-rule lg:grid-cols-4 lg:divide-x lg:divide-rule">
+      <ul class="mt-8 grid border-t border-rule md:grid-cols-2 xl:grid-cols-4">
         {services.map((service) => (
-          <li class="flex flex-col gap-3 border-b border-rule py-6 last:border-b-0 lg:border-b-0 lg:px-6 lg:first:pl-0 lg:last:pr-0">
-            <h3 class="h3-caps">{service.shortName}</h3>
+          <li class="flex flex-col gap-3 border-b border-rule py-6 md:px-6 md:max-xl:odd:pl-0 md:max-xl:even:pr-0 md:even:border-l xl:border-l xl:first:border-l-0 xl:first:pl-0 xl:last:pr-0">
+            <h3 class="h3-caps">{service.cardTitle.split('|').map((line) => <span class="block">{line}</span>)}</h3>
             <p class="flex-1">{service.summary}</p>
             <a href={service.href} class="link flex min-h-11 items-center">{service.status === 'upcoming' ? 'See service status' : 'View service scope'}</a>
           </li>

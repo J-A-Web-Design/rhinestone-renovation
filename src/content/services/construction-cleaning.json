@@ -1,6 +1,7 @@
 {
   "name": "Construction cleaning",
   "shortName": "Construction cleaning",
+  "cardTitle": "Construction|cleaning",
   "order": 2,
   "status": "available",
   "summary": "Final cleaning and turnover support for spaces ready to hand back to owners or occupants.",
