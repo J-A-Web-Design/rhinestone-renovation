@@ -4,7 +4,7 @@
     "description": "Interior renovations, construction cleaning, deficiency walkthroughs and safety consulting in Calgary. Hire one service or combine them."
   },
   "eyebrow": "Renovation and construction services in Calgary",
-  "heading": "Four services. Use one, or combine them.",
+  "heading": "Renovation, cleaning and quality control.",
   "text": "Hire us for a single scope or bring us in across the whole closeout. We fit into your existing project team and schedule, and you do not need to change your trade partners to work with us.",
   "button": "Request a Quote",
   "fit": {
@@ -40,5 +40,10 @@
     "detailsLink": "View service details",
     "upcomingLabel": "Status: Upcoming",
     "timingLink": "Ask about timing"
+  },
+  "heroPhoto": {
+    "label": "Photo: hero photo (add file)",
+    "src": "/src/assets/photos/Kates Kitchen.jpg",
+    "alt": "Open kitchen with a white island, dark stools and a black refrigerator, above wood-look flooring."
   }
 }

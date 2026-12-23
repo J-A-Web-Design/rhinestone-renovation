@@ -1,33 +1,43 @@
 {
-  "seo": {
-    "title": "Construction Services in {town}, AB | Rhinestone",
-    "description": "Interior renovations, construction cleaning and deficiency walkthroughs in {town}, Alberta. Request a free quote from Rhinestone."
+ "seo": {
+  "title": "Construction Services in {town}, AB | Rhinestone",
+  "description": "Interior renovations, construction cleaning and deficiency walkthroughs in {town}, Alberta. Request a free quote from Rhinestone."
+ },
+ "eyebrow": "Renovation and construction services in {town}",
+ "heading": "Safer sites. Cleaner spaces. Higher standards.",
+ "button": "Request a Quote in {town}",
+ "servicesHeading": "What we do in {town}",
+ "propertyHeading": "Property types we work on",
+ "propertyItems": [
+  "Single-family homes",
+  "Townhomes and duplexes",
+  "Condominiums and apartment suites",
+  "Large multi-unit residential developments",
+  "Mixed-use developments",
+  "Commercial kitchens and restaurants",
+  "Retail and commercial interiors",
+  "Occupied properties undergoing renovation",
+  "New construction and pre-occupancy spaces"
+ ],
+ "whyHeading": "Why teams in {town} call Rhinestone",
+ "nearbyHeading": "Nearby areas",
+ "faqs": [
+  {
+   "question": "Do you work in {town}?",
+   "answer": "Yes. We serve {town} and the rest of Calgary and surrounding communities."
   },
-  "eyebrow": "Renovation and construction services in {town}",
-  "heading": "Safer sites. Cleaner spaces. Higher standards.",
-  "button": "Request a Quote in {town}",
-  "servicesHeading": "What we do in {town}",
-  "propertyHeading": "Property types we work on",
-  "propertyText": "Single-family homes, townhouses and duplexes, condominiums and apartment suites, large multi-unit residential developments, mixed-use developments, commercial kitchens and restaurants, retail and commercial interiors, occupied properties undergoing renovation, and new construction and pre-occupancy spaces.",
-  "whyHeading": "Why teams in {town} call Rhinestone",
-  "nearbyHeading": "Nearby areas",
-  "faqs": [
-    {
-      "question": "Do you work in {town}?",
-      "answer": "Yes. We serve {town} and the rest of Calgary and surrounding communities."
-    },
-    {
-      "question": "What should I include in a quote request?",
-      "answer": "Your project location, expected dates and the work you need quoted. For bids, include the submission deadline."
-    },
-    {
-      "question": "Can I hire you for just one service?",
-      "answer": "Yes. Our services work on their own or together."
-    }
-  ],
-  "cta": {
-    "heading": "Bring us into your next project in {town}.",
-    "text": "Tell us what needs doing, where the site is and when you need the work done.",
-    "button": "Request a Quote"
+  {
+   "question": "What should I include in a quote request?",
+   "answer": "Your project location, expected dates and the work you need quoted. For bids, include the submission deadline."
+  },
+  {
+   "question": "Can I hire you for just one service?",
+   "answer": "Yes. Our services work on their own or together."
   }
+ ],
+ "cta": {
+  "heading": "Bring us into your next project in {town}.",
+  "text": "Tell us what needs doing, where the site is and when you need the work done.",
+  "button": "Request a Quote"
+ }
 }

@@ -1,10 +1,15 @@
 {
-  "name": "Strathmore",
-  "order": 7,
-  "intro": "Strathmore is east of Calgary. We support renovation and construction projects in town and the surrounding area.",
-  "localDetail": "",
-  "nearby": [
-    "chestermere",
-    "calgary"
-  ]
+ "name": "Strathmore",
+ "order": 7,
+ "intro": "Strathmore is east of Calgary. We support renovation and construction projects in town and the surrounding area.",
+ "localDetail": "",
+ "nearby": [
+  "chestermere",
+  "calgary"
+ ],
+ "heroPhoto": {
+  "label": "Photo: hero photo (add file)",
+  "src": "/src/assets/photos/Kates Kitchen.jpg",
+  "alt": "White kitchen with a black refrigerator and an island with shelves, diamond tile visible by the window."
+ }
 }

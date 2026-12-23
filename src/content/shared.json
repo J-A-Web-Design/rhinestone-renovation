@@ -8,18 +8,22 @@
   "why": {
     "points": [
       {
+        "icon": "ruler",
         "title": "Trade experience shapes the scope",
         "text": "We started as a tile-setting business in 2018. We know how materials, surfaces and trades interact, and we plan around it."
       },
       {
+        "icon": "map-pin",
         "title": "Deficiencies tracked by location",
         "text": "Every issue gets a photo, a precise location, a trade and a status, in the format your team already uses."
       },
       {
+        "icon": "calendar-days",
         "title": "Cleaning timed to handover",
         "text": "We clean after the dust-generating trades finish and before your walkthrough, then touch up after corrections."
       },
       {
+        "icon": "award",
         "title": "Run by a project manager",
         "text": "Your work is managed by a PMP-certified founder who has coordinated tile scopes on major Calgary developments."
       }

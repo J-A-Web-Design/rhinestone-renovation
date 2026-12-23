@@ -8,5 +8,10 @@
     "cochrane",
     "chestermere",
     "okotoks"
-  ]
+  ],
+  "heroPhoto": {
+    "label": "Photo: hero photo (add file)",
+    "src": "/src/assets/photos/Kates fireplace.jpg",
+    "alt": "Living room with built-in shelves, a hexagon tile fireplace and a seating area on a patterned rug."
+  }
 }

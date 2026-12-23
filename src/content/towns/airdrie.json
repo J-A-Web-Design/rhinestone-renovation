@@ -1,11 +1,16 @@
 {
-  "name": "Airdrie",
-  "order": 2,
-  "intro": "Airdrie is just north of Calgary. We take on renovations, construction cleaning and deficiency walkthroughs there, for homes, businesses and development sites.",
-  "localDetail": "",
-  "nearby": [
-    "calgary",
-    "cochrane",
-    "chestermere"
-  ]
+ "name": "Airdrie",
+ "order": 2,
+ "intro": "Airdrie is just north of Calgary. We take on renovations, construction cleaning and deficiency walkthroughs there, for homes, businesses and development sites.",
+ "localDetail": "",
+ "nearby": [
+  "calgary",
+  "cochrane",
+  "chestermere"
+ ],
+ "heroPhoto": {
+  "label": "Photo: hero photo (add file)",
+  "src": "/src/assets/photos/kitchen-rhinestone-renovations-01.jpg",
+  "alt": "Kitchen with white cabinets, black countertops, a stainless steel range and a dark gray glossy subway tile backsplash, next to a white-framed pantry door."
+ }
 }

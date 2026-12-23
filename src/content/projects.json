@@ -61,38 +61,38 @@
       "items": [
         {
           "photo": {
-            "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
+            "src": "/src/assets/photos/Kates kitchen best.jpg",
             "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
           },
-          "caption": "Diamond tile feature wall around a kitchen window. Tile installation by Rhinestone Tiling, 2018."
+          "caption": "Diamond tile feature wall by Rhinestone Tiling, 2018."
         },
         {
           "photo": {
-            "src": "/src/assets/photos/kitchen-backsplash-wide-view-calgary.jpg",
+            "src": "/src/assets/photos/Kates kitchen BS.jpg",
             "alt": "Bright white kitchen with an island, gas range and a diamond tile wall beside the window."
           },
           "caption": "The same kitchen, wider view."
         },
         {
           "photo": {
-            "src": "/src/assets/photos/kitchen-diamond-tile-accent-wall.jpg",
+            "src": "/src/assets/photos/Kates Kitchen.jpg",
             "alt": "White kitchen with a black refrigerator and an island with shelves, diamond tile visible by the window."
           },
           "caption": "Diamond tile accent wall beyond the island."
         },
         {
           "photo": {
-            "src": "/src/assets/photos/diamond-tile-vanity-backsplash.jpg",
+            "src": "/src/assets/photos/Kates vanity splash.jpg",
             "alt": "Bathroom vanity with a framed mirror and a diamond tile splash."
           },
-          "caption": "Matching diamond tile at the bathroom vanity, 2018."
+          "caption": "Matching diamond tile at the vanity, 2018."
         },
         {
           "photo": {
-            "src": "/src/assets/photos/tile-fireplace-surround-living-room.jpg",
+            "src": "/src/assets/photos/Kates fireplace.jpg",
             "alt": "Living room with a gas fireplace in dark tile, built-in shelves and a wall-mounted TV."
           },
-          "caption": "Hexagon tile fireplace feature wall, Rhinestone Tiling, December 2018."
+          "caption": "Hexagon tile fireplace wall, December 2018."
         }
       ],
       "fargo": "This kitchen, with its custom diamond backsplash, later appeared in an episode of Fargo. [EPISODE AND SCENE TIMESTAMP STILL NEEDED]"
@@ -102,22 +102,22 @@
       "items": [
         {
           "photo": {
-            "src": "/src/assets/photos/gray-subway-tile-backsplash-1.jpg",
-            "alt": "Dark gray glossy subway tile backsplash behind a black countertop with white cabinets above."
+            "src": "/src/assets/photos/kitchen-rhinestone-renovations-01.jpg",
+            "alt": "Kitchen with white cabinets, black countertops, a stainless steel range and a dark gray glossy subway tile backsplash, next to a white-framed pantry door."
           },
-          "caption": "Glossy gray subway tile backsplash. Tile installation by Rhinestone Tiling, [YEAR, possibly the June 2019 glass subway basement suite, CONFIRM]."
+          "caption": "Glossy gray subway tile by Rhinestone Tiling, [YEAR, possibly the June 2019 glass subway basement suite, CONFIRM]."
         },
         {
           "photo": {
-            "src": "/src/assets/photos/gray-subway-tile-backsplash-2.jpg",
-            "alt": "Dark gray glossy subway tile backsplash behind a black countertop with white cabinets above."
+            "src": "/src/assets/photos/kitchen-rhinestone-renovations-02.jpg",
+            "alt": "Dark gray glossy subway tile backsplash running along a black countertop, under white cabinets and a stainless steel range hood."
           },
           "caption": ""
         },
         {
           "photo": {
-            "src": "/src/assets/photos/gray-subway-tile-backsplash-3.jpg",
-            "alt": "Dark gray glossy subway tile backsplash behind a black countertop with white cabinets above."
+            "src": "/src/assets/photos/kitchen-rhinestone-renovations-03.jpg",
+            "alt": "Dark gray glossy subway tile backsplash wrapping an inside corner, with tile cut neatly around an outlet and a double light switch plate."
           },
           "caption": ""
         }
@@ -138,5 +138,10 @@
     "heading": "Coming in 2027",
     "text": "New project case studies and client recommendations as Rhinestone grows. Want to be one of them?",
     "button": "Request a Quote"
+  },
+  "heroPhoto": {
+    "label": "Photo: hero photo (add file)",
+    "src": "/src/assets/photos/Kates vanity splash.jpg",
+    "alt": "Powder room with a white vanity, a diamond tile backsplash and a framed mirror."
   }
 }

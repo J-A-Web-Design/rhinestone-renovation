@@ -54,6 +54,9 @@ importers:
       '@axe-core/playwright':
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.66.1)
+      lucide-static:
+        specifier: ^1.96.0
+        version: 1.96.0
       playwright:
         specifier: ^1.66.1
         version: 1.66.1
@@ -3413,6 +3416,9 @@ packages:
   lru-cache@11.6.2:
     resolution: {integrity: sha512-dc+TJW5SVJQK/tHLKO5WjtqdXQi0VJkBrBHAqC14pcPGlVO1XT5XXv7YhXJfJD+vz6ZLtALz4DHgoj7CfSkLBw==}
     engines: {node: 20 || >=22}
+
+  lucide-static@1.96.0:
+    resolution: {integrity: sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ==}
 
   luxon@3.7.2:
     resolution: {integrity: sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==}
@@ -8436,6 +8442,8 @@ snapshots:
   lru-cache@10.4.3: {}
 
   lru-cache@11.6.2: {}
+
+  lucide-static@1.96.0: {}
 
   luxon@3.7.2: {}
 

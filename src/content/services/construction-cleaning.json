@@ -2,6 +2,7 @@
   "name": "Construction cleaning",
   "shortName": "Construction cleaning",
   "cardTitle": "Construction|cleaning",
+  "icon": "brush-cleaning",
   "order": 2,
   "status": "available",
   "badge": "",
@@ -26,6 +27,7 @@
   "sections": [
     {
       "heading": "What is included",
+      "layout": "checklist",
       "paragraphs": [],
       "bullets": [
         "Final-stage residential and commercial construction cleaning",
@@ -39,52 +41,86 @@
         "Flooring cleaned with methods that suit each surface",
         "Pre-walkthrough preparation, post-deficiency touch-ups and final handover detailing"
       ],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "What is not included",
+      "layout": "panel",
       "paragraphs": [],
       "bullets": [
         "Heavy construction debris removal and disposal",
-        "Hazardous material handling or remediation, including asbestos, lead, mould, chemical contamination and biohazards (these need qualified specialists)",
         "High-access exterior window cleaning",
-        "Specialized surface restoration",
-        "Deficiency repairs on commercial cleaning contracts"
+        "Deficiency repairs on commercial cleaning contracts",
+        "Hazardous material handling or remediation, including asbestos, lead, mould, chemical contamination and biohazards (these need qualified specialists)",
+        "Specialized surface restoration"
       ],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "Timed to your handover",
+      "layout": "text-card",
       "paragraphs": [
         "We clean once the dust-generating trades have substantially finished and before your quality control inspection or client walkthrough. After the responsible trades correct deficiencies, we come back for a touch-up so the space is ready for final inspection and occupancy."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "Responsible products, material-specific methods",
+      "layout": "text-card",
       "paragraphs": [
         "Natural stone, tile, cabinetry, glass, flooring and plumbing fixtures each need a different approach. We use environmentally responsible cleaning products, suitable tools and proper chemical handling, and we work from manufacturer recommendations. Our trade background helps us avoid scratches, chemical damage and early wear on new surfaces."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "Who we clean for",
+      "layout": "text-card",
       "paragraphs": [
         "General contractors, developers, renovation contractors and property managers, whether or not Rhinestone did the original work. Hire us for cleaning alone, or combine it with our quality control and deficiency support."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     }
   ],

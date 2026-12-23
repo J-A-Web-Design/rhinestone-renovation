@@ -4,6 +4,7 @@ interface Entry {
   name: string;
   order: number;
   intro: string;
+  heroPhoto?: { src: string; alt: string };
   localDetail: string;
   nearby: string[];
 }

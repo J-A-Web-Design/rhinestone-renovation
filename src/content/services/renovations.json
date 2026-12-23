@@ -2,6 +2,7 @@
   "name": "Home and business renovations",
   "shortName": "Home and business renovations",
   "cardTitle": "Home & business|renovations",
+  "icon": "hammer",
   "order": 1,
   "status": "available",
   "badge": "",
@@ -26,6 +27,7 @@
   "sections": [
     {
       "heading": "What we do",
+      "layout": "checklist",
       "paragraphs": [],
       "bullets": [
         "Tile installation and replacement",
@@ -38,12 +40,19 @@
         "Decorative tile and mosaic installations",
         "Residential and commercial property improvements"
       ],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": "Where a job needs specialized expertise, we coordinate with qualified trade partners so you get one cohesive result."
     },
     {
       "heading": "Who we work with",
+      "layout": "audience",
       "paragraphs": [],
       "bullets": [
         "General and prime contractors",
@@ -51,63 +60,101 @@
         "Property managers and real estate professionals",
         "Homeowners and business owners"
       ],
+      "icons": [
+        "hard-hat",
+        "building-2",
+        "key-round",
+        "house"
+      ],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "Typical projects",
+      "layout": "panel",
       "paragraphs": [
         "Commercial kitchen regrouting, laundry room updates, bathroom refreshes, kitchen backsplashes, entryway renovations, interior flooring replacements, commercial space improvements, and decorative or architectural feature installations. Our projects involve minimal mechanical, plumbing or electrical changes."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "Small improvements, meaningful transformations",
+      "layout": "panel",
       "paragraphs": [
         "Not every renovation needs a full demolition or a six-figure budget. We focus on targeted improvements that get more from the space you have, at a scope and budget that suit you. Smaller repairs start at $300. Larger interior renovations are quoted after we review the scope."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "From $300",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "How we finish a job",
+      "layout": "icon-grid",
       "paragraphs": [
         "Before we call a renovation done, we check six things."
       ],
       "bullets": [],
+      "icons": [],
       "items": [
         {
+          "icon": "clipboard-check",
           "title": "Scope",
           "text": "Everything contracted is complete, including approved changes."
         },
         {
+          "icon": "ruler",
           "title": "Technical quality",
           "text": "Installations meet specifications and manufacturer recommendations."
         },
         {
+          "icon": "eye",
           "title": "Appearance",
           "text": "Alignment, symmetry, transitions and finishes look right."
         },
         {
+          "icon": "list-checks",
           "title": "Deficiencies",
           "text": "Anything outstanding in our scope is documented and fixed."
         },
         {
+          "icon": "brush-cleaning",
           "title": "Cleanliness",
           "text": "The area is clean and clear of dust and debris, and new materials are protected."
         },
         {
+          "icon": "key-round",
           "title": "Handover",
           "text": "We walk the space with you, answer questions and give you care and warranty information."
         }
       ],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     }
   ],
@@ -152,25 +199,30 @@
     "items": [
       {
         "photo": {
-          "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
+          "src": "/src/assets/photos/Kates kitchen best.jpg",
           "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
         },
-        "caption": "Diamond tile feature wall around a kitchen window. Tile installation by Rhinestone Tiling, 2018."
+        "caption": "Diamond tile feature wall by Rhinestone Tiling, 2018."
       },
       {
         "photo": {
-          "src": "/src/assets/photos/diamond-tile-vanity-backsplash.jpg",
+          "src": "/src/assets/photos/Kates vanity splash.jpg",
           "alt": "Bathroom vanity with a framed mirror and a diamond tile splash."
         },
-        "caption": "Matching diamond tile at the bathroom vanity, 2018."
+        "caption": "Matching diamond tile at the vanity, 2018."
       },
       {
         "photo": {
-          "src": "/src/assets/photos/tile-fireplace-surround-living-room.jpg",
+          "src": "/src/assets/photos/Kates fireplace.jpg",
           "alt": "Living room with a gas fireplace in dark tile, built-in shelves and a wall-mounted TV."
         },
-        "caption": "Hexagon tile fireplace feature wall, Rhinestone Tiling, December 2018."
+        "caption": "Hexagon tile fireplace wall, December 2018."
       }
     ]
+  },
+  "heroPhoto": {
+    "label": "Photo: hero photo (add file)",
+    "src": "/src/assets/photos/Kates kitchen best.jpg",
+    "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
   }
 }

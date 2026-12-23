@@ -2,13 +2,13 @@
 // One template for every town page, fed by src/content/towns/*.json and src/content/townTemplate.json
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import Faq from '../../components/Faq.astro';
-import Why from '../../components/Why.astro';
+import IconTile from '../../components/IconTile.astro';
 import Icon from '../../components/Icon.astro';
-import Card from '../../components/Card.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import { toPhotoIfPresent } from '../../data/images';
 import { townList, townBySlug, type Town } from '../../data/towns';
 import { services } from '../../data/services';
-import { townTemplate as t, fill } from '../../data/content';
+import { townTemplate as t, shared, fill } from '../../data/content';
 import { business, inquiry } from '../../data/site';
 
 export function getStaticPaths() {
@@ -22,6 +22,7 @@ const { entry } = Astro.props;
 const say = (line: string) => fill(line, { town: entry.name });
 const nearby = entry.nearby.map((slug) => townBySlug(slug)).filter((town): town is Town => Boolean(town));
 const faqs = t.faqs.map((item) => ({ question: say(item.question), answer: say(item.answer) }));
+const heroPhoto = toPhotoIfPresent(entry.heroPhoto);
 ---
 
 <PageLayout
@@ -29,55 +30,80 @@ const faqs = t.faqs.map((item) => ({ question: say(item.question), answer: say(i
   description={say(t.seo.description)}
   ctaProps={{ heading: say(t.cta.heading), text: t.cta.text, buttons: [{ label: t.cta.button, href: inquiry.quoteIn(entry.name) }] }}
 >
-  <PageHero eyebrow={say(t.eyebrow)} heading={t.heading} crumbs={[{ label: 'Service areas', href: '/service-areas/' }, { label: entry.name }]}>
+  <PageHero eyebrow={say(t.eyebrow)} heading={t.heading} crumbs={[{ label: 'Service areas', href: '/service-areas/' }, { label: entry.name }]} media={!!heroPhoto} mediaWidth={600} mediaGap={64} mediaFull>
+    <PhotoSlot slot="media" photo={entry.heroPhoto} ratio="h-60 lg:h-[480px]" loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 600px, 100vw" />
     <p>{say(entry.intro)}</p>
     {entry.localDetail && <p>{say(entry.localDetail)}</p>}
     <a slot="actions" href={inquiry.quoteIn(entry.name)} class="btn">{say(t.button)} <Icon name="arrow" /></a>
   </PageHero>
 
   <section aria-labelledby="do-title">
-    <div class="wrap section">
-      <h2 id="do-title" class="h2">{say(t.servicesHeading)}</h2>
-      <ul class="mt-6 grid gap-4">
+    <div class="wrap band">
+      <h2 id="do-title" class="h2-band">{say(t.servicesHeading)}</h2>
+      <ul class="mt-7 grid gap-6 md:grid-cols-2 lg:mt-10">
         {services.map((service) => (
-          <Card tag="li" class="grid gap-2 lg:grid-cols-[2fr_3fr] lg:gap-8 lg:px-8 lg:py-6">
-            <h3 class="h3-caps">{service.name}</h3>
-            <div>
-              <p>{service.summary}</p>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                {service.badge && <span class="badge mt-2">{service.status === 'upcoming' ? 'Status: Upcoming' : service.badge}</span>}
-                <a href={service.href} class="link flex min-h-11 items-center">{service.status === 'upcoming' ? 'Register your interest' : 'View service details'}</a>
-              </div>
+          <li class="flex flex-col rounded-lg border border-blush bg-white p-6">
+            <div class="flex items-start gap-4">
+              <IconTile name={service.icon} size={44} iconSize={22} />
+              <h3 class="h3-caps min-w-0 flex-1">{service.name}</h3>
             </div>
-          </Card>
+            <p class="mt-4">{service.summary}</p>
+            <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4">
+              {service.badge && <span class="badge">{service.status === 'upcoming' ? 'Status: Upcoming' : service.badge}</span>}
+              <a href={service.href} class="link flex min-h-11 items-center">{service.status === 'upcoming' ? 'Register your interest' : 'View service details'}</a>
+            </div>
+          </li>
         ))}
       </ul>
     </div>
   </section>
 
   <section aria-labelledby="property-title" class="bg-cream">
-    <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
-      <h2 id="property-title" class="h2">{say(t.propertyHeading)}</h2>
-      <p class="max-w-[40rem]">{t.propertyText}</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="why-title">
-    <div class="wrap section grid gap-8 lg:grid-cols-2 lg:gap-16">
-      <h2 id="why-title" class="h2 max-w-[28rem]">{say(t.whyHeading)}</h2>
-      <Why />
-    </div>
-  </section>
-
-  <section aria-labelledby="nearby-title" class="border-t border-rule bg-cream">
-    <div class="wrap section">
-      <h2 id="nearby-title" class="h2">{t.nearbyHeading}</h2>
-      <ul class="mt-6 flex flex-wrap gap-x-6">
-        {nearby.map((town) => <li><a href={town.href} class="link flex min-h-11 items-center">{town.name}</a></li>)}
-        <li><a href="/service-areas/" class="link flex min-h-11 items-center">All service areas</a></li>
+    <div class="wrap band">
+      <h2 id="property-title" class="h2-band">{say(t.propertyHeading)}</h2>
+      <ul class="mt-7 grid gap-x-8 gap-y-4 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+        {t.propertyItems.map((item) => (
+          <li class="flex items-start gap-3 [text-wrap:pretty]"><Icon name="check" size={24} class="mt-px flex-none text-maroon" /><span>{item}</span></li>
+        ))}
       </ul>
     </div>
   </section>
 
-  <Faq items={faqs} />
+  <section aria-labelledby="why-title">
+    <div class="wrap band">
+      <h2 id="why-title" class="h2-band">{say(t.whyHeading)}</h2>
+      <ul class="mt-7 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:mt-10">
+        {shared.why.points.map((point) => (
+          <li class="flex items-start gap-4">
+            <IconTile name={point.icon} size={44} iconSize={22} />
+            <div class="min-w-0 flex-1">
+              <h3 class="text-[1.25rem] font-semibold leading-[1.3]">{point.title}</h3>
+              <p class="mt-2 [text-wrap:pretty]">{point.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title" class="bg-cream">
+    <div class="wrap band">
+      <h2 id="faq-title" class="h2-band">{shared.faqHeading}</h2>
+      <dl class="mt-7 grid gap-6 md:grid-cols-3 lg:mt-10">
+        {faqs.map((item) => (
+          <div class="rounded-lg border border-blush bg-white p-6">
+            <dt class="text-[1.25rem] font-semibold leading-[1.3]">{item.question}</dt>
+            <dd class="mt-2 [text-wrap:pretty]">{item.answer}</dd>
+          </div>
+        ))}
+      </dl>
+      <nav aria-label={t.nearbyHeading} class="mt-8 flex flex-col gap-x-6 gap-y-1 rounded-lg bg-white px-6 py-5 md:flex-row md:flex-wrap md:items-center">
+        <p class="font-semibold text-maroon">{t.nearbyHeading}</p>
+        <ul class="flex flex-wrap gap-x-6">
+          {nearby.map((town) => <li><a href={town.href} class="link flex min-h-11 items-center">{town.name}</a></li>)}
+          <li><a href="/service-areas/" class="link flex min-h-11 items-center">All service areas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
 </PageLayout>

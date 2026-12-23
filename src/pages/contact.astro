@@ -49,10 +49,13 @@ const yesNo = ['Yes', 'No', 'Not sure'];
         <Card variant="plum">
           <h2 class="h3-caps lg:text-[2rem]">{page.callHeading}</h2>
           <ul class="mt-3">
-            <li><a href={phoneHref} class="flex min-h-11 items-center font-semibold underline underline-offset-4">{business.phone}</a></li>
-            <li><a href={`mailto:${business.email}`} class="flex min-h-11 items-center font-semibold underline underline-offset-4">{business.email}</a></li>
+            <li><a href={phoneHref} class="flex min-h-11 items-center gap-3 font-semibold underline underline-offset-4"><Icon name="phone" size={24} class="flex-none text-rose" />{business.phone}</a></li>
+            <li><a href={`mailto:${business.email}`} class="flex min-h-11 items-center gap-3 font-semibold underline underline-offset-4"><Icon name="mail" size={24} class="flex-none text-rose" />{business.email}</a></li>
           </ul>
-          <ul class="mt-3 space-y-1">{business.hours.map((line) => <li>{line}</li>)}</ul>
+          <div class="mt-3 flex items-start gap-3">
+            <Icon name="clock" size={24} class="mt-px flex-none text-rose" />
+            <ul class="min-w-0 flex-1 space-y-1">{business.hours.map((line) => <li>{line}</li>)}</ul>
+          </div>
           {page.timeZoneNote && <p class="mt-3">{page.timeZoneNote}</p>}
           {socialLinks.length > 0 && (
             <ul class="mt-3 flex flex-wrap gap-x-6">

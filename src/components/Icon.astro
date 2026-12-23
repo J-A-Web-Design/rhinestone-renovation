@@ -1,22 +1,22 @@
 ---
-// Inline icons. They take the text colour and are hidden from screen readers.
+// The one icon component. Lucide line icons as inline SVG: they take the text colour and are hidden from screen readers.
+import { iconSvgs } from '../data/icons';
+import type { IconName } from '../data/iconNames';
+
+// Older names used across the templates, mapped to their Lucide names
+const legacy = { arrow: 'arrow-right', chevron: 'chevron-right', pin: 'map-pin', close: 'x', home: 'house' } as const;
+type Legacy = keyof typeof legacy;
+
 interface Props {
-  name: 'arrow' | 'arrow-down' | 'chevron' | 'pin' | 'menu' | 'close' | 'user' | 'calendar' | 'heart' | 'shield';
+  name: IconName | Legacy;
   size?: number;
   class?: string;
 }
 const { name, size = 20, class: className } = Astro.props;
-const paths = {
-  arrow: 'M4 12h16M14 6l6 6-6 6',
-  'arrow-down': 'M12 4v16M6 14l6 6 6-6',
-  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-7 8-7s8 3 8 7',
-  calendar: 'M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 10h16M8 3v4M16 3v4',
-  heart: 'M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z',
-  shield: 'M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3zM9 12l2 2 4-4',
-  chevron: 'M9 6l6 6-6 6',
-  pin: 'M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
-  menu: 'M4 7h16M4 12h16M4 17h16',
-  close: 'M6 6l12 12M18 6L6 18',
-};
+const key = (name in legacy ? legacy[name as Legacy] : name) as IconName;
+const svg = iconSvgs[key];
+if (!svg) throw new Error(`Icon "${name}" is not in src/data/icons.ts`);
+// Keep only the drawing. The wrapper below sets the size, stroke and colour.
+const inner = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 ---
-<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class={className}><path d={paths[name]} /></svg>
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class={className} set:html={inner} />

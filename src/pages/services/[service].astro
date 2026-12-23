@@ -2,16 +2,13 @@
 // One template for every service page, fed by src/content/services/*.json
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import Faq from '../../components/Faq.astro';
-import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
-import Sections from '../../components/Sections.astro';
-import Card from '../../components/Card.astro';
-import Testimonial from '../../components/Testimonial.astro';
+import ServiceBands from '../../components/ServiceBands.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import { toPhotoIfPresent } from '../../data/images';
 import { services, type Service } from '../../data/services';
 import { townList } from '../../data/towns';
 import { business, inquiry } from '../../data/site';
-import { toPhotoIfPresent } from '../../data/images';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { service: service.slug }, props: { service } }));
@@ -23,21 +20,8 @@ interface Props {
 const { service } = Astro.props;
 const upcoming = service.status === 'upcoming';
 const others = services.filter((item) => item.slug !== service.slug);
-const gallery = service.gallery.items
-  .map((item) => ({ photo: toPhotoIfPresent(item.photo), caption: item.caption }))
-  .filter((item): item is { photo: NonNullable<typeof item.photo>; caption: string } => Boolean(item.photo));
 const action = upcoming ? inquiry.safety : inquiry.quote;
-// Sections after the headed ones keep alternating white and ivory.
-let flip = service.sections.length % 2 === 0 ? 0 : 1;
-const bg = () => (flip++ % 2 === 1 ? 'bg-cream' : '');
-const steps = service.howItWorks;
-const stepsBg = steps?.items.length ? bg() : '';
-const galleryBg = gallery.length > 0 ? bg() : '';
-const testimonialBg = service.testimonial ? bg() : '';
-const faqBg = service.faqs.length > 0 ? bg() : '';
-const otherBg = bg();
-const whereBg = bg();
-const cardOn = (tone: string) => (tone ? 'white' : 'ivory') as 'white' | 'ivory';
+const heroPhoto = toPhotoIfPresent(service.heroPhoto);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -56,84 +40,11 @@ const schema = {
   schema={[schema]}
   ctaProps={{ buttons: [{ label: service.ctaButton, href: action }, { label: 'Work With Us', href: inquiry.work }] }}
 >
-  <PageHero eyebrow={service.eyebrow} heading={service.heading} badge={service.badge} crumbs={[{ label: 'Services', href: '/services/' }, { label: service.name }]}>
+  <PageHero eyebrow={service.eyebrow} heading={service.heading} badge={service.badge} crumbs={[{ label: 'Services', href: '/services/' }, { label: service.name }]} media={!!heroPhoto} mediaWidth={600} mediaGap={64} mediaFull>
+    <PhotoSlot slot="media" photo={service.heroPhoto} ratio="h-60 lg:h-[480px]" loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 600px, 100vw" />
     {service.intro.map((paragraph) => <p>{paragraph}</p>)}
     <a slot="actions" href={action} class="btn">{service.ctaButton} <Icon name="arrow" /></a>
   </PageHero>
 
-  <Sections sections={service.sections} prefix="section" />
-
-  {steps && steps.items.length > 0 && (
-    <section aria-labelledby="steps-title" class={stepsBg}>
-      <div class="wrap section">
-        <h2 id="steps-title" class="h2">{steps.heading}</h2>
-        <ol class="mt-8 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:gap-4">
-          {steps.items.map((item, i) => (
-            <>
-              {i > 0 && <li aria-hidden="true" class="flex justify-center text-crimson"><Icon name="arrow-down" size={32} class="lg:hidden" /><Icon name="arrow" size={32} class="hidden lg:block" /></li>}
-              <Card tag="li" variant={cardOn(stepsBg)} class="flex-1 self-stretch">
-                <h3 class="h3-caps">{item.title}</h3>
-                <p class="mt-2">{item.text}</p>
-              </Card>
-            </>
-          ))}
-        </ol>
-        {steps.note && <p class="mt-8">{steps.note}</p>}
-      </div>
-    </section>
-  )}
-
-  {gallery.length > 0 && (
-    <section aria-labelledby="gallery-title" class={galleryBg}>
-      <div class="wrap section">
-        <h2 id="gallery-title" class="h2">{service.gallery.heading}</h2>
-        <ul class="mt-8 grid gap-8 sm:grid-cols-2">
-          {gallery.map((item) => (
-            <li>
-              <Image src={item.photo.src} alt={item.photo.alt} widths={[480, 720, 960]} sizes="(min-width: 640px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-lg object-cover" />
-              <p class="mt-3">{item.caption}</p>
-            </li>
-          ))}
-        </ul>
-        <a href="/projects/" class="link mt-6 flex min-h-11 items-center">{service.gallery.link}</a>
-      </div>
-    </section>
-  )}
-
-  {service.showLegacyLink && (
-    <section aria-label="Earlier work" class="border-t border-rule">
-      <div class="wrap py-8">
-        <p>See earlier tile work on our legacy portfolio, <a href={business.legacy.url} class="link">{business.legacy.label}</a>.</p>
-      </div>
-    </section>
-  )}
-
-  {service.testimonial && <Testimonial who={service.testimonial} bg={testimonialBg} />}
-
-  {service.faqs.length > 0 && <Faq items={service.faqs} bg={faqBg} />}
-
-  <section aria-labelledby="other-title" class={otherBg}>
-    <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
-      <h2 id="other-title" class="h2">Our other services</h2>
-      <ul class="grid max-w-[40rem] gap-3">
-        {others.map((item) => (
-          <Card tag="li" variant={cardOn(otherBg)} class="py-4 lg:py-4">
-            <a href={item.href} class="link flex min-h-11 items-center">{item.name}</a>
-            <p>{item.summary}</p>
-          </Card>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="where-title" class={whereBg}>
-    <div class="wrap section">
-      <h2 id="where-title" class="h2">Where we work</h2>
-      <ul class="mt-6 flex flex-wrap gap-x-6">
-        {townList.map((town) => <li><a href={town.href} class="link flex min-h-11 items-center">{town.name}</a></li>)}
-        <li><a href="/service-areas/" class="link flex min-h-11 items-center">All service areas</a></li>
-        <li><a href="/contact/" class="link flex min-h-11 items-center">Contact us</a></li>
-      </ul>
-    </div>
-  </section>
+  <ServiceBands service={service} {others} />
 </PageLayout>

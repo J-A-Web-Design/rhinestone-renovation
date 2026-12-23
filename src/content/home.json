@@ -25,12 +25,20 @@
     "text": "Bring in Rhinestone for one scope, or coordinate several services on the same site."
   },
   "why": {
-    "heading": "Why teams call Rhinestone"
+    "heading": "Why teams call Rhinestone",
+    "eyebrow": "Why Rhinestone",
+    "intro": "For Calgary contractors and property teams, that means knowing what’s included, what’s still open and what’s ready to hand over.",
+    "photo": {
+      "label": "Photo: completed project interior (add file)",
+      "src": "",
+      "alt": ""
+    }
   },
   "audiences": {
     "heading": "Who we work with",
     "items": [
       {
+        "icon": "house",
         "title": "Homeowners and business owners",
         "text": "Interior renovations, repairs and upgrades, from a single grout repair to a multi-room refresh.",
         "links": [
@@ -41,6 +49,7 @@
         ]
       },
       {
+        "icon": "building-2",
         "title": "General contractors and developers",
         "text": "Final-stage construction cleaning and independent deficiency walkthroughs for multi-unit and commercial projects.",
         "links": [
@@ -55,6 +64,7 @@
         ]
       },
       {
+        "icon": "key-round",
         "title": "Property managers and real estate professionals",
         "text": "A dependable partner for renovations, cleaning and deficiency documentation.",
         "links": [
@@ -65,6 +75,7 @@
         ]
       },
       {
+        "icon": "handshake",
         "title": "Designers and tradespeople",
         "text": "Referrals, partnerships and the Rhinestone Roster.",
         "links": [
@@ -84,11 +95,11 @@
     "button": "Read Our Story",
     "featured": {
       "photo": {
-        "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
+        "src": "/src/assets/photos/Kates kitchen best.jpg",
         "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter.",
         "label": "Photo: diamond tile kitchen, 2018 (add file)"
       },
-      "caption": "Diamond tile feature wall, installed by Rhinestone Tiling."
+      "caption": "Diamond tile feature wall by Rhinestone Tiling."
     },
     "secondary": "View Our Work"
   }

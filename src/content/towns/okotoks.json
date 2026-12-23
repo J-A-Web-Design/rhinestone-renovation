@@ -1,10 +1,15 @@
 {
-  "name": "Okotoks",
-  "order": 5,
-  "intro": "Okotoks is south of Calgary. We work with homeowners, property teams and contractors there on finish work, cleaning and closeout.",
-  "localDetail": "",
-  "nearby": [
-    "calgary",
-    "high-river"
-  ]
+ "name": "Okotoks",
+ "order": 5,
+ "intro": "Okotoks is south of Calgary. We work with homeowners, property teams and contractors there on finish work, cleaning and closeout.",
+ "localDetail": "",
+ "nearby": [
+  "calgary",
+  "high-river"
+ ],
+ "heroPhoto": {
+  "label": "Photo: hero photo (add file)",
+  "src": "/src/assets/photos/Kates vanity splash.jpg",
+  "alt": "Powder room with a white vanity, a diamond tile backsplash and a framed mirror."
+ }
 }

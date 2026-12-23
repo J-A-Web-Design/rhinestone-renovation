@@ -2,11 +2,15 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
+import IconTile from '../../components/IconTile.astro';
 import Card from '../../components/Card.astro';
 import CardButton from '../../components/CardButton.astro';
 import { servicesPage as page } from '../../data/content';
 import { services } from '../../data/services';
 import { inquiry } from '../../data/site';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import { toPhotoIfPresent } from '../../data/images';
+const heroPhoto = toPhotoIfPresent(page.heroPhoto);
 ---
 
 <PageLayout
@@ -14,7 +18,8 @@ import { inquiry } from '../../data/site';
   description={page.seo.description}
   ctaProps={{ heading: page.cta.heading, text: page.cta.text, buttons: [{ label: page.cta.button, href: inquiry.quote }] }}
 >
-  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Services' }]}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Services' }]} media={!!heroPhoto} mediaWidth={600} mediaGap={64} mediaFull>
+    <PhotoSlot slot="media" photo={page.heroPhoto} ratio="h-60 lg:h-[460px]" loading="eager" fetchpriority="high" sizes="(min-width: 1024px) 600px, 100vw" />
     <p>{page.text}</p>
     <a slot="actions" href={inquiry.quote} class="btn">{page.button} <Icon name="arrow" /></a>
   </PageHero>
@@ -23,8 +28,11 @@ import { inquiry } from '../../data/site';
     <div class="wrap py-8 lg:py-[4.5rem]">
       <ul class="grid gap-4">
         {services.map((service) => (
-          <Card tag="li" class="grid gap-4 lg:grid-cols-2 lg:gap-8 lg:px-10">
-            <h2 class="h3-caps lg:text-[1.75rem]">{service.name}</h2>
+          <Card tag="li" class="grid gap-4 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-x-12">
+            <div class="flex items-start gap-4">
+              <IconTile name={service.icon} />
+              <h2 class="h3-caps min-w-0 flex-1 lg:text-[1.75rem]">{service.name}</h2>
+            </div>
             <div class="flex flex-col">
               <p>{service.summary}</p>
               {service.highlights.length > 0 && (

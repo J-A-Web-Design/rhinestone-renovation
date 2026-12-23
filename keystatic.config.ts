@@ -1,5 +1,6 @@
 // The editor at /keystatic. Every page's words, the service pages, the town pages and each photo are edited here.
 import { collection, config, fields, singleton } from '@keystatic/core';
+import { iconNames } from './src/data/iconNames';
 
 const image = (label: string) =>
   fields.object(
@@ -33,6 +34,9 @@ const text = (label: string, description?: string) => fields.text({ label, descr
 const long = (label: string, description?: string) => fields.text({ label, description, multiline: true });
 const list = (label: string, itemLabel: string) =>
   fields.array(fields.text({ label: itemLabel }), { label, itemLabel: (props) => props.value || itemLabel });
+// A Lucide icon picked by name. The site draws it as a line icon in a tile or beside the text.
+const iconSelect = (label: string, defaultValue: (typeof iconNames)[number] = 'hammer') =>
+  fields.select({ label, options: iconNames.map((value) => ({ label: value, value })), defaultValue });
 const titled = (label: string) =>
   fields.array(fields.object({ title: text('Title'), text: long('Text') }), {
     label,
@@ -77,6 +81,53 @@ const sections = (label: string) =>
     }),
     { label, itemLabel: (props) => props.fields.heading.value || 'Section' },
   );
+// Service page sections. The layout picks how the section is drawn; the other fields feed specific layouts.
+const iconOptional = (label: string) =>
+  fields.select({ label, options: [{ label: 'No icon', value: '' }, ...iconNames.map((value) => ({ label: value, value }))], defaultValue: '' });
+const serviceSections = (label: string) =>
+  fields.array(
+    fields.object({
+      heading: text('Heading'),
+      layout: fields.select({
+        label: 'Layout',
+        description: 'Neighbouring sections should use different layouts. Panels placed one after another share one band.',
+        options: [
+          { label: 'Text and list', value: 'default' },
+          { label: 'Checklist (bullets with check marks, 3 or 2 columns)', value: 'checklist' },
+          { label: 'Audience cards (bullets with icons)', value: 'audience' },
+          { label: 'Panel (sits beside the next panel, heading inside)', value: 'panel' },
+          { label: 'Two panels, one per paragraph (heading above)', value: 'panels-by-paragraph' },
+          { label: 'Icon grid (titled items with icons)', value: 'icon-grid' },
+          { label: 'Long steps (titled items as rows)', value: 'steps' },
+          { label: 'Text with a side card', value: 'text-aside' },
+          { label: 'Text card (neighbouring text cards share one band)', value: 'text-card' },
+        ],
+        defaultValue: 'default',
+      }),
+      paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), { label: 'Paragraphs', itemLabel: (props) => props.value.slice(0, 40) || 'Paragraph' }),
+      bullets: list('Bullet list', 'Item'),
+      icons: fields.array(iconSelect('Icon', 'building-2'), { label: 'Icons for the bullets (audience cards only, same order)', itemLabel: (props) => props.value }),
+      items: fields.array(fields.object({ icon: iconOptional('Icon (icon grid only)'), title: text('Title'), text: long('Text') }), {
+        label: 'Titled items',
+        itemLabel: (props) => props.fields.title.value || 'Item',
+      }),
+      itemsStyle: fields.select({
+        label: 'How to show the titled items (text and list layout)',
+        options: [
+          { label: 'Checklist', value: 'list' },
+          { label: 'Steps in order, joined by arrows', value: 'steps' },
+        ],
+        defaultValue: 'list',
+      }),
+      highlight: text('Big line in a dark panel', 'For example: From $300. Shown in rose under the heading. Leave empty for none.'),
+      aside: fields.object(
+        { heading: text('Card heading'), items: list('Card list', 'Item') },
+        { label: 'Side card (text with a side card layout)' },
+      ),
+      note: long('Paragraph after the lists'),
+    }),
+    { label, itemLabel: (props) => props.fields.heading.value || 'Section' },
+  );
 const captioned = (label: string) =>
   fields.array(fields.object({ photo: image('Photo'), caption: text('Caption') }), {
     label,
@@ -110,6 +161,7 @@ export default config({
         name: fields.slug({ name: { label: 'Service name' }, slug: { label: 'Page address' } }),
         shortName: text('Short name'),
         cardTitle: text('Title on the home page cards', 'Two lines, split with a | where the line breaks. For example: Construction|cleaning.'),
+        icon: iconSelect('Icon on the service cards', 'hammer'),
         order: fields.integer({ label: 'Order in lists', validation: { min: 1 } }),
         status: fields.select({
           label: 'Status',
@@ -119,6 +171,7 @@ export default config({
           ],
           defaultValue: 'available',
         }),
+        heroPhoto: slot('Hero photo (optional)', 'Shown beside the opening text on desktop and under the large line on phones. Leave the image empty for a text-only opening. Alt text is required once an image is chosen.'),
         badge: text('Status badge', 'For example: Coming April 2027. Leave empty for none.'),
         homeSummary: long('Text on the home page card'),
         cardLink: text('Link text on the home page card'),
@@ -128,7 +181,7 @@ export default config({
         eyebrow: text('Page label (the only h1)', 'Include the main search words, for example: Construction cleaning in Calgary.'),
         heading: text('Large line under the label'),
         intro: list('Opening paragraphs', 'Paragraph'),
-        sections: sections('Sections'),
+        sections: serviceSections('Sections'),
         howItWorks: fields.object(
           {
             heading: text('Heading'),
@@ -165,6 +218,7 @@ export default config({
         name: fields.slug({ name: { label: 'Town name' }, slug: { label: 'Page address', description: 'For example high-river gives /service-areas/high-river/.' } }),
         order: fields.integer({ label: 'Order in lists', validation: { min: 1 } }),
         intro: long('Opening paragraph for this town'),
+        heroPhoto: slot('Hero photo (optional)', 'Shown beside the opening text on desktop and under the large line on phones. Leave the image empty for a text-only opening. Alt text is required once an image is chosen.'),
         localDetail: long('Local detail (optional)', 'A real project, quote or local detail. Leave empty to show nothing.'),
         nearby: fields.array(fields.relationship({ label: 'Town', collection: 'towns', validation: { isRequired: true } }), {
           label: 'Nearby towns',
@@ -216,11 +270,19 @@ export default config({
           { label: 'Hero' },
         ),
         services: fields.object({ heading: text('Heading'), text: long('Line beside the heading') }, { label: 'Services section' }),
-        why: fields.object({ heading: text('Heading') }, { label: 'Why Rhinestone section (points are in Shared text)' }),
+        why: fields.object(
+          {
+            eyebrow: text('Small line above the heading'),
+            heading: text('Heading'),
+            intro: long('Paragraph under the heading'),
+            photo: slot('Photo under the paragraph', 'Shown at 493 x 230 on desktop and full width x 220 on mobile. Use a real project photo, uncropped in the file. For example: Photo: completed project interior (add file)'),
+          },
+          { label: 'Why Rhinestone section (points are in Shared text)' },
+        ),
         audiences: fields.object(
           {
             heading: text('Heading'),
-            items: fields.array(fields.object({ title: text('Title'), text: long('Text'), links: links('Links') }), {
+            items: fields.array(fields.object({ icon: iconSelect('Icon', 'house'), title: text('Title'), text: long('Text'), links: links('Links') }), {
               label: 'Groups',
               itemLabel: (props) => props.fields.title.value || 'Group',
             }),
@@ -249,6 +311,7 @@ export default config({
         seo: seo(),
         eyebrow: text('Page label (the only h1)'),
         heading: text('Large line'),
+        heroPhoto: slot('Hero photo', 'Shown beside the opening text on desktop and under the large line on phones. Use the file as supplied, uncropped. Alt text is required.'),
         text: long('Introduction'),
         button: text('Button'),
         rows: fields.object(
@@ -286,21 +349,19 @@ export default config({
         intro: list('Opening paragraphs', 'Paragraph'),
         tagline: list('Two lines under the opening', 'Line'),
         heroPhoto: slot('Photo beside the opening text', 'For example: Photo: portrait of Brooke (add file)'),
-        pullQuote: long('Large quote'),
         story: fields.object(
           {
             heading: text('Heading'),
             subtitle: text('Line under the heading'),
             byline: text('Byline'),
-            journey: list('Journey steps, in order', 'Step'),
-            paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), {
-              label: "Brooke's story, in her words",
-              description: 'The paragraph that begins "As an autistic entrepreneur" is [Brooke to confirm before launch].',
-              itemLabel: (props) => props.value.slice(0, 40) || 'Paragraph',
-            }),
-            quote: text('Quote after the story'),
-            photo: slot('Photo', 'For example: Photo: diamond tile kitchen, 2018 (add file)'),
+            photo: slot('Photo in the header row', 'For example: Photo: diamond tile kitchen, 2018 (add file)'),
             caption: text('Photo caption'),
+            blocks: titled('Three story cards'),
+            how: fields.object(
+              { heading: text('Heading'), text: long('Text', 'This is the "As an autistic entrepreneur" paragraph. [Brooke to confirm before launch]') },
+              { label: 'Rose pink card (How I work)' },
+            ),
+            closing: long('Line in the plum card'),
           },
           { label: 'From Rhinestones to Rhinestone' },
         ),
@@ -314,7 +375,6 @@ export default config({
           },
           { label: 'Four pillars' },
         ),
-        meaning: fields.object({ heading: text('Heading'), items: titled('Items'), closing: text('Closing line') }, { label: 'What the name means' }),
         mission: fields.object(
           { heading: text('Heading'), text: long('Text') },
           { label: 'Mission [Brooke to confirm before launch]' },
@@ -327,14 +387,16 @@ export default config({
           {
             heading: text('Heading'),
             highlights: fields.array(
-              fields.object({ big: text('Big line'), label: text('Small label') }),
+              fields.object({ icon: iconSelect('Icon', 'award'), big: text('Big line'), label: text('Small label') }),
               { label: 'Highlight cards (three, burgundy)', itemLabel: (props) => props.fields.big.value || 'Highlight' },
             ),
-            details: list('Detail cards (four, ivory)', 'Detail'),
+            details: fields.array(fields.object({ icon: iconSelect('Icon', 'building-2'), text: text('Detail') }), {
+              label: 'Detail lines (four, with an icon before each)',
+              itemLabel: (props) => props.fields.text.value || 'Detail',
+            }),
           },
           { label: 'Experience and credentials' },
         ),
-        today: fields.object({ heading: text('Heading'), text: long('Text'), link: text('Link text') }, { label: 'Who we are today' }),
         founder: fields.object(
           {
             eyebrow: text('Small line above the name'),
@@ -346,7 +408,18 @@ export default config({
           },
           { label: 'Founder' },
         ),
-        testimonialHeading: text('Heading above the recommendation'),
+        unused: fields.object(
+          {
+            pullQuote: long('Large quote (was under the opening)'),
+            journey: list('Journey steps (was in the story)', 'Step'),
+            storyQuote: long('Quote after the story'),
+            meaning: fields.object({ heading: text('Heading'), items: titled('Items'), closing: text('Closing line') }, { label: 'What the name means' }),
+            today: fields.object({ heading: text('Heading'), text: long('Text'), link: text('Link text') }, { label: 'Who we are today' }),
+            how: fields.object({ heading: text('Heading'), items: list('Sayings', 'Saying') }, { label: 'How we work' }),
+            testimonialHeading: text('Heading above the recommendation'),
+          },
+          { label: 'Unused content (not shown on the page)' },
+        ),
         cta: fields.object({ heading: text('Heading'), text: long('Text'), primary: text('First button (white)'), secondary: text('Second button (rose pink)') }, { label: 'Closing band' }),
       },
     }),
@@ -358,6 +431,7 @@ export default config({
         seo: seo(),
         eyebrow: text('Page label (the only h1)'),
         heading: text('Large line'),
+        heroPhoto: slot('Hero photo', 'Shown beside the opening text on desktop and under the large line on phones. Use the file as supplied, uncropped. Alt text is required.'),
         text: long('Introduction'),
         reference: fields.object(
           {
@@ -441,7 +515,15 @@ export default config({
           { heading: text('Heading'), text: long('Text'), primary: text('First button'), secondary: text('Second button') },
           { label: 'Closing band on most pages' },
         ),
-        why: fields.object({ points: titled('Four points') }, { label: 'Why teams call Rhinestone' }),
+        why: fields.object(
+          {
+            points: fields.array(fields.object({ icon: iconSelect('Icon (shown on the home page)', 'ruler'), title: text('Title'), text: long('Text') }), {
+              label: 'Four points',
+              itemLabel: (props) => props.fields.title.value || 'Point',
+            }),
+          },
+          { label: 'Why teams call Rhinestone' },
+        ),
         faqHeading: text('Heading above questions'),
         testimonials: fields.object(
           {
@@ -562,7 +644,7 @@ export default config({
         button: text('Button', TOWN_TOKENS),
         servicesHeading: text('Services heading', TOWN_TOKENS),
         propertyHeading: text('Property types heading', TOWN_TOKENS),
-        propertyText: long('Property types text'),
+        propertyItems: list('Property types (one per checklist item)', 'Property type'),
         whyHeading: text('Why heading', TOWN_TOKENS),
         nearbyHeading: text('Nearby areas heading'),
         faqs: questions('Questions'),

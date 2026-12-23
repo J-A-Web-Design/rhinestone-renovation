@@ -11,8 +11,11 @@ interface Props {
   heading?: string;
   text?: string;
   buttons?: Button[];
+  // Taller band with a larger heading (About page).
+  large?: boolean;
 }
 const {
+  large = false,
   heading = shared.cta.heading,
   text = shared.cta.text,
   buttons = [
@@ -23,10 +26,10 @@ const {
 ---
 
 <section aria-labelledby="cta-title" class="on-dark bg-maroon text-white">
-  <div class="wrap flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-14">
+  <div class:list={['wrap flex flex-col gap-6', large ? 'py-[6.25rem] lg:flex-row lg:items-center lg:justify-between lg:py-16' : 'py-12 lg:flex-row lg:items-center lg:justify-between lg:py-14']}>
     <div>
-      <h2 id="cta-title" class="font-display text-4xl font-semibold uppercase leading-[1.1] lg:text-[2.75rem]">{fill(heading)}</h2>
-      <p class="mt-3 max-w-[34rem] text-[1.25rem] leading-normal">{text}</p>
+      <h2 id="cta-title" class:list={['font-display text-4xl font-semibold uppercase', large ? 'leading-[1.04] lg:max-w-[41.5rem] lg:text-5xl' : 'leading-[1.1] lg:text-[2.75rem]']}>{fill(heading)}</h2>
+      <p class:list={['mt-3 text-[1.25rem]', large ? 'max-w-[36rem] leading-[1.4]' : 'max-w-[34rem] leading-normal']}>{text}</p>
     </div>
     <div class="flex w-full flex-none flex-col gap-3 sm:w-auto sm:flex-row lg:self-center">
       {buttons.map((button, i) => (

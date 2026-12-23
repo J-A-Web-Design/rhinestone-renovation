@@ -10,9 +10,12 @@
   --color-plum: #2e1f2e;
   --color-cream: #f5f1e6;
   --color-rose: #d98ba9;
-  --color-blush: #e9dce3;
+  --color-blush: #e8dee3;
   --color-mist: #ebebeb;
   --color-rule: #d8d2c8;
+  --color-muted: #6b5a6b;
+  --color-line: #d8cbd3;
+  --color-line-soft: #e3d9de;
   --color-rule-dark: #5b4759;
   --color-field: #7a6678;
   /* One radius for every solid button. Cards use rounded-lg (8px). */
@@ -39,6 +42,10 @@
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-16; }
   .section { @apply py-12 lg:py-[5.5rem]; }
+  /* Service page bands: 48px top and bottom on phones, 72px on desktop, 120px side padding on wide screens */
+  .band { @apply py-12 lg:py-[4.5rem]; }
+  .band-wrap { @apply mx-auto w-full max-w-[90rem] px-6 lg:px-12 xl:px-[7.5rem]; }
+  .h2-band { @apply font-display text-[2rem] font-semibold uppercase leading-[1.1] lg:text-5xl; }
 
   /* Eyebrows are text only and may be smaller than the base size */
   .eyebrow { @apply font-body text-[0.8125rem] font-bold uppercase tracking-[0.16em]; }
@@ -47,7 +54,15 @@
   /* Inner-page hero text: 40px on phones, 72px at most on desktop. Balanced wrapping only from 768px up. */
   .display-inner { @apply font-display font-semibold uppercase; font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height: 1.05; text-wrap: pretty; }
   @media (min-width: 48rem) { .display-inner { text-wrap: balance; } }
+  /* The last two words stay together. Between 1024px and 1165px the photo column leaves too little room, so they may split. */
+  .join { white-space: nowrap; }
+  @media (min-width: 64rem) and (max-width: 72.75rem) { .join { white-space: normal; } }
+  /* From 1024px every inner page hero uses one size: 64px, 66px line, tight tracking */
+  @media (min-width: 64rem) { .display-inner { font-size: 4rem; line-height: 4.125rem; letter-spacing: -1.15px; } }
   .h2 { @apply font-display text-4xl font-semibold uppercase leading-[1.1] lg:text-[2.75rem]; }
+  /* Photo captions: one style everywhere. Muted plum passes 4.5:1 on white and ivory. */
+  .caption { @apply mt-3 text-left text-base leading-normal text-muted; font-style: normal; text-wrap: pretty; }
+  .card-title { @apply font-display text-[1.75rem] font-semibold uppercase leading-[normal] text-inherit; }
   .h3-caps { @apply font-display text-[1.5rem] font-semibold uppercase leading-[1.2]; }
   .h3 { @apply font-display text-[1.5rem] font-medium leading-[1.2]; }
 
@@ -77,9 +92,20 @@
   .card { @apply rounded-lg p-6 lg:p-8; }
   .card-ivory { @apply bg-cream text-plum; }
   .card-white { @apply bg-white text-plum; }
+  .card-rose { @apply bg-rose text-plum; }
   .card-plum { @apply bg-plum text-white; }
   .badge-light { @apply inline-flex items-center bg-white px-3 py-1.5 font-semibold text-maroon; }
   .badge { @apply inline-flex items-center bg-plum px-3 py-1.5 font-semibold text-white; }
+
+  /* Services menu: the chevron points down, and up while the menu is open */
+  .dropdown-toggle svg, .accordion-toggle svg { rotate: 90deg; }
+  .dropdown-toggle[aria-expanded='true'] svg, .accordion-toggle[aria-expanded='true'] svg { rotate: -90deg; }
+  .dropdown-item:focus-visible { outline: 3px solid var(--color-plum); outline-offset: -3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .dropdown-toggle svg, .accordion-toggle svg { transition: rotate 0.15s ease; }
+    .dropdown-panel:not([hidden]) { animation: dropdown-in 0.12s ease-out; }
+    @keyframes dropdown-in { from { opacity: 0; translate: 0 -4px; } }
+  }
 
   .mobile-menu {
     @apply fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-4/5 max-w-sm border-0 bg-plum p-0 text-white;

@@ -1,0 +1,372 @@
+---
+// Every band under a service page hero. Each section picks its layout in /keystatic, and the bands alternate white and ivory.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import IconTile from './IconTile.astro';
+import { shared } from '../data/content';
+import { townList } from '../data/towns';
+import { toPhotoIfPresent } from '../data/images';
+import { business } from '../data/site';
+import type { Section, Service } from '../data/services';
+
+interface Props {
+  service: Service;
+  others: Service[];
+}
+const { service, others } = Astro.props;
+
+const gallery = service.gallery.items
+  .map((item) => ({ photo: toPhotoIfPresent(item.photo), caption: item.caption }))
+  .filter((item): item is { photo: NonNullable<typeof item.photo>; caption: string } => Boolean(item.photo));
+const steps = service.howItWorks;
+const hasFlow = Boolean(steps && steps.items.length > 0) || gallery.length > 0;
+const testimonial = service.testimonial ? shared.testimonials[service.testimonial] : undefined;
+
+// Panels that follow each other share one band. Everything else gets its own band.
+type Band =
+  | { kind: 'section'; section: Section }
+  | { kind: 'panels'; sections: Section[] }
+  | { kind: 'cards'; sections: Section[] }
+  | { kind: 'flow' }
+  | { kind: 'testimonial'; who: 'tom' | 'donna' }
+  | { kind: 'faq' }
+  | { kind: 'other' };
+const bands: Band[] = [];
+let group: Section[] | null = null;
+let groupLayout = '';
+for (const section of service.sections) {
+  if (section.layout === 'panel' || section.layout === 'text-card') {
+    if (!group || groupLayout !== section.layout) {
+      group = [];
+      groupLayout = section.layout;
+      bands.push({ kind: section.layout === 'panel' ? 'panels' : 'cards', sections: group });
+    }
+    group.push(section);
+  } else {
+    group = null;
+    groupLayout = '';
+    bands.push({ kind: 'section', section });
+  }
+}
+if (hasFlow) bands.push({ kind: 'flow' });
+if (service.testimonial && testimonial?.approved) bands.push({ kind: 'testimonial', who: service.testimonial });
+if (service.faqs.length > 0) bands.push({ kind: 'faq' });
+bands.push({ kind: 'other' });
+
+const tone = (i: number) => (i % 2 === 1 ? 'bg-cream' : 'bg-white');
+// A card that stands out from its band: white on ivory, ivory on white
+const cardTone = (i: number) => (i % 2 === 1 ? 'bg-white' : 'bg-cream');
+// Two words stay together at the end of a caption so it never ends on a single word
+const tie = (text: string) => text.replace(/\s+(\S+)$/, '\u00a0$1');
+const checkColumns = (count: number) => (count % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2');
+const head = 'mt-7 lg:mt-10';
+---
+
+{bands.map((band, i) => (
+  <>
+    {band.kind === 'section' && (() => {
+      const s = band.section;
+      const id = `band-${i}`;
+      return (
+        <section aria-labelledby={id} class:list={[tone(i)]}>
+          <div class="band-wrap band">
+            <h2 id={id} class="h2-band">{s.heading}</h2>
+
+            {s.layout === 'checklist' && (
+              <>
+                {s.paragraphs.length > 0 && <div class="mt-7 max-w-[45rem] space-y-4 lg:mt-10">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
+                <ul class:list={[head, 'grid gap-x-8 gap-y-4 sm:grid-cols-2', checkColumns(s.bullets.length)]}>
+                  {s.bullets.map((item) => (
+                    <li class="flex items-start gap-3">
+                      <Icon name="check" size={24} class="mt-px flex-none text-maroon" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                {s.note && <p class="mt-7 max-w-[45rem]">{s.note}</p>}
+              </>
+            )}
+
+            {s.layout === 'audience' && (
+              <ul class:list={[head, 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4']}>
+                {s.bullets.map((item, n) => (
+                  <li class:list={['flex items-center gap-4 rounded-lg border border-blush p-6 sm:flex-col sm:items-start', cardTone(i)]}>
+                    <IconTile name={s.icons[n] ?? 'building-2'} size={44} iconSize={22} />
+                    <p class="text-[1.25rem] font-semibold leading-[1.3]">{item}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {s.layout === 'icon-grid' && (
+              <>
+                {s.paragraphs.length > 0 && <div class="mt-4 max-w-[45rem] space-y-4">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
+                <ul class:list={[head, 'grid gap-4 md:grid-cols-2 lg:grid-cols-3']}>
+                  {s.items.map((item) => (
+                    <li class:list={['rounded-lg border border-blush p-6', cardTone(i)]}>
+                      <div class="flex items-center gap-3">
+                        {item.icon && <IconTile name={item.icon} size={44} iconSize={22} />}
+                        <h3 class="min-w-0 flex-1 text-[1.25rem] font-semibold leading-[1.3]">{item.title}</h3>
+                      </div>
+                      <p class="mt-3">{item.text}</p>
+                    </li>
+                  ))}
+                </ul>
+                {s.note && <p class="mt-7 max-w-[45rem]">{s.note}</p>}
+              </>
+            )}
+
+            {s.layout === 'steps' && (
+              <>
+                {s.paragraphs.length > 0 && <div class="mt-4 max-w-[45rem] space-y-4">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
+                <ol class:list={[head, 'flex flex-col items-stretch gap-3']}>
+                  {s.items.map((item, n) => (
+                    <>
+                      {n > 0 && <li aria-hidden="true" class="flex justify-center text-maroon"><Icon name="arrow-down" size={28} /></li>}
+                      <li class:list={['grid gap-2 rounded-lg border border-blush p-6 md:grid-cols-[17.5rem_minmax(0,1fr)] md:gap-8', cardTone(i)]}>
+                        <h3 class="h3">{item.title}</h3>
+                        <p>{item.text}</p>
+                      </li>
+                    </>
+                  ))}
+                </ol>
+                {s.note && <p class="mt-7 max-w-[45rem]">{s.note}</p>}
+              </>
+            )}
+
+            {s.layout === 'text-aside' && (
+              <div class:list={[head, 'grid gap-8 lg:gap-12', s.aside.items.length > 0 && 'lg:grid-cols-[minmax(0,45rem)_minmax(0,1fr)]']}>
+                <div class="max-w-[45rem] space-y-4">
+                  {s.paragraphs.map((p) => <p>{p}</p>)}
+                  {s.note && <p>{s.note}</p>}
+                </div>
+                {s.aside.items.length > 0 && (
+                  <div class:list={['self-start rounded-lg border border-blush p-6 lg:p-8', cardTone(i)]}>
+                    <h3 class="h3">{s.aside.heading}</h3>
+                    <ul class="mt-4 space-y-2">
+                      {s.aside.items.map((item) => (
+                        <li class="flex items-start gap-3"><Icon name="check" size={24} class="mt-px flex-none text-maroon" /><span>{tie(item)}</span></li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {s.layout === 'panels-by-paragraph' && (
+              <div class:list={[head, 'grid gap-6 lg:grid-cols-2']}>
+                {s.paragraphs.map((p, n) => (
+                  <div class:list={['rounded-lg p-6 lg:p-10', n % 2 === 0 ? cardTone(i) + ' border border-blush' : 'on-dark bg-plum text-white']}>
+                    <p>{p}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {s.layout === 'default' && (
+              <div class:list={[head, 'max-w-[45rem] space-y-4']}>
+                {s.paragraphs.map((p) => <p>{p}</p>)}
+                {s.bullets.length > 0 && (
+                  <ul class="space-y-2">
+                    {s.bullets.map((item) => (
+                      <li class="flex items-start gap-3"><Icon name="check" size={24} class="mt-px flex-none text-maroon" /><span>{tie(item)}</span></li>
+                    ))}
+                  </ul>
+                )}
+                {s.items.length > 0 && (
+                  <dl class="space-y-3">
+                    {s.items.map((item) => (
+                      <div><dt class="font-bold">{item.title}</dt><dd>{item.text}</dd></div>
+                    ))}
+                  </dl>
+                )}
+                {s.note && <p>{s.note}</p>}
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    })()}
+
+    {band.kind === 'panels' && (
+      <section aria-label={band.sections.map((s) => s.heading).join(', ')} class:list={[tone(i)]}>
+        <div class="band-wrap band">
+          <div class:list={['grid gap-6', band.sections.length > 1 && 'lg:grid-cols-2']}>
+            {band.sections.map((s, n) => {
+              const dark = band.sections.length === 1 || n % 2 === 1;
+              return (
+                <div class:list={['rounded-lg', band.sections.length === 1 ? 'px-6 py-7 lg:p-12' : 'p-6 lg:p-10', dark ? 'on-dark bg-plum text-white' : cardTone(i) + ' border border-blush']}>
+                  <h2 class="font-display text-[2rem] font-semibold uppercase leading-[1.1] lg:text-[2.25rem]">{s.heading}</h2>
+                  {s.highlight && <p class="mt-4 font-display text-[3rem] font-semibold leading-none text-rose lg:text-[4rem]">{s.highlight}</p>}
+                  {s.paragraphs.length > 0 && <div class="mt-4 space-y-4">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
+                  {s.bullets.length > 0 && (
+                    <ul class:list={['mt-6 lg:mt-8', band.sections.length === 1 ? 'x-list -mb-5 md:columns-2 md:gap-x-16' : 'grid gap-y-3']}>
+                      {s.bullets.map((item) => (
+                        <li class:list={['flex items-start gap-3 [text-wrap:pretty]', band.sections.length === 1 && 'mb-5 break-inside-avoid']}><Icon name="x" size={24} class="mt-px flex-none text-rose" /><span>{tie(item)}</span></li>
+                      ))}
+                    </ul>
+                  )}
+                  {s.note && <p class="mt-4">{s.note}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {band.kind === 'cards' && (
+      <section aria-label={band.sections.map((s) => s.heading).join(', ')} class:list={[tone(i)]}>
+        <div class="band-wrap band">
+          <div class:list={['grid items-stretch gap-6', band.sections.length === 2 && 'md:grid-cols-2', band.sections.length >= 3 && 'lg:grid-cols-3']}>
+            {band.sections.map((s) => (
+              <div class:list={['rounded-lg border border-blush p-6 lg:p-8', cardTone(i)]}>
+                <h2 class="font-display text-[1.75rem] font-semibold uppercase leading-[1.1] lg:text-[2rem]">{s.heading}</h2>
+                {s.paragraphs.length > 0 && <div class="mt-4 space-y-4">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
+                {s.aside.items.length > 0 && (
+                  <>
+                    <h3 class="mt-6 text-[1.25rem] font-semibold leading-[1.3]">{s.aside.heading}</h3>
+                    <ul class="mt-4 space-y-[17px]">
+                      {s.aside.items.map((item) => (
+                        <li class="flex items-start gap-3"><Icon name="check" size={24} class="mt-px flex-none text-maroon" /><span>{tie(item)}</span></li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {s.note && <p class="mt-4">{s.note}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {band.kind === 'flow' && (
+      <section aria-labelledby={`band-${i}`} class:list={[tone(i)]}>
+        <div class="band-wrap band">
+          {steps && steps.items.length > 0 && (
+            <>
+              <h2 id={`band-${i}`} class="h2-band">{steps.heading}</h2>
+              <ol class:list={[head, 'flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:gap-4']}>
+                {steps.items.map((item, n) => (
+                  <>
+                    {n > 0 && (
+                      <li aria-hidden="true" class="flex justify-center text-maroon">
+                        <Icon name="arrow-down" size={28} class="lg:hidden" />
+                        <Icon name="arrow" size={28} class="hidden lg:block" />
+                      </li>
+                    )}
+                    <li class:list={['flex-1 self-stretch rounded-lg border border-blush p-6', cardTone(i)]}>
+                      <h3 class="h3">{item.title}</h3>
+                      <p class="mt-2">{item.text}</p>
+                    </li>
+                  </>
+                ))}
+              </ol>
+              {steps.note && <p class="mt-6">{steps.note}</p>}
+            </>
+          )}
+          {gallery.length > 0 && (
+            <div class:list={[steps && steps.items.length > 0 && 'mt-12 lg:mt-14']}>
+              <h2 id={steps && steps.items.length > 0 ? undefined : `band-${i}`} class="font-display text-[1.75rem] font-semibold uppercase leading-[1.1] lg:text-[2rem]">{service.gallery.heading}</h2>
+              <ul class="mt-6 grid gap-6 md:grid-cols-3">
+                {gallery.map((item) => (
+                  <li>
+                    <figure>
+                      <Image src={item.photo.src} alt={item.photo.alt} widths={[480, 720, 960]} sizes="(min-width: 768px) 33vw, 100vw" class="h-[220px] w-full rounded-lg object-cover md:h-[280px]" />
+                      <figcaption class="mt-3 text-left text-[1.125rem] italic leading-normal text-muted">{tie(item.caption)}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+              <a href="/projects/" class="link mt-6 flex min-h-11 items-center">{service.gallery.link}</a>
+              {service.showLegacyLink && (
+                <p class="mt-2">See earlier tile work on our legacy portfolio, <a href={business.legacy.url} class="link">{business.legacy.label}</a>.</p>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {band.kind === 'testimonial' && (
+      <section aria-labelledby={`band-${i}`} class:list={[tone(i)]}>
+        <div class="band-wrap band">
+          <h2 id={`band-${i}`} class="h2-band">{shared.testimonials[band.who].heading}</h2>
+          {band.who === 'tom' ? (
+            <figure class="mt-7 max-w-[48rem] lg:mt-10">
+              <blockquote class="quote text-[1.5rem] italic leading-[1.4] lg:text-[1.75rem]"><p>{shared.testimonials.tom.quote}</p></blockquote>
+              <figcaption class="mt-4">
+                <span class="font-semibold">{shared.testimonials.tom.name}</span>, {shared.testimonials.tom.role}
+                <br />
+                {shared.testimonials.tom.source}
+              </figcaption>
+            </figure>
+          ) : (
+            <figure class="mt-7 max-w-[48rem] lg:mt-10">
+              <p class="flex items-center gap-1 text-crimson" role="img" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map(() => (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5L9 8.9z" /></svg>
+                ))}
+              </p>
+              <p class="mt-3 text-[1.25rem] font-semibold">{shared.testimonials.donna.service}</p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {shared.testimonials.donna.attributes.map((attribute) => <li class="badge">{attribute}</li>)}
+              </ul>
+              <figcaption class="mt-4">
+                <span class="font-semibold">{shared.testimonials.donna.name}</span>, {shared.testimonials.donna.role}
+                <br />
+                {shared.testimonials.donna.source}
+              </figcaption>
+            </figure>
+          )}
+          <p class="mt-6 max-w-[40rem]">{shared.testimonials.note}</p>
+        </div>
+      </section>
+    )}
+
+    {band.kind === 'faq' && (
+      <section aria-labelledby={`band-${i}`} class:list={[tone(i)]}>
+        <div class="band-wrap band">
+          <h2 id={`band-${i}`} class="h2-band">{shared.faqHeading}</h2>
+          <dl class:list={[head, 'grid gap-4 md:grid-cols-2', service.faqs.length === 3 && 'lg:grid-cols-3']}>
+            {service.faqs.map((item) => (
+              <div class:list={['rounded-lg border border-blush p-6', cardTone(i)]}>
+                <dt class="text-[1.25rem] font-semibold leading-[1.3]">{item.question}</dt>
+                <dd class="mt-3">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )}
+
+    {band.kind === 'other' && (
+      <section aria-labelledby={`band-${i}`} class:list={[tone(i)]}>
+        <div class="band-wrap band">
+          <h2 id={`band-${i}`} class="h2-band">Our other services</h2>
+          <ul class:list={[head, 'grid gap-4 md:grid-cols-3']}>
+            {others.map((item) => (
+              <li class:list={['rounded-lg border border-blush p-6', cardTone(i)]}>
+                <div class="flex items-center gap-3">
+                  <IconTile name={item.icon} size={44} iconSize={22} />
+                  <h3 class="min-w-0 flex-1 text-[1.25rem] font-semibold leading-[1.3]"><a href={item.href} class="link flex min-h-11 items-center">{item.name}</a></h3>
+                </div>
+                <p class="mt-3">{item.summary}</p>
+              </li>
+            ))}
+          </ul>
+          <div class:list={['mt-8 rounded-lg px-6 py-3 lg:mt-10', cardTone(i)]}>
+            <h3 class="sr-only">Where we work</h3>
+            <ul class="flex flex-wrap items-center gap-x-5 lg:gap-x-6">
+              <li class="font-bold" aria-hidden="true">Where we work</li>
+              {townList.map((town) => <li><a href={town.href} class="link flex min-h-11 items-center">{town.name}</a></li>)}
+              <li><a href="/service-areas/" class="link flex min-h-11 items-center">All service areas</a></li>
+              <li><a href="/contact/" class="link flex min-h-11 items-center">Contact us</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    )}
+  </>
+))}

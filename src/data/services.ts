@@ -1,10 +1,15 @@
+import type { IconName } from './iconNames';
 // One entry per service, edited through /keystatic (src/content/services/<slug>.json).
 export interface Section {
   heading: string;
+  layout: 'default' | 'checklist' | 'audience' | 'panel' | 'panels-by-paragraph' | 'icon-grid' | 'steps' | 'text-aside' | 'text-card';
   paragraphs: string[];
   bullets: string[];
-  items: { title: string; text: string }[];
+  icons: IconName[];
+  items: { icon: IconName | ''; title: string; text: string }[];
   itemsStyle: 'list' | 'steps';
+  highlight: string;
+  aside: { heading: string; items: string[] };
   note: string;
 }
 
@@ -13,9 +18,11 @@ interface Entry {
   shortName: string;
   // Two lines for the home page cards, split with |
   cardTitle: string;
+  icon: IconName;
   order: number;
   status: 'available' | 'upcoming';
   badge: string;
+  heroPhoto?: { src: string; alt: string };
   homeSummary: string;
   cardLink: string;
   summary: string;

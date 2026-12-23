@@ -7,33 +7,57 @@ interface Props {
   heading: string;
   crumbs: { label: string; href?: string }[];
   badge?: string;
+  // Set when a photo is passed in the media slot. Defaults to whether the slot was filled.
+  media?: boolean;
+  // Photo column width (its maximum) and the gap to the text, in px, from 1024px up. Between 1024px and
+  // the full width the photo column shrinks so the large headline never runs out of room.
+  mediaWidth?: number;
+  mediaGap?: number;
+  // Photo fills the width on phones instead of stopping at 480px.
+  mediaFull?: boolean;
 }
-const { eyebrow, heading, crumbs, badge } = Astro.props;
-// A non-breaking space keeps the last two words together, so no word is left alone on the last line.
+const { eyebrow, heading, crumbs, badge, media, mediaWidth = 460, mediaGap = 80, mediaFull = false } = Astro.props;
+const hasMedia = media ?? Astro.slots.has('media');
+// A no-wrap span keeps the last two words together, so no word is left alone on the last line.
 // Only when the pair is short, so two long words can never push the page wider than a phone.
 const tail = heading.match(/(\S+)\s+(\S+)$/);
-const display = tail && tail[1].length + tail[2].length <= 16 ? heading.replace(/\s+(\S+)$/, '\u00a0$1') : heading;
+const pair = tail && tail[1].length + tail[2].length <= 16 ? tail : null;
+const lead = pair ? heading.slice(0, pair.index).trimEnd() : heading;
 ---
 
 <section class="on-dark bg-maroon text-white">
-  <div class="wrap pt-2 pb-12 lg:pb-16">
+  <div class:list={['wrap pt-2', hasMedia ? 'pb-[3.75rem] lg:pb-20' : 'pb-12 lg:pb-16']}>
     <Breadcrumbs crumbs={crumbs} />
-    <h1 class="eyebrow mt-4 text-rose lg:mt-8">{eyebrow}</h1>
-    {badge && <p class="badge-light mt-4">{badge}</p>}
-    <p class="display-inner mt-4 max-w-[62rem]">{display}</p>
-    {Astro.slots.has('media') ? (
-      <div class="mt-5 grid gap-8 lg:grid-cols-[42.5rem_30rem] lg:items-start lg:gap-20">
-        <div class="space-y-4 text-[1.25rem] leading-normal">
-          <slot />
+    {hasMedia ? (
+      <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_var(--hero-media)] lg:grid-rows-[auto_1fr] lg:gap-x-[var(--hero-gap)]" style={`--hero-media:min(${mediaWidth}px,calc(57.2vw - 224px));--hero-gap:${mediaGap}px`}>
+        <div class="lg:col-start-1 lg:row-start-1">
+          <h1 class="eyebrow mt-4 text-rose lg:mt-8">{eyebrow}</h1>
+          {badge && <p class="badge-light mt-4">{badge}</p>}
+          <p class="display-inner mt-4 max-w-[62rem] max-lg:!text-[min(2.65rem,10.4vw)] max-lg:!leading-[1.04]">{lead}{pair && <>{' '}<span class="join">{pair[1]} {pair[2]}</span></>}</p>
         </div>
-        <div class="lg:mt-6"><slot name="media" /></div>
+        <div class:list={['mt-6 w-full lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-8 lg:max-w-none', !mediaFull && 'max-w-[30rem]']}><slot name="media" /></div>
+        <div class:list={['max-w-[42.5rem] space-y-4 text-[1.25rem] leading-normal lg:col-start-1 lg:row-start-2', mediaFull ? 'mt-6 lg:mt-5' : 'mt-5']}>
+          <slot />
+          {Astro.slots.has('actions') && (
+            <div class="flex flex-wrap items-center gap-3 !mt-8">
+              <slot name="actions" />
+            </div>
+          )}
+        </div>
       </div>
-    ) : Astro.slots.has('default') && (
-      <div class="mt-5 max-w-[40rem] space-y-4 text-[1.25rem] leading-normal">
-        <slot />
-      </div>
+    ) : (
+      <>
+        <h1 class="eyebrow mt-4 text-rose lg:mt-8">{eyebrow}</h1>
+        {badge && <p class="badge-light mt-4">{badge}</p>}
+        <p class="display-inner mt-4 max-w-[62rem]">{lead}{pair && <>{' '}<span class="join">{pair[1]} {pair[2]}</span></>}</p>
+        {Astro.slots.has('default') && (
+          <div class="mt-5 max-w-[40rem] space-y-4 text-[1.25rem] leading-normal">
+            <slot />
+          </div>
+        )}
+      </>
     )}
-    {Astro.slots.has('actions') && (
+    {!hasMedia && Astro.slots.has('actions') && (
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <slot name="actions" />
       </div>

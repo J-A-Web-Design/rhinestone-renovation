@@ -1,11 +1,21 @@
 ---
 import { shared } from '../data/content';
+import IconTile from './IconTile.astro';
+
+interface Props {
+  // Home shows an icon tile beside each reason. The town pages do not.
+  icons?: boolean;
+}
+const { icons = false } = Astro.props;
 ---
 <div class="divide-y divide-rule">
   {shared.why.points.map((point) => (
-    <div class="py-6 first:pt-0 last:pb-0">
-      <h3 class="h3">{point.title}</h3>
-      <p class="mt-2 max-w-[38rem]">{point.text}</p>
+    <div class:list={['py-6 first:pt-0 last:pb-0', icons && 'flex items-start gap-5']}>
+      {icons && <IconTile name={point.icon} size={44} />}
+      <div class:list={[icons && 'min-w-0 flex-1']}>
+        <h3 class="h3">{point.title}</h3>
+        <p class="mt-2 max-w-[38rem]">{point.text}</p>
+      </div>
     </div>
   ))}
 </div>

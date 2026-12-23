@@ -1,11 +1,16 @@
 {
-  "name": "Chestermere",
-  "order": 4,
-  "intro": "Chestermere sits directly east of Calgary. We handle interior renovations, construction cleaning and deficiency walkthroughs for homes and commercial spaces there.",
-  "localDetail": "",
-  "nearby": [
-    "calgary",
-    "airdrie",
-    "strathmore"
-  ]
+ "name": "Chestermere",
+ "order": 4,
+ "intro": "Chestermere sits directly east of Calgary. We handle interior renovations, construction cleaning and deficiency walkthroughs for homes and commercial spaces there.",
+ "localDetail": "",
+ "nearby": [
+  "calgary",
+  "airdrie",
+  "strathmore"
+ ],
+ "heroPhoto": {
+  "label": "Photo: hero photo (add file)",
+  "src": "/src/assets/photos/Kates kitchen BS.jpg",
+  "alt": "Bright white kitchen with an island, gas range and a diamond tile wall beside the window."
+ }
 }

@@ -27,11 +27,13 @@ const data = {
   <ol class="flex flex-wrap items-center gap-x-2">
     {trail.map((crumb, i) => (
       <li class="flex items-center gap-2">
-        {i > 0 && <Icon name="chevron" size={16} />}
-        {crumb.href ? (
-          <a href={crumb.href} class="flex min-h-11 items-center underline underline-offset-4 hover:decoration-2">{crumb.label}</a>
+        {i > 0 && <Icon name="chevron" size={16} class="text-rose" />}
+        {i === 0 ? (
+          <a href={crumb.href} aria-label="Home" class="flex size-11 items-center justify-center text-blush hover:text-white"><Icon name="home" size={22} /></a>
+        ) : crumb.href ? (
+          <a href={crumb.href} class="flex min-h-11 items-center text-blush hover:text-white hover:underline hover:underline-offset-4">{crumb.label}</a>
         ) : (
-          <span aria-current="page" class="flex min-h-11 items-center">{crumb.label}</span>
+          <span aria-current="page" class="flex min-h-11 items-center font-semibold text-white">{crumb.label}</span>
         )}
       </li>
     ))}

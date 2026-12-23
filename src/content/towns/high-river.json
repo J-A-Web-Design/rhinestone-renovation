@@ -1,10 +1,15 @@
 {
-  "name": "High River",
-  "order": 6,
-  "intro": "High River is south of Calgary along Highway 2. We cover it for renovations, construction cleaning and deficiency walkthroughs.",
-  "localDetail": "",
-  "nearby": [
-    "okotoks",
-    "calgary"
-  ]
+ "name": "High River",
+ "order": 6,
+ "intro": "High River is south of Calgary along Highway 2. We cover it for renovations, construction cleaning and deficiency walkthroughs.",
+ "localDetail": "",
+ "nearby": [
+  "okotoks",
+  "calgary"
+ ],
+ "heroPhoto": {
+  "label": "Photo: hero photo (add file)",
+  "src": "/src/assets/photos/kitchen-rhinestone-renovations-03.jpg",
+  "alt": "Dark gray glossy subway tile backsplash wrapping an inside corner, with tile cut neatly around an outlet and a double light switch plate."
+ }
 }

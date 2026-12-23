@@ -34,9 +34,9 @@ export const inquiryTypes = [
   { value: 'general', label: 'General question' },
 ];
 
-export const navLinks = [
+export const navLinks: { href: string; label: string; menu?: 'services' }[] = [
   { href: '/', label: 'Home' },
-  { href: '/services/', label: 'Services' },
+  { href: '/services/', label: 'Services', menu: 'services' },
   { href: '/about/', label: 'About' },
   { href: '/projects/', label: 'Projects' },
   { href: '/work-with-us/', label: 'Work With Us' },

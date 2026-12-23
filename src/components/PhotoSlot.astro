@@ -14,16 +14,17 @@ interface Props {
   sizes?: string;
   class?: string;
   loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
   // Show the whole photo at its own proportions, never cropped. The placeholder still uses `ratio`.
   natural?: boolean;
 }
-const { photo: entry, label, ratio = 'aspect-[4/3]', rounded = 'rounded-lg', tone = 'light', sizes = '(min-width: 1024px) 50vw, 100vw', class: className, loading, natural = false } = Astro.props;
+const { photo: entry, label, ratio = 'aspect-[4/3]', rounded = 'rounded-lg', tone = 'light', sizes = '(min-width: 1024px) 50vw, 100vw', class: className, loading, fetchpriority, natural = false } = Astro.props;
 const photo = toPhotoIfPresent(entry);
 const text = label ?? entry?.label ?? 'Photo to come';
 ---
 
 {photo ? (
-  <Image src={photo.src} alt={photo.alt} widths={[480, 720, 960, 1280]} sizes={sizes} loading={loading} class:list={[rounded, natural ? 'h-auto max-h-[34rem] w-auto max-w-full' : [ratio, 'w-full object-cover'], className]} />
+  <Image src={photo.src} alt={photo.alt} widths={[480, 720, 960, 1280]} sizes={sizes} loading={loading} fetchpriority={fetchpriority} class:list={[rounded, natural ? 'h-auto max-h-[34rem] w-auto max-w-full' : [ratio, 'w-full object-cover'], className]} />
 ) : (
   <div class:list={[ratio, rounded, 'flex w-full items-center justify-center p-6 text-center font-semibold', tone === 'dark' ? 'bg-plum text-white' : 'bg-blush text-plum', className]} data-photo-slot={text}>{text}</div>
 )}

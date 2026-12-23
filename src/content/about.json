@@ -9,49 +9,31 @@
     "heading": "From Rhinestones to Rhinestone",
     "subtitle": "The evolution of a tradeswoman, project manager, creative strategist and entrepreneur.",
     "byline": "Brooke Larsh, PMP | Founder & CEO",
-    "journey": [
-      "Curiosity",
-      "Craftsmanship",
-      "Coordination",
-      "Creative Strategy",
-      "Entrepreneurship"
-    ],
-    "paragraphs": [
-      "In 2017 I answered a call for a renovation helper. My first job was tearing up flooring and carpet, and then someone handed me a wet saw. I was hooked. Tile setting mixed maths, material science, problem solving and design into something you could stand on.",
-      "I joined a Calgary flooring contractor as a tile helper, wore a pink hard hat covered in hot-glued rhinestones, and started taking small jobs of my own. In 2018 I registered Rhinestone Tiling. At work I took on more: safety, deliveries, deficiencies, scope conversations with clients. That led to a promotion to project coordinator, and I coordinated the tile scopes on two large Calgary apartment developments, Brio in Brentwood and Rhapsody (now Aria) in University District.",
-      "After that I stepped away to work in digital marketing and creative strategy for four years while Rhinestone Tiling paid the bills. I earned my PMP in 2023. Then I came back, because I wanted to build something bigger than one person with a wet saw: a company that creates good jobs, develops people, runs several projects at once and gives women a real place in construction.",
-      "As an autistic entrepreneur, I also recognize the value of my attention to detail, pattern recognition, systems thinking and eye for aesthetics, particularly in quality control and deficiency management.",
-      "That is how Rhinestone Tiling grew into Rhinestone Renovation Services Inc., where all of those paths meet."
-    ],
     "photo": {
-      "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
+      "src": "/src/assets/photos/Kates kitchen best.jpg",
       "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter.",
       "label": "Photo: diamond tile kitchen, 2018 (add file)"
     },
-    "caption": "Diamond tile feature wall, Rhinestone Tiling, 2018.",
-    "quote": "My first proof of concept was making a living in the trades. The next is building a company for more women to do the same."
-  },
-  "meaning": {
-    "heading": "What the name means",
-    "items": [
+    "caption": "Diamond tile feature wall by Rhinestone Tiling, 2018.",
+    "blocks": [
       {
-        "title": "Material",
-        "text": "The glass tiles, mosaics and finishes that drew me to the trade."
+        "title": "Hooked on tile",
+        "text": "In 2017 I answered a call for a renovation helper. My first job was tearing up flooring and carpet, and then someone handed me a wet saw. I was hooked. Tile setting mixed maths, material science, problem solving and design into something you could stand on."
       },
       {
-        "title": "Identity",
-        "text": "A pink hard hat covered in rhinestones, worn without apology."
+        "title": "Building Rhinestone Tiling",
+        "text": "I joined a Calgary flooring contractor as a tile helper, wore a pink hard hat covered in hot-glued rhinestones, and started taking small jobs of my own. In 2018 I registered Rhinestone Tiling. At work I took on more: safety, deliveries, deficiencies, scope conversations with clients. That led to a promotion to project coordinator, and I coordinated the tile scopes on two large Calgary apartment developments, Brio in Brentwood and Rhapsody (now Aria) in University District."
       },
       {
-        "title": "Difference",
-        "text": "Femininity is part of our competitive edge, not something to hide."
-      },
-      {
-        "title": "Purpose",
-        "text": "A company where more women can build careers on their own terms."
+        "title": "Coming back to build more",
+        "text": "After that I stepped away to work in digital marketing and creative strategy for four years while Rhinestone Tiling paid the bills. I earned my PMP in 2023. Then I came back, because I wanted to build something bigger than one person with a wet saw: a company that creates good jobs, develops people, runs several projects at once and gives women a real place in construction."
       }
     ],
-    "closing": "Pretty doesn't mean impractical."
+    "how": {
+      "heading": "How I work",
+      "text": "As an autistic entrepreneur, I also recognize the value of my attention to detail, pattern recognition, systems thinking and eye for aesthetics, particularly in quality control and deficiency management."
+    },
+    "closing": "That is how Rhinestone Tiling grew into Rhinestone Renovation Services Inc., where all of those paths meet."
   },
   "pillars": {
     "heading": "Four pillars",
@@ -82,29 +64,39 @@
     "heading": "Experience and credentials",
     "highlights": [
       {
+        "icon": "award",
         "big": "Awarded August 2023",
         "label": "Project Management Professional (PMP)"
       },
       {
+        "icon": "calendar-days",
         "big": "Since 2017",
         "label": "Construction industry experience"
       },
       {
+        "icon": "building-2",
         "big": "Established 2018",
         "label": "Rhinestone Tiling"
       }
     ],
     "details": [
-      "Commercial project coordination on multi-unit residential developments",
-      "Residential and commercial tile installation",
-      "Alberta Construction Safety Association (ACSA) training",
-      "WCB coverage and commercial liability insurance: [CONFIRM CORPORATE COVERAGE BEFORE PUBLISHING]"
+      {
+        "icon": "building-2",
+        "text": "Commercial project coordination on multi-unit residential developments"
+      },
+      {
+        "icon": "hammer",
+        "text": "Residential and commercial tile installation"
+      },
+      {
+        "icon": "hard-hat",
+        "text": "Alberta Construction Safety Association (ACSA) training"
+      },
+      {
+        "icon": "shield-check",
+        "text": "WCB coverage and commercial liability insurance: [CONFIRM CORPORATE COVERAGE BEFORE PUBLISHING]"
+      }
     ]
-  },
-  "today": {
-    "heading": "Who we are today",
-    "text": "Rhinestone is founder-led. Brooke Larsh, PMP, Founder and CEO, leads project management, quality control and safety. Projects are delivered by Brooke, independent contractors and specialized tradespeople from the Rhinestone Roster. As contracts grow, we plan to hire full-time Construction Services Technicians cross-trained in construction cleaning and quality control.",
-    "link": "Work with us"
   },
   "founder": {
     "name": "Brooke Larsh, PMP",
@@ -132,8 +124,6 @@
     "Female-founded. Supporting women in the trades.",
     "Safer sites. Cleaner spaces. Higher standards."
   ],
-  "pullQuote": "What started with a wet saw and a pink hard hat has grown into a vision for a different kind of construction company.",
-  "testimonialHeading": "A professional recommendation from a former employer",
   "mission": {
     "heading": "Mission",
     "text": "We create meaningful opportunities for women to enter, advance and lead in construction, while delivering services that raise standards of craftsmanship, safety, environmental responsibility and professional collaboration."
@@ -146,5 +136,53 @@
     "label": "Photo: portrait of Brooke (add file)",
     "src": "/src/assets/photos/brooke-larsh.webp",
     "alt": "Brooke Larsh, founder of Rhinestone, smiling slightly at the camera. She has long brown hair and wears a brown and cream knit top."
+  },
+  "unused": {
+    "pullQuote": "What started with a wet saw and a pink hard hat has grown into a vision for a different kind of construction company.",
+    "journey": [
+      "Curiosity",
+      "Craftsmanship",
+      "Coordination",
+      "Creative Strategy",
+      "Entrepreneurship"
+    ],
+    "storyQuote": "My first proof of concept was making a living in the trades. The next is building a company for more women to do the same.",
+    "meaning": {
+      "heading": "What the name means",
+      "items": [
+        {
+          "title": "Material",
+          "text": "The glass tiles, mosaics and finishes that drew me to the trade."
+        },
+        {
+          "title": "Identity",
+          "text": "A pink hard hat covered in rhinestones, worn without apology."
+        },
+        {
+          "title": "Difference",
+          "text": "Femininity is part of our competitive edge, not something to hide."
+        },
+        {
+          "title": "Purpose",
+          "text": "A company where more women can build careers on their own terms."
+        }
+      ],
+      "closing": "Pretty doesn't mean impractical."
+    },
+    "today": {
+      "heading": "Who we are today",
+      "text": "Rhinestone is founder-led. Brooke Larsh, PMP, Founder and CEO, leads project management, quality control and safety. Projects are delivered by Brooke, independent contractors and specialized tradespeople from the Rhinestone Roster. As contracts grow, we plan to hire full-time Construction Services Technicians cross-trained in construction cleaning and quality control.",
+      "link": "Work with us"
+    },
+    "how": {
+      "heading": "How we work",
+      "items": [
+        "Work smarter, not harder.",
+        "Leave it better than you found it.",
+        "What do you need from me?",
+        "It's all in the details."
+      ]
+    },
+    "testimonialHeading": "A professional recommendation from a former employer"
   }
 }

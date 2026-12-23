@@ -4,9 +4,10 @@ import Icon from './Icon.astro';
 import { inquiry } from '../data/site';
 
 interface Props {
-  links: { href: string; label: string }[];
+  links: { href: string; label: string; menu?: 'services' }[];
+  items: { href: string; label: string; note: string }[];
 }
-const { links } = Astro.props;
+const { links, items } = Astro.props;
 const path = Astro.url.pathname;
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
@@ -27,10 +28,31 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
       <ul class="flex flex-col">
         {links.map((link) => (
           <li class="border-t border-rule-dark">
-            <a href={link.href} aria-current={current(link.href) ? 'page' : undefined} class="flex h-14 items-center justify-between font-semibold hover:text-rose aria-[current=page]:text-rose">
-              {link.label}
-              <Icon name="chevron" />
-            </a>
+            {link.menu ? (
+              <>
+                <div class="flex items-center">
+                  <a href={link.href} aria-current={current(link.href) ? 'page' : undefined} class="flex h-14 flex-1 items-center font-semibold hover:text-rose aria-[current=page]:text-rose">{link.label}</a>
+                  <button type="button" aria-label="Services menu" aria-expanded="false" aria-controls="mobile-services" data-accordion-toggle class="accordion-toggle flex size-14 cursor-pointer items-center justify-center rounded-btn hover:text-rose">
+                    <Icon name="chevron" />
+                  </button>
+                </div>
+                <ul id="mobile-services" class="pb-2 pl-4" hidden>
+                  {items.map((item) => (
+                    <li>
+                      <a href={item.href} aria-current={path === item.href ? 'page' : undefined} class="flex min-h-12 flex-col justify-center py-2 hover:text-rose aria-[current=page]:text-rose">
+                        {item.label}
+                        {item.note && <span class="text-rose">{item.note}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a href={link.href} aria-current={current(link.href) ? 'page' : undefined} class="flex h-14 items-center justify-between font-semibold hover:text-rose aria-[current=page]:text-rose">
+                {link.label}
+                <Icon name="chevron" />
+              </a>
+            )}
           </li>
         ))}
       </ul>
@@ -45,5 +67,12 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   menu.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
   // A click that lands on the dialog itself is a click on the backdrop
   menu.addEventListener('click', (event) => event.target === menu && menu.close());
+  // Services accordion
+  const accordion = menu.querySelector<HTMLButtonElement>('[data-accordion-toggle]')!;
+  const list = menu.querySelector<HTMLElement>('#mobile-services')!;
+  accordion.addEventListener('click', () => {
+    list.hidden = !list.hidden;
+    accordion.setAttribute('aria-expanded', String(!list.hidden));
+  });
   matchMedia('(min-width: 64rem)').addEventListener('change', (event) => event.matches && menu.close());
 </script>

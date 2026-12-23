@@ -11,7 +11,7 @@ interface Props {
   noindex?: boolean;
   schema?: object[];
   cta?: boolean;
-  ctaProps?: { heading?: string; text?: string; buttons?: { label: string; href: string }[] };
+  ctaProps?: { large?: boolean; heading?: string; text?: string; buttons?: { label: string; href: string }[] };
 }
 
 const { cta = true, ctaProps = {}, ...meta } = Astro.props;

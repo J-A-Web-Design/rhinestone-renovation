@@ -2,6 +2,7 @@
   "name": "Quality control and deficiency support",
   "shortName": "Quality control and deficiency support",
   "cardTitle": "Quality control &|deficiency support",
+  "icon": "clipboard-check",
   "order": 3,
   "status": "available",
   "badge": "",
@@ -26,6 +27,7 @@
   "sections": [
     {
       "heading": "What we offer",
+      "layout": "checklist",
       "paragraphs": [],
       "bullets": [
         "Independent finish-stage deficiency walkthroughs",
@@ -39,78 +41,137 @@
         "Follow-up inspections and correction verification",
         "Deficiency closeout reporting"
       ],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "How a walkthrough works",
+      "layout": "steps",
       "paragraphs": [],
       "bullets": [],
+      "icons": [],
       "items": [
         {
+          "icon": "",
           "title": "Prepare",
           "text": "We confirm scope and criteria, and review drawings, finish schedules, specifications and any existing deficiency reports."
         },
         {
+          "icon": "",
           "title": "Walk room by room",
           "text": "A consistent sequence covers walls, ceilings, flooring, tile, cabinetry, millwork, doors, windows, fixtures and transitions. We bring a tablet with standard checklists, lighting, measuring tools, surface-safe markers and PPE."
         },
         {
+          "icon": "",
           "title": "Document",
           "text": "Every deficiency gets its building, floor, unit and room, a precise location, a photo, a clear description, the trade if we can tell, and a priority where it helps."
         },
         {
+          "icon": "",
           "title": "Report",
           "text": "Your project representative gets an organized digital report. We flag significant findings quickly so delays stay small."
         },
         {
+          "icon": "",
           "title": "Follow up",
           "text": "Where contracted, we recheck corrections, update statuses and issue a closeout report."
         }
       ],
       "itemsStyle": "steps",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "Your format, not ours",
+      "layout": "text-card",
       "paragraphs": [
         "We are software-agnostic. We can deliver Excel and PDF reports, a shared register, or entries directly in your construction management system, such as Procore or Autodesk Build. You do not need to adopt new software."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "Delivery formats",
+        "items": [
+          "Excel",
+          "PDF reports",
+          "A shared register",
+          "Procore",
+          "Autodesk Build"
+        ]
+      },
       "note": ""
     },
     {
       "heading": "Who hires us",
+      "layout": "text-card",
       "paragraphs": [
-        "General contractors, developers, property managers, homebuilders and renovation contractors, and property owners. We add capacity and an objective view to your existing project management and quality control team."
+        "We add capacity and an objective view to your existing project management and quality control team."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "Who we work with",
+        "items": [
+          "General contractors",
+          "Developers",
+          "Property managers",
+          "Homebuilders",
+          "Renovation contractors",
+          "Property owners"
+        ]
+      },
       "note": ""
     },
     {
       "heading": "What this service is not",
+      "layout": "panels-by-paragraph",
       "paragraphs": [
         "On commercial projects, we identify, document and verify deficiencies. We do not perform the corrective work, which keeps trades accountable and our assessments objective.",
         "Our walkthroughs cover visible workmanship and finish quality. They do not replace certified building inspections, engineering assessments, specialized trade inspections or regulatory inspections. Hands-on corrections are available on renovation and repair projects that homeowners and local businesses hire us for directly."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     },
     {
       "heading": "Finish strong",
+      "layout": "default",
       "paragraphs": [
         "Pair quality control with final-stage construction cleaning for a coordinated closeout. The quality of the finished project is also the quality of your reputation."
       ],
       "bullets": [],
+      "icons": [],
       "items": [],
       "itemsStyle": "list",
+      "highlight": "",
+      "aside": {
+        "heading": "",
+        "items": []
+      },
       "note": ""
     }
   ],

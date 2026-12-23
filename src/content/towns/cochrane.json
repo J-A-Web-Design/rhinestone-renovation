@@ -1,10 +1,15 @@
 {
-  "name": "Cochrane",
-  "order": 3,
-  "intro": "Cochrane is northwest of Calgary. We serve homeowners, businesses and construction teams there with renovations, final cleaning and quality control.",
-  "localDetail": "",
-  "nearby": [
-    "calgary",
-    "airdrie"
-  ]
+ "name": "Cochrane",
+ "order": 3,
+ "intro": "Cochrane is northwest of Calgary. We serve homeowners, businesses and construction teams there with renovations, final cleaning and quality control.",
+ "localDetail": "",
+ "nearby": [
+  "calgary",
+  "airdrie"
+ ],
+ "heroPhoto": {
+  "label": "Photo: hero photo (add file)",
+  "src": "/src/assets/photos/kitchen-rhinestone-renovations-02.jpg",
+  "alt": "Dark gray glossy subway tile backsplash running along a black countertop, under white cabinets and a stainless steel range hood."
+ }
 }

@@ -1,0 +1,16 @@
+---
+// A rose tile with a plum Lucide icon. 48px on service cards, 44px beside the Why reasons and on the credential cards.
+import Icon from './Icon.astro';
+import type { IconName } from '../data/iconNames';
+
+interface Props {
+  name: IconName;
+  size?: 44 | 48;
+  // Icon size inside the tile. 24 by default, 22 on the compact audience cards.
+  iconSize?: number;
+  class?: string;
+}
+const { name, size = 48, iconSize = 24, class: className } = Astro.props;
+---
+
+<span class:list={['flex flex-none items-center justify-center rounded-lg bg-rose text-plum', size === 48 ? 'size-12' : 'size-11', className]}><Icon name={name} size={iconSize} /></span>

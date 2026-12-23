@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import Icon from '../components/Icon.astro';
+import IconTile from '../components/IconTile.astro';
 import Card from '../components/Card.astro';
 import CardButton from '../components/CardButton.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
@@ -15,7 +16,7 @@ import { business, inquiry, phoneHref, socialLinks } from '../data/site';
 
 const { hero, services: svc, why, audiences, story } = home;
 const heroPhoto = toPhoto(hero.photo)!;
-const trustIcons = ['user', 'calendar', 'heart', 'shield'] as const;
+const trustIcons = ['user-check', 'calendar', 'heart', 'shield-check'] as const;
 // A non-breaking space joins the last two words, so the heading breaks as "Why teams / call Rhinestone".
 const whyHeading = why.heading.replace(/\s+(\S+)$/, '\u00a0$1');
 
@@ -73,7 +74,7 @@ const professionalService = {
     <div class="wrap section grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
       <figure class="max-lg:order-2">
         <PhotoSlot photo={story.featured.photo} ratio="aspect-[16/10]" sizes="(min-width: 1024px) 50vw, 100vw" />
-        {toPhotoIfPresent(story.featured.photo) && <figcaption class="mt-3">{story.featured.caption}</figcaption>}
+        {toPhotoIfPresent(story.featured.photo) && <figcaption class="caption">{story.featured.caption}</figcaption>}
       </figure>
       <div>
         <p class="eyebrow max-w-[34rem] text-crimson">{story.subtitle}</p>
@@ -96,6 +97,7 @@ const professionalService = {
       <ul class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {services.map((service) => (
           <Card tag="li" class="flex flex-col gap-3">
+            <IconTile name={service.icon} class="mb-1" />
             <h3 class="h3-caps">{service.cardTitle.split('|').map((line) => <span class="block">{line}</span>)}</h3>
             <p class="flex-1">{service.homeSummary}</p>
             <CardButton href={service.href} class="md:self-start">{service.cardLink}</CardButton>
@@ -106,21 +108,27 @@ const professionalService = {
   </section>
 
   <section aria-labelledby="why-title" class="bg-cream">
-    <div class="wrap section grid gap-8 lg:grid-cols-2 lg:gap-16">
-      <h2 id="why-title" class="h2 max-w-[28rem]">{whyHeading}</h2>
-      <Why />
+    <div class="wrap section grid gap-8 lg:grid-cols-[30.8rem_minmax(0,1fr)] lg:gap-20">
+      <div>
+        <p class="eyebrow text-crimson">{why.eyebrow}</p>
+        <h2 id="why-title" class="h2 mt-1 max-w-[28rem]">{whyHeading}</h2>
+        <p class="mt-4 max-w-[24.5rem]">{why.intro}</p>
+        <PhotoSlot photo={why.photo} ratio="h-[220px] lg:h-[230px]" class="mt-6 lg:mt-10" sizes="(min-width: 1024px) 493px, 100vw" />
+      </div>
+      <Why icons />
     </div>
   </section>
 
   <section aria-labelledby="who-title">
     <div class="wrap section">
       <h2 id="who-title" class="h2">{audiences.heading}</h2>
-      <ul class="mt-8 grid gap-5 md:grid-cols-2">
+      <ul class="mt-8 grid gap-6 md:grid-cols-2">
         {audiences.items.map((item) => (
-          <Card tag="li">
-            <h3 class="h3">{item.title}</h3>
+          <Card tag="li" class="flex flex-col">
+            <IconTile name={item.icon} />
+            <h3 class="h3-caps mt-4">{item.title}</h3>
             <p class="mt-2 max-w-[34rem]">{item.text}</p>
-            <ul class="flex flex-wrap gap-x-6">
+            <ul class="mt-auto flex flex-col pt-5 md:flex-row md:flex-wrap md:gap-x-6">
               {item.links.map((link) => <li><a href={link.href} class="link flex min-h-11 items-center">{link.label}</a></li>)}
             </ul>
           </Card>
