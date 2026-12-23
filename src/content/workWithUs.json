@@ -1,0 +1,51 @@
+{
+  "seo": {
+    "title": "Work With Us: Careers and Trades Network | Rhinestone",
+    "description": "Join Rhinestone's team or its network of independent tradeswomen. Calgary construction cleaning, quality control and renovation opportunities."
+  },
+  "eyebrow": "Work with Rhinestone in Calgary",
+  "heading": "Female-founded. Supporting women in the trades.",
+  "cards": [
+    {
+      "title": "Join the Team",
+      "text": "Construction Services Technicians seeking contract work, future employment and career development.",
+      "link": "Join the team",
+      "href": "/work-with-us/join-the-team/"
+    },
+    {
+      "title": "Join the Rhinestone Roster",
+      "text": "Independent tradeswomen and specialized trade businesses interested in project-based collaboration.",
+      "link": "Join the Rhinestone Roster",
+      "href": "/work-with-us/rhinestone-roster/"
+    }
+  ],
+  "mission": {
+    "heading": "The Rhinestone Mission",
+    "paragraphs": [
+      "Our mission is to create meaningful opportunities for women to enter, advance and lead within the construction industry while delivering exceptional services that raise the standards of craftsmanship, workplace safety, environmental responsibility and professional collaboration.",
+      "We believe the trades can offer financial independence, creative fulfillment, professional development, entrepreneurship and leadership opportunities.",
+      "Through hands-on experience, structured training, mentorship and strategic partnerships, Rhinestone aims to create pathways for women at every stage of their careers, from those picking up their first tools to established tradeswomen growing businesses of their own.",
+      "We want to contribute to an industry where women are recognized for their competence, supported in their ambitions and empowered to define success on their own terms.",
+      "Our goal is not simply to increase the representation of women in construction. It is to create an environment in which they can build sustainable, rewarding careers and businesses."
+    ]
+  },
+  "founder": {
+    "heading": "A Message From Our Founder",
+    "emphasis": "You don't need to become someone else to belong in construction.",
+    "paragraphs": [
+      "When I started in the trades in 2017, I had no idea how much that decision would shape my life.",
+      "What began as an opportunity to learn practical skills became a career that gave me financial independence, creative fulfillment, confidence and eventually the opportunity to build something of my own.",
+      "I've never believed that femininity and technical competence are mutually exclusive. You can appreciate beautiful things and understand how to build them. You can be creative and analytical, work with your hands and lead with your head, wear a bedazzled hard hat and still take your work incredibly seriously.",
+      "You don't need to become someone else to belong in construction.",
+      "The trades have given me opportunities to become a craftswoman, project manager, entrepreneur and business owner. There is no single path through this industry, and that's one of the things I appreciate most about it.",
+      "I'm building Rhinestone because I want more women to discover those possibilities for themselves.",
+      "Whether you're considering your first opportunity in construction, developing your technical skills, looking to advance into leadership or building an independent trade business, I want Rhinestone to be a company you can grow with.",
+      "I believe we can create safer workplaces, deliver exceptional craftsmanship, build successful businesses and support one another in the process.",
+      "There's room for all of us to build something meaningful."
+    ],
+    "signoff": "Brooke Larsh, Founder & CEO of Rhinestone"
+  },
+  "cta": {
+    "heading": "The future of construction has room for you."
+  }
+}

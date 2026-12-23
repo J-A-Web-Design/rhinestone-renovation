@@ -8,9 +8,14 @@ import projects from '../content/projects.json';
 import contact from '../content/contact.json';
 import shared from '../content/shared.json';
 import townTemplate from '../content/townTemplate.json';
+import workWithUs from '../content/workWithUs.json';
+import joinTeam from '../content/joinTeam.json';
+import roster from '../content/roster.json';
+import bid from '../content/bid.json';
+import faq from '../content/faq.json';
 import { business } from './site';
 
-export { home, servicesPage, areasPage, about, projects, contact, shared, townTemplate };
+export { home, servicesPage, areasPage, about, projects, contact, shared, townTemplate, workWithUs, joinTeam, roster, bid, faq };
 
 const tokens: Record<string, string> = {
   phone: business.phone,

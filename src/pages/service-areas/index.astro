@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import Card from '../../components/Card.astro';
 import { areasPage as page, fill } from '../../data/content';
 import { townList } from '../../data/towns';
 import { inquiry } from '../../data/site';
@@ -19,10 +20,10 @@ import { inquiry } from '../../data/site';
     <div class="wrap section">
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {townList.map((town) => (
-          <li class="border border-rule bg-cream p-6 lg:px-7 lg:py-8">
+          <Card tag="li">
             <h2 class="h3-caps lg:text-[2rem]">{town.name}</h2>
             <a href={town.href} class="link mt-3 flex min-h-11 items-center">{fill(page.cardLink, { town: town.name })}</a>
-          </li>
+          </Card>
         ))}
       </ul>
     </div>

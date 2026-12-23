@@ -14,14 +14,15 @@
       "alt": "Open-plan dining area with a black table, grey chairs and a staircase beside a tiled concrete-look wall."
     },
     "badges": [
+      "Professionally managed by a PMP-certified founder.",
+      "Construction industry experience since 2017.",
       "Female-founded. Supporting women in the trades.",
-      "Founder is a Project Management Professional (PMP)",
-      "Construction industry experience since 2017",
-      "Complimentary consultations and estimates"
+      "Committed to workplace safety, quality craftsmanship and environmental responsibility."
     ]
   },
   "services": {
-    "heading": "Four services, one standard"
+    "heading": "Four services, one standard",
+    "text": "Bring in Rhinestone for one scope, or coordinate several services on the same site."
   },
   "why": {
     "heading": "Why teams call Rhinestone"
@@ -69,7 +70,7 @@
         "links": [
           {
             "label": "Work with us",
-            "href": "/contact/"
+            "href": "/work-with-us/"
           }
         ]
       }
@@ -77,19 +78,18 @@
   },
   "story": {
     "eyebrow": "Our story",
-    "heading": "Meet the founder",
-    "text": "It started with a wet saw and a pink hard hat. Brooke Larsh began in the trades in 2017 and registered Rhinestone Tiling in 2018. She went on to coordinate tile scopes on two large Calgary apartment developments, earned her PMP and built Rhinestone Renovation Services Inc. to raise standards on site and open doors for women in the trades.",
+    "heading": "From Rhinestones to Rhinestone",
+    "subtitle": "The evolution of a tradeswoman, project manager, creative strategist and entrepreneur.",
+    "text": "Founded in 2018 as Rhinestone Tiling, Rhinestone has grown from one tradeswoman's passion for craftsmanship into a vision for a different kind of construction services company.",
     "button": "Read Our Story",
-    "photo": {
-      "src": "/src/assets/photos/project-planning.webp",
-      "alt": "A person sketching a building section on a drawing sheet, with a scale ruler beside it."
-    },
     "featured": {
       "photo": {
         "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
-        "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
+        "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter.",
+        "label": "Photo: diamond tile kitchen, 2018 (add file)"
       },
       "caption": "Diamond tile feature wall, installed by Rhinestone Tiling."
-    }
+    },
+    "secondary": "View Our Work"
   }
 }

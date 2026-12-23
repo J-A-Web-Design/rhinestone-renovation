@@ -1,0 +1,33 @@
+---
+// No JobPosting data on purpose: add it only when a real opening exists.
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Sections from '../../components/Sections.astro';
+import PathwayForm from '../../components/PathwayForm.astro';
+import { joinTeam as page } from '../../data/content';
+import { teamFields } from '../../data/forms';
+---
+
+<PageLayout title={page.seo.title} description={page.seo.description} ctaProps={{ heading: 'Prefer to talk first?', text: 'Call or email Brooke, or send us a message.', buttons: [{ label: 'Contact Us', href: '/contact/' }] }}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Work With Us', href: '/work-with-us/' }, { label: 'Join the Team' }]}>
+    {page.intro.map((paragraph) => <p>{paragraph}</p>)}
+  </PageHero>
+
+  <section aria-label="At a glance" class="border-b border-rule bg-cream">
+    <ul class="wrap grid gap-3 py-6 font-semibold sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      {page.facts.map((fact) => <li>{fact}</li>)}
+    </ul>
+  </section>
+
+  <Sections sections={page.sections} prefix="team" />
+
+  <section aria-labelledby="apply-title" class="bg-cream">
+    <div class="wrap section grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div class="space-y-4">
+        <h2 id="apply-title" class="h2">{page.apply.heading}</h2>
+        {page.apply.paragraphs.map((paragraph) => <p class="max-w-[30rem]">{paragraph}</p>)}
+      </div>
+      <PathwayForm id="team-form" heading={page.apply.heading} button={page.apply.button} fields={teamFields} />
+    </div>
+  </section>
+</PageLayout>

@@ -19,11 +19,13 @@ interface Entry {
   homeSummary: string;
   cardLink: string;
   summary: string;
+  highlights: string[];
   seo: { title: string; description: string };
   eyebrow: string;
   heading: string;
   intro: string[];
   sections: Section[];
+  howItWorks?: { heading: string; items: { title: string; text: string }[]; note: string };
   testimonial: '' | 'tom' | 'donna';
   showLegacyLink: boolean;
   gallery: { heading: string; link: string; items: { photo: { src: string; alt: string }; caption: string }[] };

@@ -1,17 +1,16 @@
 ---
-import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import Card from '../components/Card.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
 import { projects as page } from '../data/content';
 import { toPhotoIfPresent } from '../data/images';
 import { business, inquiry } from '../data/site';
 
-const { commercial, legacy, coming } = page;
-const withPhoto = (items: { photo: { src: string; alt: string }; caption: string }[]) =>
-  items.map((item) => ({ ...item, image: toPhotoIfPresent(item.photo) }));
-const featured = withPhoto(legacy.featured.items);
-const second = withPhoto(legacy.second.items);
+const { reference, commercial, legacy, coming } = page;
+const withLabel = (photo: { src?: string | null; alt?: string }) => ({ ...photo, label: legacy.photoLabel });
+const [lead, ...rest] = legacy.featured.items;
 ---
 
 <PageLayout title={page.seo.title} description={page.seo.description} cta={false}>
@@ -19,35 +18,55 @@ const second = withPhoto(legacy.second.items);
     <p>{page.text}</p>
   </PageHero>
 
-  <section aria-labelledby="commercial-title">
+  <section aria-labelledby="reference-title">
     <div class="wrap section">
-      <h2 id="commercial-title" class="h2">{commercial.heading}</h2>
-      <p class="mt-3 font-semibold">{commercial.note}</p>
-      <ul class="mt-8 grid gap-8 border-t border-rule pt-8 lg:grid-cols-2 lg:gap-16">
-        {commercial.items.map((item) => (
-          <li>
-            <h3 class="h3">{item.title}</h3>
-            <p class="mt-2 max-w-[34rem]">{item.text}</p>
-          </li>
+      <h2 id="reference-title" class="sr-only">{reference.heading}</h2>
+      <ul class="grid gap-6 md:grid-cols-3">
+        {reference.items.map((item) => (
+          <Card tag="li" class="flex flex-col overflow-hidden p-0 lg:p-0">
+            <PhotoSlot photo={item.photo} rounded="rounded-none" sizes="(min-width: 768px) 33vw, 100vw" />
+            <div class="p-6">
+              <h3 class="h3-caps">{item.title}</h3>
+              <p class="mt-2">{item.text}</p>
+            </div>
+          </Card>
         ))}
       </ul>
     </div>
   </section>
 
-  <section aria-labelledby="legacy-title" class="bg-cream">
+  <section aria-labelledby="commercial-title" class="bg-cream">
+    <div class="wrap section">
+      <h2 id="commercial-title" class="h2">{commercial.heading}</h2>
+      <p class="mt-3 font-semibold">{commercial.note}</p>
+      <ul class="mt-8 grid gap-6 lg:grid-cols-2">
+        {commercial.items.map((item) => (
+          <Card tag="li" variant="white">
+            <h3 class="h3">{item.title}</h3>
+            <p class="mt-2 max-w-[34rem]">{item.text}</p>
+          </Card>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="legacy-title">
     <div class="wrap section">
       <h2 id="legacy-title" class="h2">{legacy.heading}</h2>
       <p class="mt-3 font-semibold">{legacy.text}</p>
 
       <h3 class="h3-caps mt-10 lg:text-[1.75rem]">{legacy.featured.heading}</h3>
-      <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {featured.map((item, i) => (
-          <li class:list={[i === 0 && 'sm:col-span-2 lg:col-span-3 lg:max-w-[48rem]']}>
-            {item.image ? (
-              <Image src={item.image.src} alt={item.image.alt} widths={[480, 720, 960, 1280]} sizes={i === 0 ? '(min-width: 1024px) 48rem, 100vw' : '(min-width: 1024px) 30vw, 100vw'} loading={i === 0 ? 'eager' : 'lazy'} class="aspect-[4/3] w-full object-cover" />
-            ) : (
-              <div class="flex aspect-[4/3] w-full items-center justify-center bg-plum font-semibold text-white">{legacy.photoLabel}</div>
-            )}
+      <div class="mt-6 grid items-start gap-8 lg:grid-cols-[2fr_1fr] lg:gap-12">
+        <figure>
+          <PhotoSlot photo={withLabel(lead.photo)} sizes="(min-width: 1024px) 48rem, 100vw" loading="eager" />
+          <figcaption class="mt-3">{lead.caption}</figcaption>
+        </figure>
+        <p class="quote text-[1.5rem] leading-[1.4]">{legacy.featured.fargo}</p>
+      </div>
+      <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {rest.map((item) => (
+          <li>
+            <PhotoSlot photo={withLabel(item.photo)} sizes="(min-width: 1024px) 22vw, 100vw" />
             <p class="mt-3">{item.caption}</p>
           </li>
         ))}
@@ -55,13 +74,9 @@ const second = withPhoto(legacy.second.items);
 
       <h3 class="h3-caps mt-14 lg:text-[1.75rem]">{legacy.second.heading}</h3>
       <ul class="mt-6 grid gap-6 sm:grid-cols-3">
-        {second.map((item) => (
+        {legacy.second.items.map((item) => (
           <li>
-            {item.image ? (
-              <Image src={item.image.src} alt={item.image.alt} widths={[400, 600]} sizes="(min-width: 640px) 600px, 100vw" class="aspect-[4/3] w-full max-w-[600px] object-cover" />
-            ) : (
-              <div class="flex aspect-[4/3] w-full items-center justify-center bg-plum font-semibold text-white">{legacy.photoLabel}</div>
-            )}
+            <PhotoSlot photo={withLabel(item.photo)} sizes="(min-width: 640px) 30vw, 100vw" />
             {item.caption && <p class="mt-3">{item.caption}</p>}
           </li>
         ))}
@@ -71,7 +86,7 @@ const second = withPhoto(legacy.second.items);
       <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {legacy.more.items.map((caption) => (
           <li>
-            <div class="flex aspect-[4/3] w-full items-center justify-center bg-plum font-semibold text-white">{legacy.photoLabel}</div>
+            <PhotoSlot label={legacy.photoLabel} />
             <p class="mt-3">{caption}</p>
           </li>
         ))}
@@ -87,7 +102,7 @@ const second = withPhoto(legacy.second.items);
         <h2 id="coming-title" class="font-display text-4xl font-semibold uppercase leading-[1.1] lg:text-[2.75rem]">{coming.heading}</h2>
         <p class="mt-3 max-w-[34rem] text-[1.25rem] leading-normal">{coming.text}</p>
       </div>
-      <a href={inquiry.quote} class="btn btn-light flex-none self-start lg:self-center">{coming.button} <Icon name="arrow" /></a>
+      <a href={inquiry.quote} class="btn btn-light flex-none lg:self-center">{coming.button} <Icon name="arrow" /></a>
     </div>
   </section>
 </PageLayout>

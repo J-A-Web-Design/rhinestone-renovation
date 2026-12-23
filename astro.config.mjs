@@ -46,7 +46,19 @@ export default defineConfig({
       cssVariable: '--font-source-sans',
       fallbacks: ['sans-serif'],
       options: {
-        variants: [{ weight: '200 900', style: 'normal', src: ['./src/assets/fonts/source-sans-3-latin-wght-normal.woff2'] }],
+        variants: [
+          { weight: '200 900', style: 'normal', src: ['./src/assets/fonts/source-sans-3-latin-wght-normal.woff2'] },
+        ],
+      },
+    },
+    {
+      // Alice is used only for quotes, pull quotes and taglines.
+      provider: fontProviders.local(),
+      name: 'Alice',
+      cssVariable: '--font-alice',
+      fallbacks: ['serif'],
+      options: {
+        variants: [{ weight: '400', style: 'normal', src: ['./src/assets/fonts/alice-latin-400-normal.woff2'] }],
       },
     },
   ],

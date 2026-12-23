@@ -1,10 +1,10 @@
 ---
+// Matches the updated Figma footer: five columns on desktop, stacked on phones, and a bottom line under a rule.
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { business, inquiry, phoneHref, socialLinks } from '../data/site';
 import { townList } from '../data/towns';
 
-// TODO: add Work With Us and FAQ here once those pages exist.
 const company = [
   { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services' },
@@ -13,62 +13,68 @@ const company = [
 const inquiries = [
   { href: inquiry.quote, label: 'Request a Quote' },
   { href: inquiry.bid, label: 'Invite Us to Bid' },
+  { href: inquiry.work, label: 'Work With Us' },
 ];
-const heading = 'mb-4 font-semibold text-rose';
+// The frame lists the four nearest areas, then a link to all of them.
+const areas = townList.slice(0, 4);
+// Line icons for the social links, drawn on a 24px grid. They take the button's text colour.
+const socialIcons: Record<string, string> = {
+  LinkedIn: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+  Facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  Instagram: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+};
+const social = socialLinks.filter((item) => socialIcons[item.label]);
+const heading = 'mb-2 font-semibold text-rose';
 const link = 'flex min-h-11 items-center hover:underline';
+// Contact lines are 35px apart in the frame. The link keeps a 44px tap area.
+const tight = 'absolute inset-x-0 -top-px flex h-11 items-center hover:underline';
 ---
 
 <footer class="on-dark bg-plum text-white">
-  <div class="wrap py-12 lg:py-14">
-    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-8">
+  <div class="wrap pb-[1.4375rem] pt-11 lg:pb-[5.55rem] lg:pt-14">
+    <div class="grid gap-8 pb-9 lg:grid-cols-[348fr_178fr_254fr_262fr_270fr] lg:gap-0 lg:pb-10">
       <div>
-        <a href="/"><Logo tone="light" /></a>
-        <p class="mt-5 max-w-[20rem]">{business.footerBlurb}</p>
+        <a href="/" class="flex h-14 items-center"><Logo tone="light" /></a>
+        <p class="max-w-[17.5rem] pt-4">{business.footerBlurb}</p>
+        {social.length > 0 && (
+          <ul class="mt-6 flex gap-3">
+            {social.map((item) => (
+              <li>
+                <a href={item.url} aria-label={`Rhinestone on ${item.label}`} class="flex size-11 items-center justify-center rounded-lg bg-rose text-plum hover:bg-white">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={socialIcons[item.label]} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      <nav aria-labelledby="footer-company">
+      <nav aria-labelledby="footer-company" class="lg:mt-[12.5px]">
         <h2 id="footer-company" class={heading}>Company</h2>
         <ul>{company.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}</ul>
       </nav>
-      <nav aria-labelledby="footer-inquiries">
+      <nav aria-labelledby="footer-inquiries" class="lg:mt-[12.5px]">
         <h2 id="footer-inquiries" class={heading}>Inquiries</h2>
         <ul>{inquiries.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}</ul>
       </nav>
-      <div>
-        <h2 class={heading}>Contact</h2>
-        <ul>
-          <li class="flex min-h-11 items-center">{business.base}</li>
-          <li><a href={phoneHref} class={link}>{business.phone}</a></li>
-          <li><a href={`mailto:${business.email}`} class={link}>{business.email}</a></li>
-          <li><a href="/contact/" class="flex min-h-11 items-center gap-2 underline underline-offset-4">Get in Touch <Icon name="arrow" size={18} /></a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="mt-10 grid gap-10 border-t border-rule-dark pt-8 lg:grid-cols-[2fr_1.2fr] lg:gap-8">
-      <nav aria-labelledby="footer-areas">
+      <nav aria-labelledby="footer-areas" class="lg:mt-[12.5px]">
         <h2 id="footer-areas" class={heading}>Service areas</h2>
-        <ul class="grid grid-cols-2 gap-x-6 lg:grid-cols-4">
-          {townList.map((town) => <li><a href={town.href} class={link}>{town.name}</a></li>)}
+        <ul class="grid grid-cols-2 gap-x-5 lg:grid-cols-1">
+          {areas.map((town) => <li><a href={town.href} class={link}>{town.name}</a></li>)}
           <li><a href="/service-areas/" class={link + ' underline underline-offset-4'}>All service areas</a></li>
         </ul>
       </nav>
-      <div>
-        <h2 class={heading}>Hours</h2>
-        <ul class="space-y-1">
-          {business.hours.map((line) => <li>{line}</li>)}
+      <div class="lg:mt-[12.5px]">
+        <h2 class={heading}>Contact</h2>
+        <ul>
+          <li class="pt-2">{business.base}</li>
+          <li class="relative h-[35px]"><a href={phoneHref} class={tight}>{business.phone}</a></li>
+          <li class="relative h-[35px]"><a href={`mailto:${business.email}`} class={tight}>{business.email}</a></li>
+          <li class="pt-1"><a href="/contact/" class="flex min-h-11 items-center gap-2 underline underline-offset-4">Get in Touch <Icon name="arrow" size={20} /></a></li>
         </ul>
-        {socialLinks.length > 0 && (
-          <>
-            <h2 class={heading + ' mt-6'}>Follow us</h2>
-            <ul class="flex flex-wrap gap-x-6">
-              {socialLinks.map((item) => <li><a href={item.url} class={link + ' underline underline-offset-4'}>{item.label}</a></li>)}
-            </ul>
-          </>
-        )}
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col gap-2 border-t border-rule-dark pt-8 lg:flex-row lg:justify-between">
+    <div class="flex flex-col gap-[11px] border-t border-rule-dark pt-[25px] lg:flex-row lg:justify-between">
       <p>&copy; {new Date().getFullYear()} {business.name}</p>
       <p>Website by J.A Web Design</p>
     </div>

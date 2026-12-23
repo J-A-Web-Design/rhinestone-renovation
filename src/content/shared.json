@@ -3,7 +3,7 @@
     "heading": "Every project starts with a conversation.",
     "text": "We offer complimentary consultations, site visits and estimates. Tell us about your project and we will reply within one business day.",
     "primary": "Request a Quote",
-    "secondary": "Invite Us to Bid"
+    "secondary": "Work With Us"
   },
   "why": {
     "points": [
@@ -27,15 +27,29 @@
   },
   "faqHeading": "Frequently asked questions",
   "testimonials": {
+    "note": "These recommendations relate to Brooke's earlier work and the legacy Rhinestone Tiling business.",
     "tom": {
+      "approved": false,
       "heading": "Trusted by clients and contractors",
-      "quote": "[Tom's recommendation goes here. Needs the text and Tom's permission to publish.]",
-      "attribution": "[Tom, role and company]"
+      "quote": "Brooke is a detail oriented lateral thinker. If you are looking for a team member to bring their best to the table in even the most difficult time, She will be the asset you are looking for. Enjoyed working with her in the past.",
+      "name": "Tom Lecerf",
+      "role": "Business Owner, Quest Construction and Management Ltd.",
+      "source": "Professional recommendation from a former employer and general contractor, LinkedIn, June 24, 2024"
     },
     "donna": {
-      "heading": "What a client says",
-      "quote": "[Donna's Google review goes here, with her five stars, \"Tile work replacement\" and the five attributes, shown as the review displays them. Needs the review text.]",
-      "attribution": "[Donna, Google review]"
+      "approved": false,
+      "heading": "What a former customer says",
+      "name": "Donna",
+      "role": "Former Rhinestone Tiling customer",
+      "source": "Google review, 5 out of 5 stars",
+      "service": "Tile work replacement",
+      "attributes": [
+        "Responsiveness",
+        "Punctuality",
+        "Quality",
+        "Professionalism",
+        "Value"
+      ]
     }
   }
 }

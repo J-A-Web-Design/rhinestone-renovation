@@ -1,0 +1,25 @@
+---
+// A photo from Keystatic, or a labelled placeholder until the file is added.
+// The label is the visible text in the placeholder. Alt text is required once a file is chosen.
+import { Image } from 'astro:assets';
+import { toPhotoIfPresent } from '../data/images';
+
+interface Props {
+  photo?: { label?: string; src?: string | null; alt?: string } | null;
+  label?: string;
+  ratio?: string;
+  rounded?: string;
+  sizes?: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+const { photo: entry, label, ratio = 'aspect-[4/3]', rounded = 'rounded-lg', sizes = '(min-width: 1024px) 50vw, 100vw', class: className, loading } = Astro.props;
+const photo = toPhotoIfPresent(entry);
+const text = label ?? entry?.label ?? 'Photo to come';
+---
+
+{photo ? (
+  <Image src={photo.src} alt={photo.alt} widths={[480, 720, 960, 1280]} sizes={sizes} loading={loading} class:list={[ratio, rounded, 'w-full object-cover', className]} />
+) : (
+  <div class:list={[ratio, rounded, 'flex w-full items-center justify-center bg-plum p-6 text-center font-semibold text-white', className]} data-photo-slot={text}>{text}</div>
+)}

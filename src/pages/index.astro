@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import Icon from '../components/Icon.astro';
+import Card from '../components/Card.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
 import Why from '../components/Why.astro';
 import Testimonial from '../components/Testimonial.astro';
 import { home } from '../data/content';
@@ -12,9 +14,9 @@ import { business, inquiry, phoneHref, socialLinks } from '../data/site';
 
 const { hero, services: svc, why, audiences, story } = home;
 const heroPhoto = toPhoto(hero.photo)!;
-const featured = toPhotoIfPresent(story.featured.photo);
-const storyPhoto = featured ?? toPhoto(story.photo)!;
-const storyCaption = featured ? story.featured.caption : '';
+const trustIcons = ['user', 'calendar', 'heart', 'shield'] as const;
+// A non-breaking space joins the last two words, so the heading breaks as "Why teams / call Rhinestone".
+const whyHeading = why.heading.replace(/\s+(\S+)$/, '\u00a0$1');
 
 const site = Astro.site!;
 const professionalService = {
@@ -53,23 +55,50 @@ const professionalService = {
       </div>
       <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" class="h-56 w-full object-cover sm:h-80 lg:h-full lg:min-h-[28rem]" />
     </div>
-    <div class="bg-plum">
-      <ul class="wrap grid gap-3 py-5 text-center font-semibold sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:py-6">
-        {hero.badges.map((badge) => <li>{badge}</li>)}
-      </ul>
+  </section>
+
+  <section aria-label="Why choose Rhinestone">
+    <ul class="wrap grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:py-10">
+      {hero.badges.map((badge, i) => (
+        <li class="flex items-start gap-4 lg:px-8 lg:first:pl-0 lg:last:pr-0 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-rule">
+          <Icon name={trustIcons[i % trustIcons.length]} size={32} class="mt-0.5 flex-none text-maroon" />
+          <span>{badge}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="story-title" class="bg-cream">
+    <div class="wrap section grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <figure class="max-lg:order-2">
+        <PhotoSlot photo={story.featured.photo} ratio="aspect-[16/10]" sizes="(min-width: 1024px) 50vw, 100vw" />
+        {toPhotoIfPresent(story.featured.photo) && <figcaption class="mt-3">{story.featured.caption}</figcaption>}
+      </figure>
+      <div>
+        <p class="eyebrow max-w-[34rem] text-crimson">{story.subtitle}</p>
+        <h2 id="story-title" class="h2 mt-3">{story.heading}</h2>
+        <p class="mt-5 max-w-[34rem]">{story.text}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href="/about/" class="btn">{story.button} <Icon name="arrow" /></a>
+          <a href="/projects/" class="link flex min-h-11 items-center">{story.secondary} <Icon name="arrow" size={18} class="ml-2" /></a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section aria-labelledby="services-title">
     <div class="wrap section">
-      <h2 id="services-title" class="h2">{svc.heading}</h2>
-      <ul class="mt-8 grid border-t border-rule md:grid-cols-2 xl:grid-cols-4">
+      <div class="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <h2 id="services-title" class="h2">{svc.heading}</h2>
+        <p class="max-w-[34rem] lg:justify-self-end">{svc.text}</p>
+      </div>
+      <ul class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {services.map((service) => (
-          <li class="flex flex-col gap-3 border-b border-rule py-6 md:px-6 md:max-xl:odd:pl-0 md:max-xl:even:pr-0 md:even:border-l xl:border-l xl:first:border-l-0 xl:first:pl-0 xl:last:pr-0">
+          <Card tag="li" class="flex flex-col gap-3">
             <h3 class="h3-caps">{service.cardTitle.split('|').map((line) => <span class="block">{line}</span>)}</h3>
             <p class="flex-1">{service.homeSummary}</p>
             <a href={service.href} class="link flex min-h-11 items-center">{service.cardLink}</a>
-          </li>
+          </Card>
         ))}
       </ul>
     </div>
@@ -77,7 +106,7 @@ const professionalService = {
 
   <section aria-labelledby="why-title" class="bg-cream">
     <div class="wrap section grid gap-8 lg:grid-cols-2 lg:gap-16">
-      <h2 id="why-title" class="h2 max-w-[28rem]">{why.heading}</h2>
+      <h2 id="why-title" class="h2 max-w-[28rem]">{whyHeading}</h2>
       <Why />
     </div>
   </section>
@@ -85,32 +114,17 @@ const professionalService = {
   <section aria-labelledby="who-title">
     <div class="wrap section">
       <h2 id="who-title" class="h2">{audiences.heading}</h2>
-      <ul class="mt-8 grid gap-x-16 gap-y-8 border-t border-rule pt-8 md:grid-cols-2">
+      <ul class="mt-8 grid gap-5 md:grid-cols-2">
         {audiences.items.map((item) => (
-          <li>
+          <Card tag="li">
             <h3 class="h3">{item.title}</h3>
             <p class="mt-2 max-w-[34rem]">{item.text}</p>
             <ul class="flex flex-wrap gap-x-6">
               {item.links.map((link) => <li><a href={link.href} class="link flex min-h-11 items-center">{link.label}</a></li>)}
             </ul>
-          </li>
+          </Card>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="story-title" class="bg-cream">
-    <div class="wrap section grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <figure class="max-lg:order-2">
-        <Image src={storyPhoto.src} alt={storyPhoto.alt} widths={[640, 960, 1200]} sizes="(min-width: 1024px) 55vw, 100vw" class="aspect-[16/10] w-full object-cover" />
-        {storyCaption && <figcaption class="mt-3">{storyCaption}</figcaption>}
-      </figure>
-      <div>
-        <p class="eyebrow text-crimson">{story.eyebrow}</p>
-        <h2 id="story-title" class="h2 mt-3">{story.heading}</h2>
-        <p class="mt-5 max-w-[34rem]">{story.text}</p>
-        <a href="/about/" class="btn mt-7">{story.button} <Icon name="arrow" /></a>
-      </div>
     </div>
   </section>
 

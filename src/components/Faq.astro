@@ -3,11 +3,12 @@ import { shared } from '../data/content';
 
 interface Props {
   items: { question: string; answer: string }[];
+  bg?: string;
 }
-const { items } = Astro.props;
+const { items, bg } = Astro.props;
 ---
 
-<section aria-labelledby="faq-title" class="border-t border-rule">
+<section aria-labelledby="faq-title" class:list={[bg ?? 'border-t border-rule']}>
   <div class="wrap section">
     <h2 id="faq-title" class="h2">{shared.faqHeading}</h2>
     <dl class="mt-8 max-w-[52rem]">

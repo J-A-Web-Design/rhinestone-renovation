@@ -5,6 +5,8 @@ import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
 import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
+import Sections from '../../components/Sections.astro';
+import Card from '../../components/Card.astro';
 import Testimonial from '../../components/Testimonial.astro';
 import { services, type Service } from '../../data/services';
 import { townList } from '../../data/towns';
@@ -25,6 +27,17 @@ const gallery = service.gallery.items
   .map((item) => ({ photo: toPhotoIfPresent(item.photo), caption: item.caption }))
   .filter((item): item is { photo: NonNullable<typeof item.photo>; caption: string } => Boolean(item.photo));
 const action = upcoming ? inquiry.safety : inquiry.quote;
+// Sections after the headed ones keep alternating white and ivory.
+let flip = service.sections.length % 2 === 0 ? 0 : 1;
+const bg = () => (flip++ % 2 === 1 ? 'bg-cream' : '');
+const steps = service.howItWorks;
+const stepsBg = steps?.items.length ? bg() : '';
+const galleryBg = gallery.length > 0 ? bg() : '';
+const testimonialBg = service.testimonial ? bg() : '';
+const faqBg = service.faqs.length > 0 ? bg() : '';
+const otherBg = bg();
+const whereBg = bg();
+const cardOn = (tone: string) => (tone ? 'white' : 'ivory') as 'white' | 'ivory';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -41,61 +54,43 @@ const schema = {
   title={service.seo.title}
   description={service.seo.description}
   schema={[schema]}
-  ctaProps={{ buttons: [{ label: service.ctaButton, href: action }] }}
+  ctaProps={{ buttons: [{ label: service.ctaButton, href: action }, { label: 'Work With Us', href: inquiry.work }] }}
 >
   <PageHero eyebrow={service.eyebrow} heading={service.heading} badge={service.badge} crumbs={[{ label: 'Services', href: '/services/' }, { label: service.name }]}>
     {service.intro.map((paragraph) => <p>{paragraph}</p>)}
     <a slot="actions" href={action} class="btn">{service.ctaButton} <Icon name="arrow" /></a>
   </PageHero>
 
-  {service.sections.map((section, i) => (
-    <section aria-labelledby={`section-${i}`} class={i % 2 === 1 ? 'bg-cream' : ''}>
-      <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
-        <h2 id={`section-${i}`} class="h2">{section.heading}</h2>
-        <div class="max-w-[40rem] space-y-4">
-          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-          {section.bullets.length > 0 && (
-            <ul class="list-disc space-y-1 pl-5 marker:text-plum">
-              {section.bullets.map((item) => <li>{item}</li>)}
-            </ul>
-          )}
-          {section.items.length > 0 && section.itemsStyle === 'steps' && (
-            <ol class="border-t border-rule">
-              {section.items.map((item) => (
-                <li class="flex items-start gap-3 border-b border-rule py-4">
-                  <Icon name="arrow" class="mt-1 flex-none text-crimson" />
-                  <div>
-                    <h3 class="h3">{item.title}</h3>
-                    <p class="mt-1">{item.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          )}
-          {section.items.length > 0 && section.itemsStyle !== 'steps' && (
-            <dl class="border-t border-rule">
-              {section.items.map((item) => (
-                <div class="border-b border-rule py-4">
-                  <dt class="font-bold">{item.title}</dt>
-                  <dd class="mt-1">{item.text}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {section.note && <p>{section.note}</p>}
-        </div>
+  <Sections sections={service.sections} prefix="section" />
+
+  {steps && steps.items.length > 0 && (
+    <section aria-labelledby="steps-title" class={stepsBg}>
+      <div class="wrap section">
+        <h2 id="steps-title" class="h2">{steps.heading}</h2>
+        <ol class="mt-8 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:gap-4">
+          {steps.items.map((item, i) => (
+            <>
+              {i > 0 && <li aria-hidden="true" class="flex justify-center text-crimson"><Icon name="arrow-down" size={32} class="lg:hidden" /><Icon name="arrow" size={32} class="hidden lg:block" /></li>}
+              <Card tag="li" variant={cardOn(stepsBg)} class="flex-1 self-stretch">
+                <h3 class="h3-caps">{item.title}</h3>
+                <p class="mt-2">{item.text}</p>
+              </Card>
+            </>
+          ))}
+        </ol>
+        {steps.note && <p class="mt-8">{steps.note}</p>}
       </div>
     </section>
-  ))}
+  )}
 
   {gallery.length > 0 && (
-    <section aria-labelledby="gallery-title" class="border-t border-rule">
+    <section aria-labelledby="gallery-title" class={galleryBg}>
       <div class="wrap section">
         <h2 id="gallery-title" class="h2">{service.gallery.heading}</h2>
         <ul class="mt-8 grid gap-8 sm:grid-cols-2">
           {gallery.map((item) => (
             <li>
-              <Image src={item.photo.src} alt={item.photo.alt} widths={[480, 720, 960]} sizes="(min-width: 640px) 45vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+              <Image src={item.photo.src} alt={item.photo.alt} widths={[480, 720, 960]} sizes="(min-width: 640px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-lg object-cover" />
               <p class="mt-3">{item.caption}</p>
             </li>
           ))}
@@ -113,25 +108,25 @@ const schema = {
     </section>
   )}
 
-  {service.testimonial && <Testimonial who={service.testimonial} />}
+  {service.testimonial && <Testimonial who={service.testimonial} bg={testimonialBg} />}
 
-  {service.faqs.length > 0 && <Faq items={service.faqs} />}
+  {service.faqs.length > 0 && <Faq items={service.faqs} bg={faqBg} />}
 
-  <section aria-labelledby="other-title" class={service.faqs.length > 0 ? 'bg-cream' : 'border-t border-rule bg-cream'}>
+  <section aria-labelledby="other-title" class={otherBg}>
     <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
       <h2 id="other-title" class="h2">Our other services</h2>
-      <ul class="max-w-[40rem] border-t border-rule">
+      <ul class="grid max-w-[40rem] gap-3">
         {others.map((item) => (
-          <li class="border-b border-rule py-3">
+          <Card tag="li" variant={cardOn(otherBg)} class="py-4 lg:py-4">
             <a href={item.href} class="link flex min-h-11 items-center">{item.name}</a>
             <p>{item.summary}</p>
-          </li>
+          </Card>
         ))}
       </ul>
     </div>
   </section>
 
-  <section aria-labelledby="where-title">
+  <section aria-labelledby="where-title" class={whereBg}>
     <div class="wrap section">
       <h2 id="where-title" class="h2">Where we work</h2>
       <ul class="mt-6 flex flex-wrap gap-x-6">

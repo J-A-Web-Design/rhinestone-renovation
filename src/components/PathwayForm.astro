@@ -1,0 +1,60 @@
+---
+// One enquiry form for the team, roster and bid pages. Nothing is connected yet.
+// TODO: connect each form to a real handler. Routing once the aliases exist:
+//   team: careers@rhinestoneyyc.ca, roster: roster@rhinestoneyyc.ca, bid: bids@rhinestoneyyc.ca
+//   (all land in brooke@rhinestoneyyc.ca until then). The real build also needs spam protection,
+//   confirmation emails, secure storage for uploads and a privacy and retention policy.
+import Icon from './Icon.astro';
+import { contact } from '../data/content';
+
+import type { Field } from '../data/forms';
+interface Props {
+  id: string;
+  heading: string;
+  button: string;
+  fields: Field[];
+}
+const { id, heading, button, fields } = Astro.props;
+const field = 'mt-2 block w-full border border-field bg-white px-4 py-3 text-plum';
+---
+
+<form id={id} class="scroll-mt-24 border border-rule bg-cream p-6 lg:p-9" novalidate data-pathway-form>
+  <h2 class="h3-caps lg:text-[2rem]">{heading}</h2>
+  <p class="mt-2">{contact.formNote}</p>
+  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+    {fields.map((item) => {
+      const fieldId = `${id}-${item.name}`;
+      const wide = item.wide || item.type === 'textarea';
+      return (
+        <div class:list={[wide && 'sm:col-span-2']}>
+          <label for={fieldId} class="block font-semibold">{item.label}</label>
+          {item.type === 'select' ? (
+            <select id={fieldId} name={item.name} class={field}>
+              <option value="">Select one</option>
+              {item.options!.map((option) => <option>{option}</option>)}
+            </select>
+          ) : item.type === 'textarea' ? (
+            <textarea id={fieldId} name={item.name} rows="4" class={field}></textarea>
+          ) : item.type === 'file' ? (
+            <input id={fieldId} name={item.name} type="file" multiple class={field} />
+          ) : (
+            <input id={fieldId} name={item.name} type={item.type ?? 'text'} autocomplete={item.autocomplete} class={field} />
+          )}
+        </div>
+      );
+    })}
+  </div>
+  <button type="submit" class="btn mt-6">{button} <Icon name="arrow" /></button>
+  <p role="status" class="mt-4 font-semibold" data-status data-message={contact.previewMessage}></p>
+</form>
+
+<script>
+  // Preview only. Nothing is sent or stored until the form is connected (see the TODO above).
+  document.querySelectorAll<HTMLFormElement>('[data-pathway-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      status.textContent = status.dataset.message ?? '';
+    });
+  });
+</script>

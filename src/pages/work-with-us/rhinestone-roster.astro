@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Sections from '../../components/Sections.astro';
+import PathwayForm from '../../components/PathwayForm.astro';
+import { roster as page } from '../../data/content';
+import { rosterFields } from '../../data/forms';
+
+const [intro, ...rest] = page.sections;
+---
+
+<PageLayout title={page.seo.title} description={page.seo.description} ctaProps={{ heading: 'Prefer to talk first?', text: 'Call or email Brooke, or send us a message.', buttons: [{ label: 'Contact Us', href: '/contact/' }] }}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Work With Us', href: '/work-with-us/' }, { label: 'Rhinestone Roster' }]} />
+
+  <section aria-label="At a glance" class="border-b border-rule bg-cream">
+    <ul class="wrap grid gap-3 py-6 font-semibold lg:grid-cols-2 lg:gap-8">
+      {page.facts.map((fact) => <li>{fact}</li>)}
+    </ul>
+  </section>
+
+  <Sections sections={[intro, ...rest]} prefix="roster" />
+
+  <section aria-labelledby="apply-title" class="bg-cream">
+    <div class="wrap section grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div class="space-y-4">
+        <h2 id="apply-title" class="h2">{page.apply.heading}</h2>
+        <p class="max-w-[30rem]">{page.apply.finePrint}</p>
+      </div>
+      <PathwayForm id="roster-form" heading={page.apply.heading} button={page.apply.button} fields={rosterFields} />
+    </div>
+  </section>
+</PageLayout>

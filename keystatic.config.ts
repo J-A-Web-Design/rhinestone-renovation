@@ -14,6 +14,21 @@ const image = (label: string) =>
     { label },
   );
 
+// A photo slot. The label is the text shown in the empty slot until a file is chosen.
+const slot = (label: string, placeholder: string) =>
+  fields.object(
+    {
+      label: fields.text({ label: 'Text shown in the empty slot', description: placeholder }),
+      src: fields.image({ label: 'Image', directory: 'src/assets/photos', publicPath: '/src/assets/photos/' }),
+      alt: fields.text({
+        label: 'Alt text (required once an image is chosen)',
+        description: 'Say what is in the picture, for people who cannot see it. The build stops if an image has no alt text.',
+        multiline: true,
+      }),
+    },
+    { label },
+  );
+
 const text = (label: string, description?: string) => fields.text({ label, description });
 const long = (label: string, description?: string) => fields.text({ label, description, multiline: true });
 const list = (label: string, itemLabel: string) =>
@@ -43,6 +58,25 @@ const links = (label: string) =>
   });
 const rows = (label: string) =>
   fields.array(fields.object({ label: text('Label'), time: text('Time') }), { label, itemLabel: (props) => props.fields.label.value || 'Row' });
+const sections = (label: string) =>
+  fields.array(
+    fields.object({
+      heading: text('Heading'),
+      paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), { label: 'Paragraphs', itemLabel: (props) => props.value.slice(0, 40) || 'Paragraph' }),
+      bullets: list('Bullet list', 'Item'),
+      items: titled('Titled items'),
+      itemsStyle: fields.select({
+        label: 'How to show the titled items',
+        options: [
+          { label: 'Checklist', value: 'list' },
+          { label: 'Steps in order, joined by arrows', value: 'steps' },
+        ],
+        defaultValue: 'list',
+      }),
+      note: long('Paragraph after the lists'),
+    }),
+    { label, itemLabel: (props) => props.fields.heading.value || 'Section' },
+  );
 const captioned = (label: string) =>
   fields.array(fields.object({ photo: image('Photo'), caption: text('Caption') }), {
     label,
@@ -58,7 +92,7 @@ export default config({
   ui: {
     brand: { name: 'Rhinestone' },
     navigation: {
-      Pages: ['home', 'servicesPage', 'about', 'projects', 'contact', 'areasPage'],
+      Pages: ['home', 'servicesPage', 'about', 'projects', 'contact', 'areasPage', 'workWithUs', 'joinTeam', 'roster', 'bid', 'faq'],
       'Service pages': ['services'],
       'Town pages': ['towns', 'townTemplate'],
       'On every page': ['shared'],
@@ -89,27 +123,19 @@ export default config({
         homeSummary: long('Text on the home page card'),
         cardLink: text('Link text on the home page card'),
         summary: long('One line on the Services page and town pages'),
+        highlights: list('Three short points on the Services page card', 'Point'),
         seo: seo(),
         eyebrow: text('Page label (the only h1)', 'Include the main search words, for example: Construction cleaning in Calgary.'),
         heading: text('Large line under the label'),
         intro: list('Opening paragraphs', 'Paragraph'),
-        sections: fields.array(
-          fields.object({
+        sections: sections('Sections'),
+        howItWorks: fields.object(
+          {
             heading: text('Heading'),
-            paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), { label: 'Paragraphs', itemLabel: (props) => props.value.slice(0, 40) || 'Paragraph' }),
-            bullets: list('Bullet list', 'Item'),
-            items: titled('Titled items'),
-            itemsStyle: fields.select({
-              label: 'How to show the titled items',
-              options: [
-                { label: 'Checklist', value: 'list' },
-                { label: 'Steps in order, joined by arrows', value: 'steps' },
-              ],
-              defaultValue: 'list',
-            }),
-            note: long('Paragraph after the lists'),
-          }),
-          { label: 'Sections', itemLabel: (props) => props.fields.heading.value || 'Section' },
+            items: titled('Step cards, joined by arrows'),
+            note: text('Note under the steps', 'For example: [Brooke to confirm steps]. Leave empty to hide the note.'),
+          },
+          { label: 'How it works (optional step cards)' },
         ),
         testimonial: fields.select({
           label: 'Client recommendation',
@@ -189,7 +215,7 @@ export default config({
           },
           { label: 'Hero' },
         ),
-        services: fields.object({ heading: text('Heading') }, { label: 'Services section' }),
+        services: fields.object({ heading: text('Heading'), text: long('Line beside the heading') }, { label: 'Services section' }),
         why: fields.object({ heading: text('Heading') }, { label: 'Why Rhinestone section (points are in Shared text)' }),
         audiences: fields.object(
           {
@@ -205,10 +231,11 @@ export default config({
           {
             eyebrow: text('Small line'),
             heading: text('Heading'),
+            subtitle: text('Line under the heading'),
             text: long('Text'),
             button: text('Button'),
-            photo: image('Photo shown until the tile photo is added'),
-            featured: fields.object({ photo: image('Tile photo'), caption: text('Caption') }, { label: 'Tile photo (shown when the file exists)' }),
+            secondary: text('Link next to the button'),
+            featured: fields.object({ photo: slot('Photo', 'For example: Photo: diamond tile kitchen, 2018 (add file)'), caption: text('Caption') }, { label: 'Story photo' }),
           },
           { label: 'Our story section' },
         ),
@@ -224,6 +251,15 @@ export default config({
         heading: text('Large line'),
         text: long('Introduction'),
         button: text('Button'),
+        rows: fields.object(
+          {
+            quoteLink: text('Quote link'),
+            detailsLink: text('Details link'),
+            upcomingLabel: text('Badge on an upcoming service'),
+            timingLink: text('Link on an upcoming service'),
+          },
+          { label: 'Service cards' },
+        ),
         fit: fields.object(
           {
             heading: text('Heading'),
@@ -247,33 +283,59 @@ export default config({
         seo: seo(),
         eyebrow: text('Page label (the only h1)'),
         heading: text('Large line'),
+        intro: list('Opening paragraphs', 'Paragraph'),
+        tagline: list('Two lines under the opening', 'Line'),
+        pullQuote: long('Large quote at the top'),
         story: fields.object(
           {
             heading: text('Heading'),
-            paragraphs: list("Brooke's story, in her words", 'Paragraph'),
-            quotes: list('Large quotes', 'Quote'),
-            photo: image('Photo (leave the file out to show an empty slot)'),
+            subtitle: text('Line under the heading'),
+            byline: text('Byline'),
+            journey: list('Journey steps, in order', 'Step'),
+            paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), {
+              label: "Brooke's story, in her words",
+              description: 'The paragraph that begins "As an autistic entrepreneur" is [Brooke to confirm before launch].',
+              itemLabel: (props) => props.value.slice(0, 40) || 'Paragraph',
+            }),
+            quote: long('Large quote after the story'),
+            photo: slot('Photo', 'For example: Photo: diamond tile kitchen, 2018 (add file)'),
             caption: text('Photo caption'),
           },
-          { label: 'Our story' },
+          { label: 'From Rhinestones to Rhinestone' },
         ),
-        meaning: fields.object({ heading: text('Heading'), items: titled('Items') }, { label: 'What the name means' }),
-        pillars: fields.object({ heading: text('Heading'), items: titled('Pillars') }, { label: 'Four pillars' }),
-        mission: fields.object({ heading: text('Heading'), text: long('Text') }, { label: 'Mission' }),
-        vision: fields.object({ heading: text('Heading'), text: long('Text') }, { label: 'Vision' }),
+        pillars: fields.object(
+          {
+            heading: text('Heading'),
+            items: fields.array(fields.object({ title: text('Title'), subtitle: text('Subtitle'), text: long('Text') }), {
+              label: 'Pillars',
+              itemLabel: (props) => props.fields.title.value || 'Pillar',
+            }),
+          },
+          { label: 'Four pillars' },
+        ),
+        how: fields.object({ heading: text('Heading'), items: list('Sayings', 'Saying') }, { label: 'How we work' }),
+        meaning: fields.object({ heading: text('Heading'), items: titled('Items'), closing: text('Closing line') }, { label: 'What the name means' }),
+        mission: fields.object(
+          { heading: text('Heading'), text: long('Text') },
+          { label: 'Mission [Brooke to confirm before launch]' },
+        ),
+        vision: fields.object(
+          { heading: text('Heading'), text: long('Text') },
+          { label: 'Vision [Brooke to confirm before launch]' },
+        ),
         credentials: fields.object({ heading: text('Heading'), items: list('Credentials', 'Item') }, { label: 'Experience and credentials' }),
         today: fields.object({ heading: text('Heading'), text: long('Text'), link: text('Link text') }, { label: 'Who we are today' }),
         founder: fields.object(
           {
             name: text('Name'),
             role: text('Role'),
-            portraitLabel: text('Label shown while there is no portrait'),
-            portrait: image('Portrait'),
+            portrait: slot('Portrait', 'For example: Photo: portrait of Brooke (add file)'),
             linkLabel: text('LinkedIn link text'),
           },
           { label: 'Founder' },
         ),
-        cta: fields.object({ heading: text('Heading'), text: long('Text'), secondary: text('Second button') }, { label: 'Closing band' }),
+        testimonialHeading: text('Heading above the recommendation'),
+        cta: fields.object({ heading: text('Heading'), text: long('Text'), primary: text('First button (white)'), secondary: text('Second button (rose pink)') }, { label: 'Closing band' }),
       },
     }),
     projects: singleton({
@@ -285,6 +347,16 @@ export default config({
         eyebrow: text('Page label (the only h1)'),
         heading: text('Large line'),
         text: long('Introduction'),
+        reference: fields.object(
+          {
+            heading: text('Heading (read by screen readers only)'),
+            items: fields.array(fields.object({ title: text('Title'), text: long('Text'), photo: slot('Photo', 'For example: Photo: interior finishes reference (add file)') }), {
+              label: 'Three reference cards',
+              itemLabel: (props) => props.fields.title.value || 'Card',
+            }),
+          },
+          { label: 'Reference cards under the hero' },
+        ),
         commercial: fields.object(
           { heading: text('Heading'), note: text('Note'), items: titled('Projects') },
           { label: 'Commercial experience' },
@@ -294,7 +366,7 @@ export default config({
             heading: text('Heading'),
             text: text('Line under the heading'),
             photoLabel: text('Label shown while a photo is missing'),
-            featured: fields.object({ heading: text('Heading'), items: captioned('Photos') }, { label: 'Featured project' }),
+            featured: fields.object({ heading: text('Heading'), fargo: long('Line beside the lead photo'), items: captioned('Photos (the first is the lead photo)') }, { label: 'Featured project' }),
             second: fields.object({ heading: text('Heading'), items: captioned('Photos') }, { label: 'Second project' }),
             more: fields.object({ heading: text('Heading'), items: list('Captions for photos still to come', 'Caption') }, { label: 'Still to come' }),
             linkLead: text('Text before the link'),
@@ -328,8 +400,11 @@ export default config({
         responseTimes: rows('Response times'),
         preferHeading: text('How we prefer to be reached heading'),
         prefer: list('How we prefer to be reached', 'Line'),
-        detailsHeading: text('Contact details heading'),
-        hoursHeading: text('Hours heading'),
+        areaHeading: text('Service area heading'),
+        includeHeading: text('What to include heading'),
+        includeText: long('What to include text'),
+        callHeading: text('Call or email card heading'),
+        timeZoneNote: text('Note under the hours', 'For example: [Brooke to confirm time zone wording]. Leave empty to hide it.'),
       },
     }),
     areasPage: singleton({
@@ -358,11 +433,110 @@ export default config({
         faqHeading: text('Heading above questions'),
         testimonials: fields.object(
           {
-            tom: fields.object({ heading: text('Heading'), quote: long('Words'), attribution: text('Name and role') }, { label: 'Tom' }),
-            donna: fields.object({ heading: text('Heading'), quote: long('Words'), attribution: text('Name and role') }, { label: 'Donna' }),
+            note: long('Line under both recommendations'),
+            tom: fields.object(
+              {
+                approved: fields.checkbox({ label: 'Permission confirmed (the recommendation shows on the site only when this is ticked)' }),
+                heading: text('Heading'),
+                quote: long('Words'),
+                name: text('Name'),
+                role: text('Role and company'),
+                source: text('Where it was given'),
+              },
+              { label: 'Tom' },
+            ),
+            donna: fields.object(
+              {
+                approved: fields.checkbox({ label: 'Permission confirmed (the review shows on the site only when this is ticked)' }),
+                heading: text('Heading'),
+                name: text('Name'),
+                role: text('Role'),
+                source: text('Where it was given'),
+                service: text('Service on the review'),
+                attributes: list('Attributes on the review', 'Attribute'),
+              },
+              { label: 'Donna' },
+            ),
           },
           { label: 'Client recommendations' },
         ),
+      },
+    }),
+    workWithUs: singleton({
+      label: 'Work With Us',
+      path: 'src/content/workWithUs',
+      format: { data: 'json' },
+      schema: {
+        seo: seo(),
+        eyebrow: text('Page label (the only h1)'),
+        heading: text('Large line'),
+        cards: fields.array(fields.object({ title: text('Title'), text: long('Text'), link: text('Link text'), href: text('Address') }), {
+          label: 'Cards',
+          itemLabel: (props) => props.fields.title.value || 'Card',
+        }),
+        mission: fields.object({ heading: text('Heading'), paragraphs: list('Paragraphs', 'Paragraph') }, { label: 'Mission' }),
+        founder: fields.object(
+          {
+            heading: text('Heading'),
+            emphasis: text('Line shown in italics (must match one paragraph exactly)'),
+            paragraphs: list('Paragraphs', 'Paragraph'),
+            signoff: text('Sign-off'),
+          },
+          { label: 'Message from the founder' },
+        ),
+        cta: fields.object({ heading: text('Heading') }, { label: 'Closing band' }),
+      },
+    }),
+    joinTeam: singleton({
+      label: 'Join the Team',
+      path: 'src/content/joinTeam',
+      format: { data: 'json' },
+      schema: {
+        seo: seo(),
+        eyebrow: text('Page label (the only h1)'),
+        heading: text('Large line'),
+        facts: list('Facts row', 'Fact'),
+        intro: list('Opening paragraphs', 'Paragraph'),
+        sections: sections('Sections'),
+        apply: fields.object({ heading: text('Heading'), paragraphs: list('Paragraphs', 'Paragraph'), button: text('Button') }, { label: 'Application' }),
+      },
+    }),
+    roster: singleton({
+      label: 'Join the Rhinestone Roster',
+      path: 'src/content/roster',
+      format: { data: 'json' },
+      schema: {
+        seo: seo(),
+        eyebrow: text('Page label (the only h1)'),
+        heading: text('Large line'),
+        facts: list('Facts row', 'Fact'),
+        sections: sections('Sections'),
+        apply: fields.object({ heading: text('Heading'), finePrint: long('Fine print'), button: text('Button') }, { label: 'Application' }),
+      },
+    }),
+    bid: singleton({
+      label: 'Invite Us to Bid',
+      path: 'src/content/bid',
+      format: { data: 'json' },
+      schema: {
+        seo: seo(),
+        eyebrow: text('Page label (the only h1)'),
+        heading: text('Large line'),
+        intro: list('Opening paragraphs', 'Paragraph'),
+        sections: sections('Sections'),
+        apply: fields.object({ heading: text('Heading'), button: text('Button') }, { label: 'Form' }),
+      },
+    }),
+    faq: singleton({
+      label: 'FAQ',
+      path: 'src/content/faq',
+      format: { data: 'json' },
+      schema: {
+        seo: seo(),
+        eyebrow: text('Page label (the only h1)'),
+        heading: text('Large line'),
+        items: questions('Questions'),
+        quote: fields.object({ heading: text('Heading'), steps: list('Steps, in order', 'Step') }, { label: 'How we quote' }),
       },
     }),
     townTemplate: singleton({

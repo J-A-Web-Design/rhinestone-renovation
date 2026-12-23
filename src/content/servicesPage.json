@@ -34,5 +34,11 @@
     "heading": "Not sure where to start?",
     "text": "Describe your project and we will point you to the right scope.",
     "button": "Request a Quote"
+  },
+  "rows": {
+    "quoteLink": "Request a Quote",
+    "detailsLink": "View service details",
+    "upcomingLabel": "Status: Upcoming",
+    "timingLink": "Ask about timing"
   }
 }

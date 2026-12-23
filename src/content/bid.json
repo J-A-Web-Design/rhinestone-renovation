@@ -1,0 +1,49 @@
+{
+  "seo": {
+    "title": "Invite Rhinestone to Bid | Calgary Construction Services",
+    "description": "Send Rhinestone your tender documents. Construction cleaning, quality control and renovations for Calgary contractors and developers."
+  },
+  "eyebrow": "Invite Rhinestone to bid on your Calgary project",
+  "heading": "Looking for a dependable construction services partner?",
+  "intro": [
+    "Looking for a dependable construction services partner? We welcome bid invitations for residential and commercial renovations, final-stage construction cleaning and independent quality control services.",
+    "Submit your project details and tender documentation, and let's explore how Rhinestone can support your next project."
+  ],
+  "sections": [
+    {
+      "heading": "What to send",
+      "paragraphs": [],
+      "bullets": [
+        "Project name and location",
+        "Contractor and designated project contact details",
+        "Detailed scope of work",
+        "Tender documents, drawings and specifications",
+        "Project size, square footage and unit count",
+        "Anticipated construction schedule",
+        "Mobilization and completion requirements",
+        "Insurance, WCB and health and safety requirements",
+        "Contract terms and payment conditions",
+        "Tender submission deadline"
+      ],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    },
+    {
+      "heading": "What to expect",
+      "paragraphs": [],
+      "bullets": [
+        "We acknowledge every bid invitation within one business day.",
+        "Typical preparation time: small renovations, three to five business days. Standard commercial service contracts, five to ten. Large multi-unit contracts, ten to fifteen.",
+        "We review each opportunity on its own: fit with our services, scope, schedule, resources, travel, and potential for repeat work."
+      ],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    }
+  ],
+  "apply": {
+    "heading": "Send your bid invitation",
+    "button": "Invite Us to Bid"
+  }
+}

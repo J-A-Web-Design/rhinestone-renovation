@@ -1,0 +1,25 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Sections from '../../components/Sections.astro';
+import PathwayForm from '../../components/PathwayForm.astro';
+import { bid as page } from '../../data/content';
+import { bidFields } from '../../data/forms';
+---
+
+<PageLayout title={page.seo.title} description={page.seo.description} cta={false}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Invite Us to Bid' }]}>
+    {page.intro.map((paragraph) => <p>{paragraph}</p>)}
+  </PageHero>
+
+  <Sections sections={page.sections} prefix="bid" />
+
+  <section aria-labelledby="apply-title" class="bg-cream">
+    <div class="wrap section">
+      <h2 id="apply-title" class="h2">{page.apply.heading}</h2>
+      <div class="mt-8 max-w-[52rem]">
+        <PathwayForm id="bid-form" heading={page.apply.heading} button={page.apply.button} fields={bidFields} />
+      </div>
+    </div>
+  </section>
+</PageLayout>

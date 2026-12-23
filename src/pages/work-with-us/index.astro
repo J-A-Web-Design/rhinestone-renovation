@@ -1,0 +1,46 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { workWithUs as page } from '../../data/content';
+---
+
+<PageLayout title={page.seo.title} description={page.seo.description} ctaProps={{ heading: page.cta.heading }}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Work With Us' }]} />
+
+  <section aria-label="Ways to work with us">
+    <div class="wrap section">
+      <ul class="grid gap-5 md:grid-cols-2">
+        {page.cards.map((card) => (
+          <li class="border border-rule bg-cream p-6 lg:p-8">
+            <h2 class="h3-caps lg:text-[2rem]">{card.title}</h2>
+            <p class="mt-3 max-w-[30rem]">{card.text}</p>
+            <a href={card.href} class="link mt-3 flex min-h-11 items-center">{card.link}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="mission-title" class="bg-cream">
+    <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <h2 id="mission-title" class="h2">{page.mission.heading}</h2>
+      <div class="max-w-[40rem] space-y-4">
+        {page.mission.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="founder-title">
+    <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <h2 id="founder-title" class="h2">{page.founder.heading}</h2>
+      <div class="max-w-[40rem] space-y-4">
+        {page.founder.paragraphs.map((paragraph) => (
+          paragraph === page.founder.emphasis
+            ? <p class="quote text-[1.5rem] leading-[1.4] lg:text-[1.75rem]">{paragraph}</p>
+            : <p>{paragraph}</p>
+        ))}
+        <p class="font-semibold">{page.founder.signoff}</p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

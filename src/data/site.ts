@@ -18,18 +18,18 @@ export const business = {
 export const phoneHref = `tel:+1${business.phone.replace(/\D/g, '')}`;
 
 // Inquiry links. The contact page reads ?type= and ?town= to preselect the form.
-// TODO: when /invite-us-to-bid/ and /work-with-us/ exist, point bid and work at them.
 export const inquiry = {
   quote: '/contact/?type=quote#inquiry-form',
-  bid: '/contact/?type=bid#inquiry-form',
+  bid: '/invite-us-to-bid/',
+  team: '/work-with-us/join-the-team/',
+  roster: '/work-with-us/rhinestone-roster/',
   safety: '/contact/?type=safety#inquiry-form',
-  work: '/contact/',
+  work: '/work-with-us/',
   quoteIn: (town: string) => `/contact/?type=quote&town=${encodeURIComponent(town)}#inquiry-form`,
 };
 
 export const inquiryTypes = [
   { value: 'quote', label: 'Request a quote' },
-  { value: 'bid', label: 'Bid invitation' },
   { value: 'safety', label: 'Health and safety consulting (register interest)' },
   { value: 'general', label: 'General question' },
 ];
@@ -39,6 +39,7 @@ export const navLinks = [
   { href: '/services/', label: 'Services' },
   { href: '/about/', label: 'About' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/work-with-us/', label: 'Work With Us' },
   { href: '/contact/', label: 'Contact' },
 ];
 

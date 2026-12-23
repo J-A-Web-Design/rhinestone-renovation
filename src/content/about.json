@@ -4,9 +4,18 @@
     "description": "Meet Brooke Larsh, PMP, founder of Rhinestone Renovation Services in Calgary. From tile setter to project manager to a company built for higher standards."
   },
   "eyebrow": "About Rhinestone",
-  "heading": "It started with a wet saw and a pink hard hat.",
+  "heading": "A different kind of construction company.",
   "story": {
-    "heading": "Meet Brooke Larsh, founder of Rhinestone",
+    "heading": "From Rhinestones to Rhinestone",
+    "subtitle": "The evolution of a tradeswoman, project manager, creative strategist and entrepreneur.",
+    "byline": "Brooke Larsh, PMP | Founder & CEO",
+    "journey": [
+      "Curiosity",
+      "Craftsmanship",
+      "Coordination",
+      "Creative Strategy",
+      "Entrepreneurship"
+    ],
     "paragraphs": [
       "In 2017 I answered a call for a renovation helper. My first job was tearing up flooring and carpet, and then someone handed me a wet saw. I was hooked. Tile setting mixed maths, material science, problem solving and design into something you could stand on.",
       "I joined a Calgary flooring contractor as a tile helper, wore a pink hard hat covered in hot-glued rhinestones, and started taking small jobs of my own. In 2018 I registered Rhinestone Tiling. At work I took on more: safety, deliveries, deficiencies, scope conversations with clients. That led to a promotion to project coordinator, and I coordinated the tile scopes on two large Calgary apartment developments, Brio in Brentwood and Rhapsody (now Aria) in University District.",
@@ -14,18 +23,16 @@
       "As an autistic entrepreneur, I also recognize the value of my attention to detail, pattern recognition, systems thinking and eye for aesthetics, particularly in quality control and deficiency management.",
       "That is how Rhinestone Tiling grew into Rhinestone Renovation Services Inc., where all of those paths meet."
     ],
-    "quotes": [
-      "My first proof of concept was making a living in the trades. The next is building a company for more women to do the same.",
-      "I still get excited about beautiful mosaics. I just understand profit margins a little better now."
-    ],
+    "quote": "My first proof of concept was making a living in the trades. The next is building a company for more women to do the same.",
     "photo": {
       "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
-      "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
+      "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter.",
+      "label": "Photo: diamond tile kitchen, 2018 (add file)"
     },
-    "caption": "Diamond tile feature wall, Rhinestone Tiling."
+    "caption": "Diamond tile feature wall, Rhinestone Tiling, 2018."
   },
   "meaning": {
-    "heading": "From Rhinestones to Rhinestone: what the name means",
+    "heading": "What the name means",
     "items": [
       {
         "title": "Material",
@@ -43,36 +50,33 @@
         "title": "Purpose",
         "text": "A company where more women can build careers on their own terms."
       }
-    ]
+    ],
+    "closing": "Pretty doesn't mean impractical."
   },
   "pillars": {
     "heading": "Four pillars",
     "items": [
       {
-        "title": "People: health and safety",
-        "text": "Meaningful careers, professional development and safe, supportive workplaces."
+        "title": "People",
+        "text": "Creating meaningful career opportunities, investing in professional development and prioritizing safe, supportive working environments.",
+        "subtitle": "Health & Safety"
       },
       {
-        "title": "Planet: construction cleaning",
-        "text": "Responsible products and methods suited to each material."
+        "title": "Planet",
+        "text": "Promoting environmentally responsible cleaning practices, thoughtful product selection and responsible resource consumption.",
+        "subtitle": "Construction Cleaning"
       },
       {
-        "title": "Precision: quality control",
-        "text": "Technical knowledge and attention to detail that improve finished spaces."
+        "title": "Precision",
+        "text": "Applying technical expertise, attention to detail and a commitment to craftsmanship to improve finished spaces.",
+        "subtitle": "Quality Control"
       },
       {
-        "title": "Partnerships: renovations",
-        "text": "Working relationships with tradespeople, contractors, suppliers, property professionals and the communities we serve."
+        "title": "Partnerships",
+        "text": "Building collaborative relationships with contractors, suppliers, property professionals and the communities we serve.",
+        "subtitle": "Renovations"
       }
     ]
-  },
-  "mission": {
-    "heading": "Mission",
-    "text": "We create meaningful opportunities for women to enter, advance and lead in construction, while delivering services that raise standards of craftsmanship, safety, environmental responsibility and professional collaboration."
-  },
-  "vision": {
-    "heading": "Vision",
-    "text": "A construction services company that proves you can be commercially successful and still hold high standards for craftsmanship, safety, environmental responsibility and ethical practice."
   },
   "credentials": {
     "heading": "Experience and credentials",
@@ -88,22 +92,50 @@
   },
   "today": {
     "heading": "Who we are today",
-    "text": "Rhinestone is founder-led. Brooke Larsh, PMP, Founder and CEO, leads project management, quality control and safety. Projects are delivered by Brooke, independent contractors and specialized tradespeople from the Rhinestone Roster. As contracts grow, we plan to hire full-time Construction Services Technicians cross-trained in construction cleaning and quality control. Hiring follows secured work and sustainable workloads.",
+    "text": "Rhinestone is founder-led. Brooke Larsh, PMP, Founder and CEO, leads project management, quality control and safety. Projects are delivered by Brooke, independent contractors and specialized tradespeople from the Rhinestone Roster. As contracts grow, we plan to hire full-time Construction Services Technicians cross-trained in construction cleaning and quality control.",
     "link": "Work with us"
   },
   "founder": {
     "name": "Brooke Larsh, PMP",
     "role": "Founder & CEO",
-    "portraitLabel": "Founder portrait",
     "portrait": {
       "src": "/src/assets/photos/brooke-larsh.webp",
-      "alt": "Brooke Larsh, founder of Rhinestone, smiling slightly at the camera. She has long brown hair and wears a brown and cream knit top."
+      "alt": "Brooke Larsh, founder of Rhinestone, smiling slightly at the camera. She has long brown hair and wears a brown and cream knit top.",
+      "label": "Photo: portrait of Brooke (add file)"
     },
     "linkLabel": "Brooke's LinkedIn profile"
   },
   "cta": {
     "heading": "Want to work with us, or work for us?",
-    "text": "Tell us about your project, or how you would like to be part of the team.",
-    "secondary": "Work With Us"
+    "text": "Contractors and developers can partner with us on site support. Tradeswomen can join the team or the Rhinestone Roster.",
+    "primary": "Work With Us",
+    "secondary": "Join the Team"
+  },
+  "intro": [
+    "Founded in 2018 as Rhinestone Tiling, Rhinestone has grown from one tradeswoman's passion for craftsmanship into a vision for a different kind of construction services company.",
+    "Built on years of hands-on trade experience, commercial project coordination, professional project management and creative business strategy, Rhinestone Renovation Services Inc. brings together the people, practices and partnerships needed to deliver higher standards across the construction industry."
+  ],
+  "tagline": [
+    "Female-founded. Supporting women in the trades.",
+    "Safer sites. Cleaner spaces. Higher standards."
+  ],
+  "pullQuote": "What started with a wet saw and a pink hard hat has grown into a vision for a different kind of construction company.",
+  "how": {
+    "heading": "How we work",
+    "items": [
+      "Work smarter, not harder.",
+      "Leave it better than you found it.",
+      "What do you need from me?",
+      "It's all in the details."
+    ]
+  },
+  "testimonialHeading": "A professional recommendation from a former employer",
+  "mission": {
+    "heading": "Mission",
+    "text": "We create meaningful opportunities for women to enter, advance and lead in construction, while delivering services that raise standards of craftsmanship, safety, environmental responsibility and professional collaboration."
+  },
+  "vision": {
+    "heading": "Vision",
+    "text": "A construction services company that proves you can be commercially successful and still hold high standards for craftsmanship, safety, environmental responsibility and ethical practice."
   }
 }

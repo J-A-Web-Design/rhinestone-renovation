@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
 import Why from '../../components/Why.astro';
 import Icon from '../../components/Icon.astro';
+import Card from '../../components/Card.astro';
 import { townList, townBySlug, type Town } from '../../data/towns';
 import { services } from '../../data/services';
 import { townTemplate as t, fill } from '../../data/content';
@@ -37,18 +38,18 @@ const faqs = t.faqs.map((item) => ({ question: say(item.question), answer: say(i
   <section aria-labelledby="do-title">
     <div class="wrap section">
       <h2 id="do-title" class="h2">{say(t.servicesHeading)}</h2>
-      <ul class="mt-6 border-b border-rule">
+      <ul class="mt-6 grid gap-4">
         {services.map((service) => (
-          <li class="grid gap-2 border-t border-rule py-5 lg:grid-cols-[2fr_3fr] lg:gap-8">
+          <Card tag="li" class="grid gap-2 lg:grid-cols-[2fr_3fr] lg:gap-8 lg:px-8 lg:py-6">
             <h3 class="h3-caps">{service.name}</h3>
             <div>
               <p>{service.summary}</p>
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                {service.badge && <span class="badge mt-2">{service.badge}</span>}
+                {service.badge && <span class="badge mt-2">{service.status === 'upcoming' ? 'Status: Upcoming' : service.badge}</span>}
                 <a href={service.href} class="link flex min-h-11 items-center">{service.status === 'upcoming' ? 'Register your interest' : 'View service details'}</a>
               </div>
             </div>
-          </li>
+          </Card>
         ))}
       </ul>
     </div>

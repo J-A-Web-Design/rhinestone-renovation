@@ -1,0 +1,61 @@
+---
+// Headed content sections used by the service pages and the Work With Us pages.
+// Each one has a heading on the left and its paragraphs, bullets, titled items and closing note on the right.
+import Icon from './Icon.astro';
+
+interface Section {
+  heading: string;
+  paragraphs: string[];
+  bullets: string[];
+  items: { title: string; text: string }[];
+  itemsStyle: 'list' | 'steps';
+  note: string;
+}
+interface Props {
+  sections: Section[];
+  prefix?: string;
+  // 1 starts with a cream band, so the sections after a white hero alternate the other way
+  start?: 0 | 1;
+}
+const { sections, prefix = 'section', start = 0 } = Astro.props;
+---
+
+{sections.map((section, i) => (
+  <section aria-labelledby={`${prefix}-${i}`} class={(i + start) % 2 === 1 ? 'bg-cream' : ''}>
+    <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <h2 id={`${prefix}-${i}`} class="h2">{section.heading}</h2>
+      <div class="max-w-[40rem] space-y-4">
+        {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {section.bullets.length > 0 && (
+          <ul class="list-disc space-y-1 pl-5 marker:text-plum">
+            {section.bullets.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+        {section.items.length > 0 && section.itemsStyle === 'steps' && (
+          <ol class="border-t border-rule">
+            {section.items.map((item) => (
+              <li class="flex items-start gap-3 border-b border-rule py-4">
+                <Icon name="arrow" class="mt-1 flex-none text-crimson" />
+                <div>
+                  <h3 class="h3">{item.title}</h3>
+                  <p class="mt-1">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+        {section.items.length > 0 && section.itemsStyle !== 'steps' && (
+          <dl class="border-t border-rule">
+            {section.items.map((item) => (
+              <div class="border-b border-rule py-4">
+                <dt class="font-bold">{item.title}</dt>
+                <dd class="mt-1">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {section.note && <p>{section.note}</p>}
+      </div>
+    </div>
+  </section>
+))}

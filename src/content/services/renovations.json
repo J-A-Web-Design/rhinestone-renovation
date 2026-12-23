@@ -8,6 +8,11 @@
   "homeSummary": "Tile, flooring, painting and millwork for homes and businesses.",
   "cardLink": "Renovation services",
   "summary": "Tile, flooring, painting and millwork upgrades for existing spaces.",
+  "highlights": [
+    "Tile installation and replacement",
+    "Flooring and paint refreshes",
+    "Finish carpentry and millwork upgrades"
+  ],
   "seo": {
     "title": "Tile and Interior Renovations in Calgary | Rhinestone",
     "description": "Tile installation, backsplashes, regrouting, flooring, painting and millwork for Calgary homes and businesses. Repairs start at $300."
@@ -36,6 +41,19 @@
       "items": [],
       "itemsStyle": "list",
       "note": "Where a job needs specialized expertise, we coordinate with qualified trade partners so you get one cohesive result."
+    },
+    {
+      "heading": "Who we work with",
+      "paragraphs": [],
+      "bullets": [
+        "General and prime contractors",
+        "Residential and commercial developers",
+        "Property managers and real estate professionals",
+        "Homeowners and business owners"
+      ],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
     },
     {
       "heading": "Typical projects",
@@ -93,6 +111,24 @@
       "note": ""
     }
   ],
+  "howItWorks": {
+    "heading": "How it works",
+    "items": [
+      {
+        "title": "Share the scope",
+        "text": "Tell us the site location, dates and the work you need."
+      },
+      {
+        "title": "Get a quote",
+        "text": "We review the scope and send you a quote."
+      },
+      {
+        "title": "Work through to handover",
+        "text": "Work is documented and rechecked through handover."
+      }
+    ],
+    "note": "[Brooke to confirm steps]"
+  },
   "testimonial": "donna",
   "showLegacyLink": true,
   "faqs": [
@@ -119,14 +155,21 @@
           "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
           "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
         },
-        "caption": "Diamond tile feature wall around a kitchen window. Tile installation by Rhinestone Tiling, [YEAR]."
+        "caption": "Diamond tile feature wall around a kitchen window. Tile installation by Rhinestone Tiling, 2018."
       },
       {
         "photo": {
           "src": "/src/assets/photos/diamond-tile-vanity-backsplash.jpg",
           "alt": "Bathroom vanity with a framed mirror and a diamond tile splash."
         },
-        "caption": "Matching diamond tile at the bathroom vanity, [YEAR]."
+        "caption": "Matching diamond tile at the bathroom vanity, 2018."
+      },
+      {
+        "photo": {
+          "src": "/src/assets/photos/tile-fireplace-surround-living-room.jpg",
+          "alt": "Living room with a gas fireplace in dark tile, built-in shelves and a wall-mounted TV."
+        },
+        "caption": "Hexagon tile fireplace feature wall, Rhinestone Tiling, December 2018."
       }
     ]
   }

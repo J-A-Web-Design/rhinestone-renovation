@@ -6,6 +6,38 @@
   "eyebrow": "Our experience and past work",
   "heading": "Real work, with the receipts to come.",
   "text": "Rhinestone Renovation Services Inc. was incorporated in December 2026. The work below comes from Brooke's career and from Rhinestone Tiling, the independent business she began in 2018. Photos and case studies from new projects will be added throughout 2027.",
+  "reference": {
+    "heading": "Reference photos",
+    "items": [
+      {
+        "title": "Interior finishes",
+        "text": "A visual reference for working with tile, flooring and millwork in existing spaces.",
+        "photo": {
+          "label": "Photo: interior finishes reference (add file)",
+          "src": "",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Turnover-ready spaces",
+        "text": "A visual reference for the clean, finished condition a space needs before occupancy.",
+        "photo": {
+          "label": "Photo: turnover-ready space reference (add file)",
+          "src": "",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Project planning",
+        "text": "A visual reference for coordinating scope and tracking details through to handover.",
+        "photo": {
+          "label": "Photo: project planning reference (add file)",
+          "src": "",
+          "alt": ""
+        }
+      }
+    ]
+  },
   "commercial": {
     "heading": "Commercial experience",
     "note": "Earlier employment, not Rhinestone contracts.",
@@ -32,7 +64,7 @@
             "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
             "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
           },
-          "caption": "Diamond tile feature wall around a kitchen window. Tile installation by Rhinestone Tiling, [YEAR]."
+          "caption": "Diamond tile feature wall around a kitchen window. Tile installation by Rhinestone Tiling, 2018."
         },
         {
           "photo": {
@@ -53,16 +85,17 @@
             "src": "/src/assets/photos/diamond-tile-vanity-backsplash.jpg",
             "alt": "Bathroom vanity with a framed mirror and a diamond tile splash."
           },
-          "caption": "Matching diamond tile at the bathroom vanity, [YEAR]."
+          "caption": "Matching diamond tile at the bathroom vanity, 2018."
         },
         {
           "photo": {
             "src": "/src/assets/photos/tile-fireplace-surround-living-room.jpg",
             "alt": "Living room with a gas fireplace in dark tile, built-in shelves and a wall-mounted TV."
           },
-          "caption": "Fireplace tile, [CONFIRM THIS IS BROOKE'S WORK]."
+          "caption": "Hexagon tile fireplace feature wall, Rhinestone Tiling, December 2018."
         }
-      ]
+      ],
+      "fargo": "This kitchen, with its custom diamond backsplash, later appeared in an episode of Fargo. [EPISODE AND SCENE TIMESTAMP STILL NEEDED]"
     },
     "second": {
       "heading": "Gray subway tile kitchen",
@@ -72,7 +105,7 @@
             "src": "/src/assets/photos/gray-subway-tile-backsplash-1.jpg",
             "alt": "Dark gray glossy subway tile backsplash behind a black countertop with white cabinets above."
           },
-          "caption": "Glossy gray ceramic subway tile backsplash. Tile installation by Rhinestone Tiling, [YEAR]."
+          "caption": "Glossy gray subway tile backsplash. Tile installation by Rhinestone Tiling, [YEAR, possibly the June 2019 glass subway basement suite, CONFIRM]."
         },
         {
           "photo": {
@@ -93,9 +126,9 @@
     "more": {
       "heading": "Still to come",
       "items": [
-        "Cork penny-round mosaic feature wall in a wine cellar [PHOTO, YEAR]",
-        "Hexagon fireplace feature wall [PHOTO, YEAR]",
-        "Natural stone feature wall [PHOTO, YEAR]"
+        "Cork penny-round wine cellar wall, April 2021 [PHOTO]",
+        "Natural stone feature wall, March 2022 [PHOTO]",
+        "Telus Sky backsplash, April 2020 [PHOTO]"
       ]
     },
     "linkLead": "More on",

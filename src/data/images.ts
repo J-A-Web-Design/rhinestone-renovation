@@ -28,5 +28,8 @@ export function toPhotoIfPresent(entry?: { src?: string | null; alt?: string } |
   if (!entry?.src) return undefined;
   const base = entry.src.replace(/\.\w+$/, '');
   const key = Object.keys(files).find((path) => path.replace(/\.\w+$/, '') === base);
-  return key ? { src: files[key], alt: entry.alt?.trim() ?? '' } : undefined;
+  if (!key) return undefined;
+  const alt = entry.alt?.trim() ?? '';
+  if (!alt) throw new Error(`Image "${entry.src}" has no alt text. Add it in /keystatic.`);
+  return { src: files[key], alt };
 }

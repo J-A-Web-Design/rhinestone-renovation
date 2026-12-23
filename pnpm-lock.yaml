@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@astrojs/netlify':
         specifier: 8.2.15
-        version: 8.2.15(@types/node@26.6.12)(astro@7.5.2(@netlify/blobs@11.1.15)(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(yaml@2.9.1))(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(rollup@5.0.4)(unstorage@2.0.0-beta.0)(yaml@2.9.1)
+        version: 8.2.15(@types/node@26.6.12)(astro@7.5.2(@netlify/blobs@11.1.15)(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(yaml@2.9.1))(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(rollup@5.0.4)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))(yaml@2.9.1)
       '@astrojs/react':
         specifier: 7.1.10
         version: 7.1.10(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -4644,9 +4644,6 @@ packages:
       uploadthing:
         optional: true
 
-  unstorage@2.0.0-beta.0:
-    resolution: {integrity: sha512-VeTY+zQ3ozrNtIFBRQRuSwanHdpuRH+4t/ZzchZIVQO8/oKq2xl7fJ9c+z76tWJDW/BEXSEuzpHOxqoAl6B64A==}
-
   urlpattern-polyfill@10.1.0:
     resolution: {integrity: sha512-IGjKp/o0NL3Bso1PymYURCJxMPNAf/ILOpendP9f5B6e1rTJgdgiOvgfoT8VxCAdY+Wisb9uhGaJJf3yZ2V9nw==}
 
@@ -5101,13 +5098,13 @@ snapshots:
       github-slugger: 2.0.0
       satteri: 0.11.7
 
-  '@astrojs/netlify@8.2.15(@types/node@26.6.12)(astro@7.5.2(@netlify/blobs@11.1.15)(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(yaml@2.9.1))(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(rollup@5.0.4)(unstorage@2.0.0-beta.0)(yaml@2.9.1)':
+  '@astrojs/netlify@8.2.15(@types/node@26.6.12)(astro@7.5.2(@netlify/blobs@11.1.15)(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(yaml@2.9.1))(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(rollup@5.0.4)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))(yaml@2.9.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.14.0
       '@astrojs/underscore-redirects': 1.0.5
       '@netlify/blobs': 11.1.15
       '@netlify/functions': 6.2.0
-      '@netlify/vite-plugin': 3.2.0(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(rollup@5.0.4)(unstorage@2.0.0-beta.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@netlify/vite-plugin': 3.2.0(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(rollup@5.0.4)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@vercel/nft': 1.11.23(rollup@5.0.4)
       astro: 7.5.2(@netlify/blobs@11.1.15)(@types/node@26.6.12)(@typescript-eslint/types@8.76.0)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(yaml@2.9.1)
       rolldown: 1.4.0
@@ -5995,7 +5992,7 @@ snapshots:
       parse-gitignore: 2.0.0
       semver: 7.8.6
 
-  '@netlify/dev@5.3.0(@types/node@26.6.12)(bare-buffer@3.7.4)(rollup@5.0.4)(unstorage@2.0.0-beta.0)':
+  '@netlify/dev@5.3.0(@types/node@26.6.12)(bare-buffer@3.7.4)(rollup@5.0.4)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))':
     dependencies:
       '@netlify/access-dev': 0.1.1
       '@netlify/ai': 1.0.4
@@ -6006,7 +6003,7 @@ snapshots:
       '@netlify/edge-functions-dev': 2.1.0
       '@netlify/functions-dev': 2.0.25(bare-buffer@3.7.4)(rollup@5.0.4)
       '@netlify/headers': 3.0.9
-      '@netlify/images': 2.0.10(@types/node@26.6.12)(unstorage@2.0.0-beta.0)
+      '@netlify/images': 2.0.10(@types/node@26.6.12)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))
       '@netlify/redirects': 4.1.7
       '@netlify/runtime': 6.0.2
       '@netlify/server-dev': 0.1.14
@@ -6101,9 +6098,9 @@ snapshots:
     dependencies:
       '@netlify/headers-parser': 10.1.1
 
-  '@netlify/images@2.0.10(@types/node@26.6.12)(unstorage@2.0.0-beta.0)':
+  '@netlify/images@2.0.10(@types/node@26.6.12)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))':
     dependencies:
-      ipx: 4.1.0(@types/node@26.6.12)(unstorage@2.0.0-beta.0)
+      ipx: 4.1.0(@types/node@26.6.12)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))
     transitivePeerDependencies:
       - '@types/node'
       - unstorage
@@ -6172,9 +6169,9 @@ snapshots:
 
   '@netlify/types@4.1.0': {}
 
-  '@netlify/vite-plugin@3.2.0(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(rollup@5.0.4)(unstorage@2.0.0-beta.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@netlify/vite-plugin@3.2.0(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(bare-buffer@3.7.4)(rollup@5.0.4)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@netlify/dev': 5.3.0(@types/node@26.6.12)(bare-buffer@3.7.4)(rollup@5.0.4)(unstorage@2.0.0-beta.0)
+      '@netlify/dev': 5.3.0(@types/node@26.6.12)(bare-buffer@3.7.4)(rollup@5.0.4)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0))
       '@netlify/dev-utils': 6.1.3
       dedent: 1.7.2(babel-plugin-macros@3.1.0)
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -8111,12 +8108,12 @@ snapshots:
       hasown: 2.0.4
       side-channel: 1.1.1
 
-  ipx@4.1.0(@types/node@26.6.12)(unstorage@2.0.0-beta.0):
+  ipx@4.1.0(@types/node@26.6.12)(unstorage@1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0)):
     dependencies:
       sharp: 0.35.6(@types/node@26.6.12)
       srvx: 1.0.10
     optionalDependencies:
-      unstorage: 2.0.0-beta.0
+      unstorage: 1.17.6(@netlify/blobs@11.1.15)(idb-keyval@6.3.0)
     transitivePeerDependencies:
       - '@types/node'
 
@@ -10038,9 +10035,6 @@ snapshots:
     optionalDependencies:
       '@netlify/blobs': 11.1.15
       idb-keyval: 6.3.0
-
-  unstorage@2.0.0-beta.0:
-    optional: true
 
   urlpattern-polyfill@10.1.0: {}
 

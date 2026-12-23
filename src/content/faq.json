@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "Rhinestone FAQ: Quotes, Services and Pricing | Calgary",
+    "description": "Answers to common questions about quotes, pricing, response times and services from Rhinestone, a Calgary renovation and construction services company."
+  },
+  "eyebrow": "Frequently asked questions",
+  "heading": "Straight answers.",
+  "items": [
+    {
+      "question": "Do you offer free quotes and consultations?",
+      "answer": "Yes. Rhinestone offers complimentary initial consultations, preliminary site visits and project estimates. Additional services, including detailed assessments, sample unit cleaning, sample quality control walkthroughs and project planning, are subject to additional charges or incorporated into approved contract pricing."
+    },
+    {
+      "question": "Can I hire Rhinestone for individual services, or do I need to hire you for the entire project?",
+      "answer": "Our services are available independently or in combination, depending on your project requirements. Whether you need a small residential repair, a commercial renovation, final-stage construction cleaning or independent quality control, we can tailor our scope to complement your existing project team and schedule."
+    },
+    {
+      "question": "How much will my project cost, and how long will it take?",
+      "answer": "Every project is different. Pricing and scheduling depend on the scope of work, existing conditions, material requirements, project complexity and resource availability. Our smaller renovation and repair services start at $300. Larger renovations and commercial construction service contracts are individually estimated. Following an initial consultation and scope review, we provide a quotation outlining the proposed work, associated costs and anticipated timeline."
+    },
+    {
+      "question": "How quickly will you reply?",
+      "answer": "We aim to reply to every enquiry within one business day."
+    },
+    {
+      "question": "Do you work on residential and commercial projects?",
+      "answer": "Yes, both."
+    },
+    {
+      "question": "Where do you work?",
+      "answer": "Calgary and surrounding communities, including Airdrie, Cochrane, Chestermere, Okotoks, High River and Strathmore."
+    },
+    {
+      "question": "When will health and safety consulting launch?",
+      "answer": "We expect April 2027. You can register your interest now."
+    },
+    {
+      "question": "Do you hire?",
+      "answer": "We are building a network of technicians and independent tradeswomen. See Work With Us."
+    },
+    {
+      "question": "Are you insured and covered by WCB?",
+      "answer": "[ANSWER AFTER BROOKE CONFIRMS CORPORATE COVERAGE]"
+    }
+  ],
+  "quote": {
+    "heading": "How we quote",
+    "steps": [
+      "Tell us about your project.",
+      "We review the scope and fit.",
+      "A complimentary consultation and site visit, where needed.",
+      "We confirm the scope and estimate.",
+      "You receive a formal quote or proposal.",
+      "You approve and we agree the contract.",
+      "We plan, schedule and mobilize."
+    ]
+  }
+}
