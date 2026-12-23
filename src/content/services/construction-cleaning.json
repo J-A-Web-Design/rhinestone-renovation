@@ -4,21 +4,109 @@
   "cardTitle": "Construction|cleaning",
   "order": 2,
   "status": "available",
-  "summary": "Final cleaning and turnover support for spaces ready to hand back to owners or occupants.",
-  "townLine": "Final cleaning and turnover support.",
-  "heroText": "Final cleaning and turnover support for spaces ready to hand back to owners or occupants in Greater Calgary.",
-  "included": [
-    "Post-construction detail cleaning",
-    "Dust and residue removal from finishes",
-    "Cleaning ahead of walkthroughs and turnover"
+  "badge": "",
+  "homeSummary": "Final-stage cleaning that protects the finishes you just installed.",
+  "cardLink": "Construction cleaning",
+  "summary": "Final cleaning that prepares a space for inspection, walkthrough and handover.",
+  "seo": {
+    "title": "Post-Construction Cleaning in Calgary | Rhinestone",
+    "description": "Final-stage construction cleaning for contractors, developers and property managers in Calgary. We protect new finishes and time the clean to handover."
+  },
+  "eyebrow": "Construction cleaning in Calgary",
+  "heading": "The final clean should protect the work that came before it.",
+  "intro": [
+    "Months of planning and craftsmanship deserve more than a rushed cleanup. We provide detailed final-stage construction cleaning, also called post-construction cleaning, for general contractors, developers, renovation contractors and property professionals across Calgary and surrounding communities.",
+    "We prepare new and renovated spaces for inspections, walkthroughs, occupancy and handover, and we take extra care to protect newly installed materials."
   ],
-  "includedNote": "",
-  "who": [
-    "General and prime contractors",
-    "Residential and commercial developers",
-    "Property managers and real estate professionals",
-    "Homeowners and business owners"
+  "sections": [
+    {
+      "heading": "What is included",
+      "paragraphs": [],
+      "bullets": [
+        "Final-stage residential and commercial construction cleaning",
+        "Multi-unit residential cleaning",
+        "Removal of construction dust, protective labels and surface residues",
+        "Inside and outside cleaning of cabinetry, drawers, shelving and millwork",
+        "Countertops, backsplashes and finished surfaces",
+        "Kitchens, bathrooms, fixtures and appliances",
+        "Interior glass, mirrors, window tracks and frames",
+        "Doors, trim, baseboards and switches",
+        "Flooring cleaned with methods that suit each surface",
+        "Pre-walkthrough preparation, post-deficiency touch-ups and final handover detailing"
+      ],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    },
+    {
+      "heading": "What is not included",
+      "paragraphs": [],
+      "bullets": [
+        "Heavy construction debris removal and disposal",
+        "Hazardous material handling or remediation, including asbestos, lead, mould, chemical contamination and biohazards (these need qualified specialists)",
+        "High-access exterior window cleaning",
+        "Specialized surface restoration",
+        "Deficiency repairs on commercial cleaning contracts"
+      ],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    },
+    {
+      "heading": "Timed to your handover",
+      "paragraphs": [
+        "We clean once the dust-generating trades have substantially finished and before your quality control inspection or client walkthrough. After the responsible trades correct deficiencies, we come back for a touch-up so the space is ready for final inspection and occupancy."
+      ],
+      "bullets": [],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    },
+    {
+      "heading": "Responsible products, material-specific methods",
+      "paragraphs": [
+        "Natural stone, tile, cabinetry, glass, flooring and plumbing fixtures each need a different approach. We use environmentally responsible cleaning products, suitable tools and proper chemical handling, and we work from manufacturer recommendations. Our trade background helps us avoid scratches, chemical damage and early wear on new surfaces."
+      ],
+      "bullets": [],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    },
+    {
+      "heading": "Who we clean for",
+      "paragraphs": [
+        "General contractors, developers, renovation contractors and property managers, whether or not Rhinestone did the original work. Hire us for cleaning alone, or combine it with our quality control and deficiency support."
+      ],
+      "bullets": [],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    }
   ],
-  "faqs": [],
-  "seoDescription": "Post-construction detail cleaning and turnover support in Greater Calgary."
+  "testimonial": "",
+  "showLegacyLink": false,
+  "faqs": [
+    {
+      "question": "When do you clean in relation to the walkthrough?",
+      "answer": "After dust-generating trades are substantially done, before the walkthrough, and again after deficiency corrections if you need a touch-up."
+    },
+    {
+      "question": "Do you clean projects you did not build?",
+      "answer": "Yes. We work with contractors, developers and property managers regardless of who did the construction."
+    },
+    {
+      "question": "Do you remove construction debris?",
+      "answer": "No. We clean finished spaces. Heavy debris removal is outside our scope."
+    },
+    {
+      "question": "Is a sample unit clean free?",
+      "answer": "Sample unit cleans are a billable service. The cost is folded into the contract price if you approve the contract."
+    }
+  ],
+  "ctaButton": "Request a Construction Cleaning Quote",
+  "gallery": {
+    "heading": "",
+    "link": "",
+    "items": []
+  }
 }

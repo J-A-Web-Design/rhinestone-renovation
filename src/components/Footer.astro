@@ -1,9 +1,10 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { business, inquiry } from '../data/site';
+import { business, inquiry, phoneHref, socialLinks } from '../data/site';
 import { townList } from '../data/towns';
 
+// TODO: add Work With Us and FAQ here once those pages exist.
 const company = [
   { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services' },
@@ -11,8 +12,7 @@ const company = [
 ];
 const inquiries = [
   { href: inquiry.quote, label: 'Request a Quote' },
-  { href: inquiry.bid, label: 'Invite a Bid' },
-  { href: inquiry.partner, label: 'Partner With Us' },
+  { href: inquiry.bid, label: 'Invite Us to Bid' },
 ];
 const heading = 'mb-4 font-semibold text-rose';
 const link = 'flex min-h-11 items-center hover:underline';
@@ -20,10 +20,10 @@ const link = 'flex min-h-11 items-center hover:underline';
 
 <footer class="on-dark bg-plum text-white">
   <div class="wrap py-12 lg:py-14">
-    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-8">
+    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-8">
       <div>
         <a href="/"><Logo tone="light" /></a>
-        <p class="mt-5 max-w-[16rem]">{business.footerBlurb}</p>
+        <p class="mt-5 max-w-[20rem]">{business.footerBlurb}</p>
       </div>
       <nav aria-labelledby="footer-company">
         <h2 id="footer-company" class={heading}>Company</h2>
@@ -37,20 +37,36 @@ const link = 'flex min-h-11 items-center hover:underline';
         <h2 class={heading}>Contact</h2>
         <ul>
           <li class="flex min-h-11 items-center">{business.base}</li>
-          <li><a href={`tel:+1${business.phone.replace(/\D/g, '')}`} class={link}>{business.phone}</a></li>
+          <li><a href={phoneHref} class={link}>{business.phone}</a></li>
           <li><a href={`mailto:${business.email}`} class={link}>{business.email}</a></li>
           <li><a href="/contact/" class="flex min-h-11 items-center gap-2 underline underline-offset-4">Get in Touch <Icon name="arrow" size={18} /></a></li>
         </ul>
       </div>
     </div>
 
-    <nav aria-labelledby="footer-areas" class="mt-10 border-t border-rule-dark pt-8">
-      <h2 id="footer-areas" class={heading}>Service areas</h2>
-      <ul class="grid grid-cols-2 gap-x-6 lg:grid-cols-4">
-        {townList.map((town) => <li><a href={town.href} class={link}>{town.name}</a></li>)}
-      </ul>
-      <a href="/service-areas/" class="mt-2 flex min-h-11 items-center underline underline-offset-4">All service areas</a>
-    </nav>
+    <div class="mt-10 grid gap-10 border-t border-rule-dark pt-8 lg:grid-cols-[2fr_1.2fr] lg:gap-8">
+      <nav aria-labelledby="footer-areas">
+        <h2 id="footer-areas" class={heading}>Service areas</h2>
+        <ul class="grid grid-cols-2 gap-x-6 lg:grid-cols-4">
+          {townList.map((town) => <li><a href={town.href} class={link}>{town.name}</a></li>)}
+          <li><a href="/service-areas/" class={link + ' underline underline-offset-4'}>All service areas</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class={heading}>Hours</h2>
+        <ul class="space-y-1">
+          {business.hours.map((line) => <li>{line}</li>)}
+        </ul>
+        {socialLinks.length > 0 && (
+          <>
+            <h2 class={heading + ' mt-6'}>Follow us</h2>
+            <ul class="flex flex-wrap gap-x-6">
+              {socialLinks.map((item) => <li><a href={item.url} class={link + ' underline underline-offset-4'}>{item.label}</a></li>)}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
 
     <div class="mt-10 flex flex-col gap-2 border-t border-rule-dark pt-8 lg:flex-row lg:justify-between">
       <p>&copy; {new Date().getFullYear()} {business.name}</p>

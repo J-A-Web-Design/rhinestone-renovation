@@ -9,18 +9,19 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  schema?: object[];
   cta?: boolean;
-  ctaHeading?: string;
+  ctaProps?: { heading?: string; text?: string; buttons?: { label: string; href: string }[] };
 }
 
-const { cta = true, ctaHeading, ...meta } = Astro.props;
+const { cta = true, ctaProps = {}, ...meta } = Astro.props;
 ---
 
 <BaseLayout {...meta}>
   <Header />
   <main id="main">
     <slot />
-    {cta && <Cta heading={ctaHeading} />}
+    {cta && <Cta {...ctaProps} />}
   </main>
   <Footer />
 </BaseLayout>

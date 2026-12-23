@@ -3,11 +3,15 @@ import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { contact as page } from '../data/content';
-import { business, inquiryTypes } from '../data/site';
+import { business, inquiryTypes, phoneHref, socialLinks } from '../data/site';
+import { services } from '../data/services';
 import { townList } from '../data/towns';
 
 const field = 'mt-2 block w-full border border-field bg-white px-4 py-3 text-plum';
 const label = 'block font-semibold';
+const group = 'mt-8 border-t border-rule pt-6';
+const groupTitle = 'h3-caps';
+const yesNo = ['Yes', 'No', 'Not sure'];
 ---
 
 <PageLayout title={page.seo.title} description={page.seo.description} cta={false}>
@@ -15,45 +19,156 @@ const label = 'block font-semibold';
     <p>{page.text}</p>
   </PageHero>
 
+  <section aria-labelledby="pathways-title">
+    <div class="wrap pt-12 lg:pt-[4.5rem]">
+      <h2 id="pathways-title" class="h2">{page.pathwaysHeading}</h2>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3">
+        {page.pathways.map((item) => (
+          <li class="border border-rule bg-cream p-6">
+            <h3 class="h3-caps">{item.title}</h3>
+            <p class="mt-2">{item.text}</p>
+            <a href={item.href} class="link mt-2 flex min-h-11 items-center">{item.link}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section aria-label="Contact">
-    <div class="wrap section grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-      <div>
-        <h2 class="h3-caps lg:text-[2rem]">{page.areaHeading}</h2>
-        <p class="mt-3 flex items-center gap-3"><Icon name="pin" class="flex-none" />{business.serviceArea}</p>
-        <h2 class="h3-caps mt-8 lg:text-[2rem]">{page.includeHeading}</h2>
-        <p class="mt-3 max-w-[30rem]">{page.includeText}</p>
+    <div class="wrap section grid items-start gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <div class="space-y-8">
+        <div>
+          <h2 class="h3-caps lg:text-[2rem]">{page.detailsHeading}</h2>
+          <ul class="mt-3">
+            <li><a href={phoneHref} class="link flex min-h-11 items-center">{business.phone}</a></li>
+            <li><a href={`mailto:${business.email}`} class="link flex min-h-11 items-center">{business.email}</a></li>
+            <li class="flex min-h-11 items-center gap-3"><Icon name="pin" class="flex-none" />{business.base}. {business.serviceArea}</li>
+            {socialLinks.map((item) => <li><a href={item.url} class="link flex min-h-11 items-center">{item.label}: {item.handle}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="h3-caps lg:text-[2rem]">{page.hoursHeading}</h2>
+          <ul class="mt-3 space-y-1">{business.hours.map((line) => <li>{line}</li>)}</ul>
+        </div>
+        <div>
+          <h2 class="h3-caps lg:text-[2rem]">{page.responseHeading}</h2>
+          <dl class="mt-3 border-t border-rule">
+            {page.responseTimes.map((row) => (
+              <div class="border-b border-rule py-3">
+                <dt class="font-semibold">{row.label}</dt>
+                <dd>{row.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h2 class="h3-caps lg:text-[2rem]">{page.preferHeading}</h2>
+          <ul class="mt-3 list-disc space-y-1 pl-5 marker:text-plum">{page.prefer.map((line) => <li>{line}</li>)}</ul>
+        </div>
       </div>
 
-      <form id="inquiry-form" class="border border-rule bg-cream p-6 lg:p-9" novalidate>
+      <form id="inquiry-form" class="scroll-mt-24 border border-rule bg-cream p-6 lg:p-9" novalidate>
         <h2 class="h3-caps lg:text-[2rem]">{page.formHeading}</h2>
         <p class="mt-2">{page.formNote}</p>
+
         <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          <div><label for="name" class={label}>Name</label><input id="name" name="name" type="text" autocomplete="name" class={field} /></div>
+          <div><label for="company" class={label}>Company (optional)</label><input id="company" name="company" type="text" autocomplete="organization" class={field} /></div>
+          <div><label for="email" class={label}>Email</label><input id="email" name="email" type="email" autocomplete="email" class={field} /></div>
+          <div><label for="phone" class={label}>Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" class={field} /></div>
+        </div>
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
           <div>
-            <label for="name" class={label}>Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" class={field} />
+            <label for="type" class={label}>Inquiry type</label>
+            <select id="type" name="type" class={field}>
+              {inquiryTypes.map((item) => <option value={item.value}>{item.label}</option>)}
+            </select>
           </div>
           <div>
-            <label for="email" class={label}>Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" class={field} />
+            <label for="service" class={label}>Service</label>
+            <select id="service" name="service" class={field}>
+              <option value="">Not sure yet</option>
+              {services.map((item) => <option value={item.slug}>{item.name}</option>)}
+            </select>
           </div>
+          <div>
+            <label for="town" class={label}>Town</label>
+            <select id="town" name="town" class={field}>
+              <option value="">Select a town</option>
+              {townList.map((town) => <option value={town.name}>{town.name}</option>)}
+            </select>
+          </div>
+          <div><label for="location" class={label}>Project location</label><input id="location" name="location" type="text" class={field} /></div>
         </div>
         <div class="mt-5">
-          <label for="type" class={label}>Inquiry type</label>
-          <select id="type" name="type" class={field}>
-            {inquiryTypes.map((item) => <option value={item.value}>{item.label}</option>)}
-          </select>
-        </div>
-        <div class="mt-5">
-          <label for="town" class={label}>Town</label>
-          <select id="town" name="town" class={field}>
-            <option value="">Select a town</option>
-            {townList.map((town) => <option value={town.name}>{town.name}</option>)}
-          </select>
-        </div>
-        <div class="mt-5">
-          <label for="details" class={label}>Project details</label>
+          <label for="details" class={label}>Project description</label>
           <textarea id="details" name="details" rows="5" class={field}></textarea>
         </div>
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          <div><label for="timing" class={label}>Preferred timing</label><input id="timing" name="timing" type="text" class={field} /></div>
+          <div><label for="files" class={label}>Files (optional)</label><input id="files" name="files" type="file" multiple class={field} /></div>
+        </div>
+
+        <fieldset class={group} data-group="renovations" hidden>
+          <legend class={groupTitle}>About the renovation</legend>
+          <div class="mt-4 grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="property" class={label}>Property type</label>
+              <select id="property" name="property" class={field}>
+                <option value="">Select one</option>
+                {['Single-family home', 'Townhouse or duplex', 'Condo or apartment', 'Commercial space', 'Other'].map((o) => <option>{o}</option>)}
+              </select>
+            </div>
+            <div><label for="areas" class={label}>Areas to renovate</label><input id="areas" name="areas" type="text" class={field} /></div>
+            <div><label for="size" class={label}>Approximate size</label><input id="size" name="size" type="text" class={field} /></div>
+            <div><label for="materials" class={label}>Desired materials</label><input id="materials" name="materials" type="text" class={field} /></div>
+            <div><label for="budget" class={label}>Budget</label><input id="budget" name="budget" type="text" class={field} /></div>
+            <div>
+              <label for="purchased" class={label}>Are the materials purchased?</label>
+              <select id="purchased" name="purchased" class={field}>{yesNo.map((o) => <option>{o}</option>)}</select>
+            </div>
+            <div>
+              <label for="occupied" class={label}>Is the space occupied?</label>
+              <select id="occupied" name="occupied" class={field}>{yesNo.map((o) => <option>{o}</option>)}</select>
+            </div>
+          </div>
+          <div class="mt-5">
+            <label for="conditions" class={label}>Existing conditions</label>
+            <textarea id="conditions" name="conditions" rows="3" class={field}></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class={group} data-group="site" hidden>
+          <legend class={groupTitle}>About the project</legend>
+          <div class="mt-4 grid gap-5 sm:grid-cols-2">
+            <div><label for="project" class={label}>Project name</label><input id="project" name="project" type="text" class={field} /></div>
+            <div><label for="building" class={label}>Building type</label><input id="building" name="building" type="text" class={field} /></div>
+            <div><label for="buildings" class={label}>Number of buildings</label><input id="buildings" name="buildings" type="text" class={field} /></div>
+            <div><label for="units" class={label}>Floors and units</label><input id="units" name="units" type="text" class={field} /></div>
+            <div><label for="sqft" class={label}>Approximate square footage</label><input id="sqft" name="sqft" type="text" class={field} /></div>
+            <div><label for="completion" class={label}>Construction completion date</label><input id="completion" name="completion" type="date" class={field} /></div>
+            <div class="sm:col-span-2"><label for="deadlines" class={label}>Inspection and handover deadlines</label><input id="deadlines" name="deadlines" type="text" class={field} /></div>
+          </div>
+          <div class="mt-5"><label for="scope" class={label}>Scope</label><textarea id="scope" name="scope" rows="3" class={field}></textarea></div>
+          <div class="mt-5"><label for="access" class={label}>Site access and safety requirements</label><textarea id="access" name="access" rows="3" class={field}></textarea></div>
+          <div class="mt-5"><label for="reporting" class={label}>Reporting needs</label><textarea id="reporting" name="reporting" rows="3" class={field}></textarea></div>
+          <div class="mt-5"><label for="drawings" class={label}>Drawings and finish schedules (upload)</label><input id="drawings" name="drawings" type="file" multiple class={field} /></div>
+        </fieldset>
+
+        <fieldset class={group} data-group="safety" hidden>
+          <legend class={groupTitle}>About your business</legend>
+          <div class="mt-4 grid gap-5 sm:grid-cols-2">
+            <div><label for="company-name" class={label}>Company name</label><input id="company-name" name="company-name" type="text" class={field} /></div>
+            <div><label for="industry" class={label}>Industry</label><input id="industry" name="industry" type="text" class={field} /></div>
+            <div><label for="employees" class={label}>Number of employees</label><input id="employees" name="employees" type="text" class={field} /></div>
+            <div><label for="system" class={label}>Current safety system</label><input id="system" name="system" type="text" class={field} /></div>
+            <div><label for="cor" class={label}>COR or SECOR status or goal</label><input id="cor" name="cor" type="text" class={field} /></div>
+            <div><label for="safety-timeline" class={label}>Timeline</label><input id="safety-timeline" name="safety-timeline" type="text" class={field} /></div>
+          </div>
+          <div class="mt-5"><label for="challenges" class={label}>Challenges</label><textarea id="challenges" name="challenges" rows="3" class={field}></textarea></div>
+          <div class="mt-5"><label for="wanted" class={label}>Services wanted</label><textarea id="wanted" name="wanted" rows="3" class={field}></textarea></div>
+        </fieldset>
+
         <button type="submit" class="btn mt-6">{page.button} <Icon name="arrow" /></button>
         <p id="form-status" role="status" class="mt-4 font-semibold" data-message={page.previewMessage}></p>
       </form>
@@ -65,15 +180,36 @@ const label = 'block font-semibold';
   // Preselect the form from links such as /contact/?type=bid&town=Calgary
   const form = document.querySelector<HTMLFormElement>('#inquiry-form')!;
   const params = new URLSearchParams(location.search);
-  const type = params.get('type');
-  const town = params.get('town');
-  const typeField = form.elements.namedItem('type') as HTMLSelectElement;
-  const townField = form.elements.namedItem('town') as HTMLSelectElement;
-  if (type && [...typeField.options].some((option) => option.value === type)) typeField.value = type;
-  if (town && [...townField.options].some((option) => option.value === town)) townField.value = town;
+  const pick = (name: string, value: string | null) => {
+    const select = form.elements.namedItem(name) as HTMLSelectElement;
+    if (value && [...select.options].some((option) => option.value === value)) select.value = value;
+    return select;
+  };
+  const type = pick('type', params.get('type'));
+  const service = pick('service', params.get('type') === 'safety' ? 'health-and-safety' : null);
+  pick('town', params.get('town'));
+
+  // Show the extra questions that fit the chosen service
+  const groups = {
+    renovations: form.querySelector<HTMLElement>('[data-group=renovations]')!,
+    site: form.querySelector<HTMLElement>('[data-group=site]')!,
+    safety: form.querySelector<HTMLElement>('[data-group=safety]')!,
+  };
+  const show = () => {
+    groups.renovations.hidden = service.value !== 'renovations';
+    groups.site.hidden = !['construction-cleaning', 'quality-control'].includes(service.value);
+    groups.safety.hidden = service.value !== 'health-and-safety';
+  };
+  service.addEventListener('change', show);
+  type.addEventListener('change', () => {
+    if (type.value === 'safety') service.value = 'health-and-safety';
+    show();
+  });
+  show();
 
   // TODO: connect this form to a real handler (email or CRM) once the client confirms where inquiries should go.
   // Until then it only shows the preview message. Nothing is sent or stored.
+  // Once it is connected, show the confirmation text from the Contact page content instead.
   const status = document.querySelector<HTMLElement>('#form-status')!;
   form.addEventListener('submit', (event) => {
     event.preventDefault();

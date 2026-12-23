@@ -1,33 +1,95 @@
 {
   "seo": {
-    "title": "Rhinestone Renovation Services Inc. | Calgary renovation and construction support",
-    "description": "Renovations, construction cleaning and deficiency closeout for Calgary-area contractors, property teams and owners."
+    "title": "Calgary Renovation and Construction Services | Rhinestone",
+    "description": "Female-founded Calgary company for interior renovations, construction cleaning and deficiency walkthroughs. Request a free quote or invite us to bid."
   },
   "hero": {
-    "eyebrow": "Calgary renovation & construction services",
+    "eyebrow": "Calgary renovation and construction services",
     "heading": "Safer sites. Cleaner spaces. Higher standards.",
-    "text": "We help Calgary-area contractors, property teams and owners with renovations, construction cleaning and deficiency closeout.",
+    "text": "Rhinestone is a female-founded Calgary company. We renovate interiors, clean construction sites for handover and document deficiencies before they become client complaints.",
     "primaryButton": "Request a Quote",
-    "secondaryButton": "Explore Our Services",
-    "photo": { "src": "/src/assets/photos/interior-finishes.jpg", "alt": "Open-plan dining area with a black table, grey chairs and a staircase beside a tiled concrete-look wall." },
-    "badges": ["Female-founded and trade-led", "Residential and commercial sites", "Serving Greater Calgary"]
-  },
-  "about": {
-    "eyebrow": "About Rhinestone",
-    "heading": "From tile setting to site support",
-    "text": "We began as an independent tile-setting business in 2018. Today, the same attention to finishes informs how we plan work, track deficiencies and help teams prepare for handover.",
-    "primaryButton": "Read Our Story",
-    "secondaryLink": "View Our Work",
-    "photo": { "src": "/src/assets/photos/project-planning.jpg", "alt": "A person sketching a building section on a drawing sheet, with a scale ruler beside it." }
+    "secondaryLink": "Or invite us to bid.",
+    "photo": {
+      "src": "/src/assets/photos/interior-finishes.webp",
+      "alt": "Open-plan dining area with a black table, grey chairs and a staircase beside a tiled concrete-look wall."
+    },
+    "badges": [
+      "Female-founded. Supporting women in the trades.",
+      "Founder is a Project Management Professional (PMP)",
+      "Construction industry experience since 2017",
+      "Complimentary consultations and estimates"
+    ]
   },
   "services": {
-    "eyebrow": "Our services",
-    "heading": "From renovation to handover",
-    "text": "Bring us in for one scope, or coordinate several services on the same site."
+    "heading": "Four services, one standard"
   },
   "why": {
-    "eyebrow": "Why Rhinestone",
-    "heading": "How Rhinestone works on site",
-    "text": "For Calgary contractors and property teams, that means knowing what’s included, what’s still open and what’s ready to hand over."
+    "heading": "Why teams call Rhinestone"
+  },
+  "audiences": {
+    "heading": "Who we work with",
+    "items": [
+      {
+        "title": "Homeowners and business owners",
+        "text": "Interior renovations, repairs and upgrades, from a single grout repair to a multi-room refresh.",
+        "links": [
+          {
+            "label": "Renovations",
+            "href": "/services/renovations/"
+          }
+        ]
+      },
+      {
+        "title": "General contractors and developers",
+        "text": "Final-stage construction cleaning and independent deficiency walkthroughs for multi-unit and commercial projects.",
+        "links": [
+          {
+            "label": "Construction cleaning",
+            "href": "/services/construction-cleaning/"
+          },
+          {
+            "label": "Quality control",
+            "href": "/services/quality-control/"
+          }
+        ]
+      },
+      {
+        "title": "Property managers and real estate professionals",
+        "text": "A dependable partner for renovations, cleaning and deficiency documentation.",
+        "links": [
+          {
+            "label": "Services",
+            "href": "/services/"
+          }
+        ]
+      },
+      {
+        "title": "Designers and tradespeople",
+        "text": "Referrals, partnerships and the Rhinestone Roster.",
+        "links": [
+          {
+            "label": "Work with us",
+            "href": "/contact/"
+          }
+        ]
+      }
+    ]
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "heading": "Meet the founder",
+    "text": "It started with a wet saw and a pink hard hat. Brooke Larsh began in the trades in 2017 and registered Rhinestone Tiling in 2018. She went on to coordinate tile scopes on two large Calgary apartment developments, earned her PMP and built Rhinestone Renovation Services Inc. to raise standards on site and open doors for women in the trades.",
+    "button": "Read Our Story",
+    "photo": {
+      "src": "/src/assets/photos/project-planning.webp",
+      "alt": "A person sketching a building section on a drawing sheet, with a scale ruler beside it."
+    },
+    "featured": {
+      "photo": {
+        "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
+        "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
+      },
+      "caption": "Diamond tile feature wall, installed by Rhinestone Tiling."
+    }
   }
 }

@@ -1,11 +1,10 @@
 {
   "name": "Cochrane",
   "order": 3,
-  "intro": "",
+  "intro": "Cochrane is northwest of Calgary. We serve homeowners, businesses and construction teams there with renovations, final cleaning and quality control.",
   "localDetail": "",
   "nearby": [
     "calgary",
-    "airdrie",
-    "canmore"
+    "airdrie"
   ]
 }

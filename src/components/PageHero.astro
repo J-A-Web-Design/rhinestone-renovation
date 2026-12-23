@@ -6,20 +6,30 @@ interface Props {
   eyebrow: string;
   heading: string;
   crumbs: { label: string; href?: string }[];
+  badge?: string;
 }
-const { eyebrow, heading, crumbs } = Astro.props;
+const { eyebrow, heading, crumbs, badge } = Astro.props;
+// A non-breaking space keeps the last two words together, so no word is left alone on the last line.
+// Only when the pair is short, so two long words can never push the page wider than a phone.
+const tail = heading.match(/(\S+)\s+(\S+)$/);
+const display = tail && tail[1].length + tail[2].length <= 16 ? heading.replace(/\s+(\S+)$/, '\u00a0$1') : heading;
 ---
 
 <section class="on-dark bg-maroon text-white">
   <div class="wrap pt-2 pb-12 lg:pb-16">
     <Breadcrumbs crumbs={crumbs} />
     <h1 class="eyebrow mt-4 text-rose lg:mt-8">{eyebrow}</h1>
-    <p class="display mt-4 max-w-[62rem]">{heading}</p>
-    <div class="mt-5 max-w-[40rem] text-[1.25rem] leading-normal">
-      <slot />
-    </div>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <slot name="actions" />
-    </div>
+    {badge && <p class="badge-light mt-4">{badge}</p>}
+    <p class="display-inner mt-4 max-w-[62rem]">{display}</p>
+    {Astro.slots.has('default') && (
+      <div class="mt-5 max-w-[40rem] space-y-4 text-[1.25rem] leading-normal">
+        <slot />
+      </div>
+    )}
+    {Astro.slots.has('actions') && (
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <slot name="actions" />
+      </div>
+    )}
   </div>
 </section>

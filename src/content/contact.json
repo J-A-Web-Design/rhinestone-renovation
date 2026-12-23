@@ -1,16 +1,72 @@
 {
   "seo": {
-    "title": "Contact | Rhinestone Renovation Services Inc.",
-    "description": "Preview a quote request, bid invitation, partnership inquiry or general question for Rhinestone in Calgary."
+    "title": "Request a Quote or Invite Us to Bid | Rhinestone Calgary",
+    "description": "Request a free quote, invite Rhinestone to bid or ask a question. Calgary renovations, cleaning and quality control. We reply in one business day."
   },
-  "eyebrow": "Contact",
-  "heading": "Tell us about your project",
-  "text": "Use the inquiry form to preview a quote request, bid invitation, partnership inquiry or general question.",
-  "areaHeading": "Service area",
-  "includeHeading": "What to include",
-  "includeText": "Share your site location, anticipated dates and the work you need quoted. For bids, include the submission deadline.",
-  "formHeading": "Project inquiry",
-  "formNote": "Demo only. Entries are not sent or stored.",
-  "button": "Preview Inquiry",
-  "previewMessage": "This form is a preview. Nothing was sent or stored."
+  "eyebrow": "Contact Rhinestone in Calgary",
+  "heading": "Every successful project starts with a conversation.",
+  "text": "We offer complimentary initial consultations, site visits and estimates to help you find the right approach. Send your details and we will reply within one business day.",
+  "pathwaysHeading": "How can we help?",
+  "pathways": [
+    {
+      "title": "Request a Quote",
+      "text": "Homeowners, business owners and property professionals.",
+      "link": "Request a quote",
+      "href": "/contact/?type=quote#inquiry-form"
+    },
+    {
+      "title": "Invite Us to Bid",
+      "text": "General contractors, prime contractors and developers.",
+      "link": "Invite us to bid",
+      "href": "/contact/?type=bid#inquiry-form"
+    },
+    {
+      "title": "Health and safety consulting",
+      "text": "Coming April 2027.",
+      "link": "Register your interest",
+      "href": "/contact/?type=safety#inquiry-form"
+    }
+  ],
+  "formHeading": "Send an enquiry",
+  "formNote": "Preview only. Entries are not sent or stored yet.",
+  "button": "Send Enquiry",
+  "previewMessage": "This form is a preview. Nothing was sent or stored.",
+  "confirmation": "Thanks. We have your enquiry and aim to reply within one business day.",
+  "responseHeading": "Response times",
+  "responseTimes": [
+    {
+      "label": "General enquiries",
+      "time": "Within one business day"
+    },
+    {
+      "label": "Quote requests",
+      "time": "Initial reply within one to two business days"
+    },
+    {
+      "label": "Bid invitations",
+      "time": "Acknowledged within one business day"
+    },
+    {
+      "label": "Small project estimates",
+      "time": "Two to three business days after scope confirmation"
+    },
+    {
+      "label": "Larger proposals",
+      "time": "Five to ten business days, depending on complexity"
+    },
+    {
+      "label": "Tender submissions",
+      "time": "By the agreed deadline"
+    }
+  ],
+  "preferHeading": "How we prefer to be reached",
+  "prefer": [
+    "Website form for new enquiries and quotes.",
+    "Email for quotes, bids and project documents.",
+    "Phone for consultations and time-sensitive questions.",
+    "Text for photos and scheduling.",
+    "Scope changes and approvals are confirmed in writing."
+  ],
+  "detailsHeading": "Contact details",
+  "hoursHeading": "Hours"
 }

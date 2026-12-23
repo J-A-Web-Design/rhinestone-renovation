@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ site }) => {
   const text = [
     `# ${business.name}`,
     '',
-    '> Renovation and construction support in Greater Calgary: renovations, construction cleaning and deficiency closeout.',
+    '> Female-founded Calgary company for interior renovations, construction cleaning and deficiency walkthroughs. Proudly serving Calgary and surrounding communities.',
     '',
     `- Based in: ${business.base}`,
     `- Areas served: ${townList.map((town) => town.name).join(', ')}`,

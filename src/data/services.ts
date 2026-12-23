@@ -1,4 +1,13 @@
 // One entry per service, edited through /keystatic (src/content/services/<slug>.json).
+export interface Section {
+  heading: string;
+  paragraphs: string[];
+  bullets: string[];
+  items: { title: string; text: string }[];
+  itemsStyle: 'list' | 'steps';
+  note: string;
+}
+
 interface Entry {
   name: string;
   shortName: string;
@@ -6,14 +15,20 @@ interface Entry {
   cardTitle: string;
   order: number;
   status: 'available' | 'upcoming';
+  badge: string;
+  homeSummary: string;
+  cardLink: string;
   summary: string;
-  townLine: string;
-  heroText: string;
-  included: string[];
-  includedNote: string;
-  who: string[];
+  seo: { title: string; description: string };
+  eyebrow: string;
+  heading: string;
+  intro: string[];
+  sections: Section[];
+  testimonial: '' | 'tom' | 'donna';
+  showLegacyLink: boolean;
+  gallery: { heading: string; link: string; items: { photo: { src: string; alt: string }; caption: string }[] };
   faqs: { question: string; answer: string }[];
-  seoDescription: string;
+  ctaButton: string;
 }
 
 export interface Service extends Entry {
@@ -26,6 +41,6 @@ const files = import.meta.glob<Entry>('../content/services/*.json', { eager: tru
 export const services: Service[] = Object.entries(files)
   .map(([path, entry]) => {
     const slug = path.split('/').pop()!.replace('.json', '');
-    return { ...entry, slug, href: `/services/${slug}/` };
+    return { ...entry, slug, href: `/services/${slug}/` } as Service;
   })
   .sort((a, b) => a.order - b.order);

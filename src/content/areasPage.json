@@ -1,9 +1,15 @@
 {
   "seo": {
-    "title": "Service areas | Rhinestone Renovation Services Inc.",
-    "description": "We work in Calgary, Airdrie, Cochrane, Chestermere, Okotoks, High River, Strathmore and Canmore."
+    "title": "Service Areas in Calgary and Area | Rhinestone",
+    "description": "Rhinestone serves Calgary and surrounding communities including Airdrie, Cochrane, Chestermere, Okotoks, High River and Strathmore."
   },
   "eyebrow": "Service areas",
-  "heading": "Serving Greater Calgary",
-  "text": "We work in Calgary and nearby towns."
+  "heading": "Proudly serving Calgary and surrounding communities.",
+  "text": "We work in all four quadrants of Calgary: northwest, northeast, southwest and southeast. We also serve Airdrie, Cochrane, Chestermere, Okotoks, High River, Strathmore and nearby communities in Rocky View County and Foothills County, depending on scope and scheduling.",
+  "cardLink": "View {town}",
+  "cta": {
+    "heading": "Tell us where your project is.",
+    "text": "Send us the location and the work you need, and we will reply within one business day.",
+    "button": "Request a Quote"
+  }
 }

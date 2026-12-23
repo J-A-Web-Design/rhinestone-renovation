@@ -3,12 +3,23 @@ import Icon from './Icon.astro';
 import { shared, fill } from '../data/content';
 import { inquiry } from '../data/site';
 
+interface Button {
+  label: string;
+  href: string;
+}
 interface Props {
   heading?: string;
   text?: string;
-  button?: string;
+  buttons?: Button[];
 }
-const { heading = shared.cta.heading, text = shared.cta.text, button = shared.cta.button } = Astro.props;
+const {
+  heading = shared.cta.heading,
+  text = shared.cta.text,
+  buttons = [
+    { label: shared.cta.primary, href: inquiry.quote },
+    { label: shared.cta.secondary, href: inquiry.bid },
+  ],
+} = Astro.props;
 ---
 
 <section aria-labelledby="cta-title" class="on-dark bg-maroon text-white">
@@ -17,6 +28,10 @@ const { heading = shared.cta.heading, text = shared.cta.text, button = shared.ct
       <h2 id="cta-title" class="font-display text-4xl font-semibold uppercase leading-[1.1] lg:text-[2.75rem]">{fill(heading)}</h2>
       <p class="mt-3 max-w-[34rem] text-[1.25rem] leading-normal">{text}</p>
     </div>
-    <a href={inquiry.partner} class="btn btn-light flex-none self-start lg:self-center">{button} <Icon name="arrow" /></a>
+    <div class="flex flex-none flex-wrap gap-3 self-start lg:self-center">
+      {buttons.map((button, i) => (
+        <a href={button.href} class:list={['btn', i > 0 && 'btn-light']}>{button.label} <Icon name="arrow" /></a>
+      ))}
+    </div>
   </div>
 </section>

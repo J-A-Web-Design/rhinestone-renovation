@@ -15,6 +15,9 @@ const SITE_URL = process.env.URL || 'http://localhost:4321';
 // The editor at /keystatic needs a server. It runs in "pnpm dev" and on Netlify.
 // A build on your own computer leaves it out, because the Netlify adapter cannot
 // finish on Windows without permission to create symlinks.
+// Search engines are kept out until PUBLIC_LAUNCHED=true is set for the live build.
+const launched = process.env.PUBLIC_LAUNCHED === 'true';
+
 const withEditor = Boolean(process.env.NETLIFY) || process.argv.includes('dev');
 
 export default defineConfig({
@@ -23,7 +26,7 @@ export default defineConfig({
   adapter: process.env.NETLIFY ? netlify({ imageCDN: false }) : undefined,
   integrations: [
     sitemap({ lastmod: new Date(UPDATED) }),
-    robotsTxt({ policy: [{ userAgent: '*', allow: '/', disallow: '/keystatic' }] }),
+    robotsTxt({ policy: [launched ? { userAgent: '*', allow: '/', disallow: '/keystatic' } : { userAgent: '*', disallow: '/' }] }),
     ...(withEditor ? [react(), keystatic()] : []),
   ],
   // Self-hosted. The font files and their licences are in src/assets/fonts.

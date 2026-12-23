@@ -1,0 +1,133 @@
+{
+  "name": "Home and business renovations",
+  "shortName": "Home and business renovations",
+  "cardTitle": "Home & business|renovations",
+  "order": 1,
+  "status": "available",
+  "badge": "",
+  "homeSummary": "Tile, flooring, painting and millwork for homes and businesses.",
+  "cardLink": "Renovation services",
+  "summary": "Tile, flooring, painting and millwork upgrades for existing spaces.",
+  "seo": {
+    "title": "Tile and Interior Renovations in Calgary | Rhinestone",
+    "description": "Tile installation, backsplashes, regrouting, flooring, painting and millwork for Calgary homes and businesses. Repairs start at $300."
+  },
+  "eyebrow": "Interior renovations and tile installation in Calgary",
+  "heading": "Thoughtful renovations. Exceptional craftsmanship.",
+  "intro": [
+    "A good renovation changes how a space works and feels, not only how it looks. We provide non-structural interior renovation, repair and improvement for homeowners and businesses in Calgary and surrounding communities.",
+    "We started as a tile-setting business in 2018, so we plan every project around preparation, material compatibility, clean layouts and long-term durability. From a simple grout repair to a multi-room refresh, the details make the difference."
+  ],
+  "sections": [
+    {
+      "heading": "What we do",
+      "paragraphs": [],
+      "bullets": [
+        "Tile installation and replacement",
+        "Kitchen backsplashes and feature walls",
+        "Regrouting and grout repairs",
+        "Interior flooring installation",
+        "Bathroom and kitchen refreshes",
+        "Painting and interior finishing",
+        "Millwork and finishing carpentry",
+        "Decorative tile and mosaic installations",
+        "Residential and commercial property improvements"
+      ],
+      "items": [],
+      "itemsStyle": "list",
+      "note": "Where a job needs specialized expertise, we coordinate with qualified trade partners so you get one cohesive result."
+    },
+    {
+      "heading": "Typical projects",
+      "paragraphs": [
+        "Commercial kitchen regrouting, laundry room updates, bathroom refreshes, kitchen backsplashes, entryway renovations, interior flooring replacements, commercial space improvements, and decorative or architectural feature installations. Our projects involve minimal mechanical, plumbing or electrical changes."
+      ],
+      "bullets": [],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    },
+    {
+      "heading": "Small improvements, meaningful transformations",
+      "paragraphs": [
+        "Not every renovation needs a full demolition or a six-figure budget. We focus on targeted improvements that get more from the space you have, at a scope and budget that suit you. Smaller repairs start at $300. Larger interior renovations are quoted after we review the scope."
+      ],
+      "bullets": [],
+      "items": [],
+      "itemsStyle": "list",
+      "note": ""
+    },
+    {
+      "heading": "How we finish a job",
+      "paragraphs": [
+        "Before we call a renovation done, we check six things."
+      ],
+      "bullets": [],
+      "items": [
+        {
+          "title": "Scope",
+          "text": "Everything contracted is complete, including approved changes."
+        },
+        {
+          "title": "Technical quality",
+          "text": "Installations meet specifications and manufacturer recommendations."
+        },
+        {
+          "title": "Appearance",
+          "text": "Alignment, symmetry, transitions and finishes look right."
+        },
+        {
+          "title": "Deficiencies",
+          "text": "Anything outstanding in our scope is documented and fixed."
+        },
+        {
+          "title": "Cleanliness",
+          "text": "The area is clean and clear of dust and debris, and new materials are protected."
+        },
+        {
+          "title": "Handover",
+          "text": "We walk the space with you, answer questions and give you care and warranty information."
+        }
+      ],
+      "itemsStyle": "list",
+      "note": ""
+    }
+  ],
+  "testimonial": "donna",
+  "showLegacyLink": true,
+  "faqs": [
+    {
+      "question": "How much does a renovation cost?",
+      "answer": "Smaller repairs start at $300. Larger projects depend on scope, existing conditions, materials and complexity. After a consultation and scope review, you get a written quote with costs and a timeline."
+    },
+    {
+      "question": "Can I hire you for one part of a project?",
+      "answer": "Yes. Our services work on their own or together."
+    },
+    {
+      "question": "Do you do structural work?",
+      "answer": "No. We focus on non-structural interior work, and we bring in qualified trades where a project needs them."
+    }
+  ],
+  "ctaButton": "Request a Renovation Quote",
+  "gallery": {
+    "heading": "Recent tile work",
+    "link": "See more on our Projects page",
+    "items": [
+      {
+        "photo": {
+          "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
+          "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
+        },
+        "caption": "Diamond tile feature wall around a kitchen window. Tile installation by Rhinestone Tiling, [YEAR]."
+      },
+      {
+        "photo": {
+          "src": "/src/assets/photos/diamond-tile-vanity-backsplash.jpg",
+          "alt": "Bathroom vanity with a framed mirror and a diamond tile splash."
+        },
+        "caption": "Matching diamond tile at the bathroom vanity, [YEAR]."
+      }
+    ]
+  }
+}

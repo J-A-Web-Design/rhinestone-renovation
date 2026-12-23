@@ -1,10 +1,38 @@
 {
   "seo": {
-    "title": "Services | Rhinestone Renovation Services Inc.",
-    "description": "Home and business renovations, construction cleaning and quality control in Greater Calgary. Health and safety consulting is planned."
+    "title": "Renovation, Cleaning and QC Services in Calgary | Rhinestone",
+    "description": "Interior renovations, construction cleaning, deficiency walkthroughs and safety consulting in Calgary. Hire one service or combine them."
   },
-  "eyebrow": "Services",
-  "heading": "Renovation work and site support",
-  "text": "Choose a specific scope or talk to us about coordinating work through to handover in Greater Calgary.",
-  "button": "Request a Quote"
+  "eyebrow": "Renovation and construction services in Calgary",
+  "heading": "Four services. Use one, or combine them.",
+  "text": "Hire us for a single scope or bring us in across the whole closeout. We fit into your existing project team and schedule, and you do not need to change your trade partners to work with us.",
+  "button": "Request a Quote",
+  "fit": {
+    "heading": "Which service fits you?",
+    "youAre": "You are",
+    "startWith": "Start with",
+    "rows": [
+      {
+        "who": "Homeowner or business owner",
+        "start": "Renovations"
+      },
+      {
+        "who": "General or prime contractor",
+        "start": "Construction cleaning and quality control"
+      },
+      {
+        "who": "Developer",
+        "start": "Construction cleaning and quality control"
+      },
+      {
+        "who": "Property manager, designer or real estate professional",
+        "start": "Any service, or a referral partnership"
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Not sure where to start?",
+    "text": "Describe your project and we will point you to the right scope.",
+    "button": "Request a Quote"
+  }
 }

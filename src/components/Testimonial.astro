@@ -1,0 +1,20 @@
+---
+// A client recommendation. The text sits in /keystatic under "Shared text".
+// Do not publish a real one until the client has agreed to it.
+import { shared } from '../data/content';
+
+interface Props {
+  who: 'tom' | 'donna';
+}
+const item = shared.testimonials[Astro.props.who];
+---
+
+<section aria-labelledby={`testimonial-${Astro.props.who}`} class="border-t border-rule">
+  <div class="wrap section">
+    <h2 id={`testimonial-${Astro.props.who}`} class="h2">{item.heading}</h2>
+    <figure class="mt-6 max-w-[48rem]">
+      <blockquote class="font-display text-[1.75rem] leading-[1.3] font-medium text-maroon"><p>{item.quote}</p></blockquote>
+      <figcaption class="mt-4 font-semibold">{item.attribution}</figcaption>
+    </figure>
+  </div>
+</section>

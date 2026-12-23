@@ -3,17 +3,38 @@ import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import Icon from '../components/Icon.astro';
 import Why from '../components/Why.astro';
+import Testimonial from '../components/Testimonial.astro';
 import { home } from '../data/content';
 import { services } from '../data/services';
-import { toPhoto } from '../data/images';
-import { inquiry } from '../data/site';
+import { townList } from '../data/towns';
+import { toPhoto, toPhotoIfPresent } from '../data/images';
+import { business, inquiry, phoneHref, socialLinks } from '../data/site';
 
-const { hero, about, services: svc, why } = home;
+const { hero, services: svc, why, audiences, story } = home;
 const heroPhoto = toPhoto(hero.photo)!;
-const aboutPhoto = toPhoto(about.photo)!;
+const featured = toPhotoIfPresent(story.featured.photo);
+const storyPhoto = featured ?? toPhoto(story.photo)!;
+const storyCaption = featured ? story.featured.caption : '';
+
+const site = Astro.site!;
+const professionalService = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: business.name,
+  url: site.href,
+  telephone: phoneHref.replace('tel:', ''),
+  email: business.email,
+  description: home.seo.description,
+  slogan: hero.heading,
+  areaServed: townList.map((town) => ({ '@type': 'City', name: `${town.name}, Alberta` })),
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '20:00' },
+  ],
+  sameAs: socialLinks.map((item) => item.url),
+};
 ---
 
-<PageLayout title={home.seo.title} description={home.seo.description}>
+<PageLayout title={home.seo.title} description={home.seo.description} schema={[professionalService]}>
   <section class="on-dark bg-maroon text-white">
     <div class="grid lg:grid-cols-2">
       <div class="relative overflow-hidden px-4 py-12 sm:px-8 lg:py-[4.5rem] lg:pr-16 lg:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]">
@@ -24,51 +45,30 @@ const aboutPhoto = toPhoto(about.photo)!;
           <h1 class="eyebrow text-rose">{hero.eyebrow}</h1>
           <p class="display mt-5 lg:text-[4rem]">{hero.heading.split(/(?<=\.)\s+/).map((line) => <span class="block">{line}</span>)}</p>
           <p class="mt-6 max-w-[32rem] text-[1.25rem] leading-normal">{hero.text}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href={inquiry.quote} class="btn">{hero.primaryButton} <Icon name="arrow" /></a>
-            <a href="/services/" class="btn btn-light">{hero.secondaryButton} <Icon name="arrow" /></a>
+            <a href={inquiry.bid} class="link-light flex min-h-11 items-center font-semibold">{hero.secondaryLink}</a>
           </div>
         </div>
       </div>
       <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" class="h-56 w-full object-cover sm:h-80 lg:h-full lg:min-h-[28rem]" />
     </div>
     <div class="bg-plum">
-      <ul class="wrap grid gap-3 py-5 text-center font-semibold lg:grid-cols-3 lg:gap-0 lg:py-6">
+      <ul class="wrap grid gap-3 py-5 text-center font-semibold sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:py-6">
         {hero.badges.map((badge) => <li>{badge}</li>)}
       </ul>
     </div>
   </section>
 
-  <section aria-labelledby="about-title" class="bg-cream">
-    <div class="wrap section grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-      <Image src={aboutPhoto.src} alt={aboutPhoto.alt} widths={[640, 960, 1200]} sizes="(min-width: 1024px) 55vw, 100vw" class="aspect-[16/10] w-full object-cover max-lg:order-2" />
-      <div>
-        <p class="eyebrow text-crimson">{about.eyebrow}</p>
-        <h2 id="about-title" class="h2 mt-3">{about.heading}</h2>
-        <p class="mt-5 max-w-[34rem]">{about.text}</p>
-        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <a href="/about/" class="btn">{about.primaryButton} <Icon name="arrow" /></a>
-          <a href="/projects/" class="link flex min-h-11 items-center gap-2">{about.secondaryLink} <Icon name="arrow" size={18} /></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section aria-labelledby="services-title">
     <div class="wrap section">
-      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p class="eyebrow text-crimson">{svc.eyebrow}</p>
-          <h2 id="services-title" class="h2 mt-3">{svc.heading}</h2>
-        </div>
-        <p class="max-w-[22rem]">{svc.text}</p>
-      </div>
+      <h2 id="services-title" class="h2">{svc.heading}</h2>
       <ul class="mt-8 grid border-t border-rule md:grid-cols-2 xl:grid-cols-4">
         {services.map((service) => (
           <li class="flex flex-col gap-3 border-b border-rule py-6 md:px-6 md:max-xl:odd:pl-0 md:max-xl:even:pr-0 md:even:border-l xl:border-l xl:first:border-l-0 xl:first:pl-0 xl:last:pr-0">
             <h3 class="h3-caps">{service.cardTitle.split('|').map((line) => <span class="block">{line}</span>)}</h3>
-            <p class="flex-1">{service.summary}</p>
-            <a href={service.href} class="link flex min-h-11 items-center">{service.status === 'upcoming' ? 'See service status' : 'View service scope'}</a>
+            <p class="flex-1">{service.homeSummary}</p>
+            <a href={service.href} class="link flex min-h-11 items-center">{service.cardLink}</a>
           </li>
         ))}
       </ul>
@@ -77,12 +77,42 @@ const aboutPhoto = toPhoto(about.photo)!;
 
   <section aria-labelledby="why-title" class="bg-cream">
     <div class="wrap section grid gap-8 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <p class="eyebrow text-crimson">{why.eyebrow}</p>
-        <h2 id="why-title" class="h2 mt-3">{why.heading}</h2>
-        <p class="mt-5 max-w-[24rem]">{why.text}</p>
-      </div>
+      <h2 id="why-title" class="h2 max-w-[28rem]">{why.heading}</h2>
       <Why />
     </div>
   </section>
+
+  <section aria-labelledby="who-title">
+    <div class="wrap section">
+      <h2 id="who-title" class="h2">{audiences.heading}</h2>
+      <ul class="mt-8 grid gap-x-16 gap-y-8 border-t border-rule pt-8 md:grid-cols-2">
+        {audiences.items.map((item) => (
+          <li>
+            <h3 class="h3">{item.title}</h3>
+            <p class="mt-2 max-w-[34rem]">{item.text}</p>
+            <ul class="flex flex-wrap gap-x-6">
+              {item.links.map((link) => <li><a href={link.href} class="link flex min-h-11 items-center">{link.label}</a></li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="story-title" class="bg-cream">
+    <div class="wrap section grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <figure class="max-lg:order-2">
+        <Image src={storyPhoto.src} alt={storyPhoto.alt} widths={[640, 960, 1200]} sizes="(min-width: 1024px) 55vw, 100vw" class="aspect-[16/10] w-full object-cover" />
+        {storyCaption && <figcaption class="mt-3">{storyCaption}</figcaption>}
+      </figure>
+      <div>
+        <p class="eyebrow text-crimson">{story.eyebrow}</p>
+        <h2 id="story-title" class="h2 mt-3">{story.heading}</h2>
+        <p class="mt-5 max-w-[34rem]">{story.text}</p>
+        <a href="/about/" class="btn mt-7">{story.button} <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <Testimonial who="tom" />
 </PageLayout>

@@ -19,3 +19,14 @@ export function imageFile(path: string): ImageMetadata {
 export function toPhoto(entry?: { src?: string | null; alt?: string } | null): Photo | undefined {
   return entry?.src ? { src: imageFile(entry.src), alt: entry.alt?.trim() ?? '' } : undefined;
 }
+
+/**
+ * Like toPhoto, but gives nothing back when the file has not been added yet.
+ * The extension does not matter: kitchen.jpg, kitchen.webp and kitchen.png all match.
+ */
+export function toPhotoIfPresent(entry?: { src?: string | null; alt?: string } | null): Photo | undefined {
+  if (!entry?.src) return undefined;
+  const base = entry.src.replace(/\.\w+$/, '');
+  const key = Object.keys(files).find((path) => path.replace(/\.\w+$/, '') === base);
+  return key ? { src: files[key], alt: entry.alt?.trim() ?? '' } : undefined;
+}

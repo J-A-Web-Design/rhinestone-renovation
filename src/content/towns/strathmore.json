@@ -1,11 +1,10 @@
 {
   "name": "Strathmore",
   "order": 7,
-  "intro": "",
+  "intro": "Strathmore is east of Calgary. We support renovation and construction projects in town and the surrounding area.",
   "localDetail": "",
   "nearby": [
     "chestermere",
-    "calgary",
-    "high-river"
+    "calgary"
   ]
 }

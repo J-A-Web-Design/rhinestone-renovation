@@ -2,13 +2,14 @@
 // One template for every service page, fed by src/content/services/*.json
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import Steps from '../../components/Steps.astro';
 import Faq from '../../components/Faq.astro';
+import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
+import Testimonial from '../../components/Testimonial.astro';
 import { services, type Service } from '../../data/services';
 import { townList } from '../../data/towns';
-import { shared } from '../../data/content';
-import { inquiry } from '../../data/site';
+import { business, inquiry } from '../../data/site';
+import { toPhotoIfPresent } from '../../data/images';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { service: service.slug }, props: { service } }));
@@ -19,43 +20,125 @@ interface Props {
 }
 const { service } = Astro.props;
 const upcoming = service.status === 'upcoming';
-const faqs = [...service.faqs, shared.quoteFaq];
+const others = services.filter((item) => item.slug !== service.slug);
+const gallery = service.gallery.items
+  .map((item) => ({ photo: toPhotoIfPresent(item.photo), caption: item.caption }))
+  .filter((item): item is { photo: NonNullable<typeof item.photo>; caption: string } => Boolean(item.photo));
+const action = upcoming ? inquiry.safety : inquiry.quote;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  description: service.seo.description,
+  url: new URL(service.href, Astro.site).href,
+  provider: { '@type': 'ProfessionalService', name: business.name, url: Astro.site!.href },
+  areaServed: townList.map((town) => ({ '@type': 'City', name: `${town.name}, Alberta` })),
+};
 ---
 
-<PageLayout title={`${service.name} | Rhinestone Renovation Services Inc.`} description={service.seoDescription}>
-  <PageHero eyebrow="Services" heading={service.name} crumbs={[{ label: 'Services', href: '/services/' }, { label: service.name }]}>
-    <p>{service.heroText}</p>
-    <a slot="actions" href={upcoming ? '/contact/' : inquiry.quote} class="btn">{upcoming ? 'Ask About Timing' : 'Request a Quote'} <Icon name="arrow" /></a>
+<PageLayout
+  title={service.seo.title}
+  description={service.seo.description}
+  schema={[schema]}
+  ctaProps={{ buttons: [{ label: service.ctaButton, href: action }] }}
+>
+  <PageHero eyebrow={service.eyebrow} heading={service.heading} badge={service.badge} crumbs={[{ label: 'Services', href: '/services/' }, { label: service.name }]}>
+    {service.intro.map((paragraph) => <p>{paragraph}</p>)}
+    <a slot="actions" href={action} class="btn">{service.ctaButton} <Icon name="arrow" /></a>
   </PageHero>
 
-  <section aria-label="Scope">
-    <div class="wrap section grid gap-10 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <h2 class="h2">What is included</h2>
-        <ul class="mt-5 list-disc space-y-1 pl-5 marker:text-plum">
-          {service.included.map((item) => <li>{item}</li>)}
-        </ul>
-        {service.includedNote && <p class="mt-5 max-w-[30rem]">{service.includedNote}</p>}
+  {service.sections.map((section, i) => (
+    <section aria-labelledby={`section-${i}`} class={i % 2 === 1 ? 'bg-cream' : ''}>
+      <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <h2 id={`section-${i}`} class="h2">{section.heading}</h2>
+        <div class="max-w-[40rem] space-y-4">
+          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {section.bullets.length > 0 && (
+            <ul class="list-disc space-y-1 pl-5 marker:text-plum">
+              {section.bullets.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+          {section.items.length > 0 && section.itemsStyle === 'steps' && (
+            <ol class="border-t border-rule">
+              {section.items.map((item) => (
+                <li class="flex items-start gap-3 border-b border-rule py-4">
+                  <Icon name="arrow" class="mt-1 flex-none text-crimson" />
+                  <div>
+                    <h3 class="h3">{item.title}</h3>
+                    <p class="mt-1">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+          {section.items.length > 0 && section.itemsStyle !== 'steps' && (
+            <dl class="border-t border-rule">
+              {section.items.map((item) => (
+                <div class="border-b border-rule py-4">
+                  <dt class="font-bold">{item.title}</dt>
+                  <dd class="mt-1">{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {section.note && <p>{section.note}</p>}
+        </div>
       </div>
-      <div>
-        <h2 class="h2">Who we work with</h2>
-        <ul class="mt-5 list-disc space-y-1 pl-5 marker:text-plum">
-          {service.who.map((item) => <li>{item}</li>)}
+    </section>
+  ))}
+
+  {gallery.length > 0 && (
+    <section aria-labelledby="gallery-title" class="border-t border-rule">
+      <div class="wrap section">
+        <h2 id="gallery-title" class="h2">{service.gallery.heading}</h2>
+        <ul class="mt-8 grid gap-8 sm:grid-cols-2">
+          {gallery.map((item) => (
+            <li>
+              <Image src={item.photo.src} alt={item.photo.alt} widths={[480, 720, 960]} sizes="(min-width: 640px) 45vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+              <p class="mt-3">{item.caption}</p>
+            </li>
+          ))}
         </ul>
+        <a href="/projects/" class="link mt-6 flex min-h-11 items-center">{service.gallery.link}</a>
       </div>
+    </section>
+  )}
+
+  {service.showLegacyLink && (
+    <section aria-label="Earlier work" class="border-t border-rule">
+      <div class="wrap py-8">
+        <p>See earlier tile work on our legacy portfolio, <a href={business.legacy.url} class="link">{business.legacy.label}</a>.</p>
+      </div>
+    </section>
+  )}
+
+  {service.testimonial && <Testimonial who={service.testimonial} />}
+
+  {service.faqs.length > 0 && <Faq items={service.faqs} />}
+
+  <section aria-labelledby="other-title" class={service.faqs.length > 0 ? 'bg-cream' : 'border-t border-rule bg-cream'}>
+    <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <h2 id="other-title" class="h2">Our other services</h2>
+      <ul class="max-w-[40rem] border-t border-rule">
+        {others.map((item) => (
+          <li class="border-b border-rule py-3">
+            <a href={item.href} class="link flex min-h-11 items-center">{item.name}</a>
+            <p>{item.summary}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
-
-  <Steps />
 
   <section aria-labelledby="where-title">
     <div class="wrap section">
       <h2 id="where-title" class="h2">Where we work</h2>
       <ul class="mt-6 flex flex-wrap gap-x-6">
         {townList.map((town) => <li><a href={town.href} class="link flex min-h-11 items-center">{town.name}</a></li>)}
+        <li><a href="/service-areas/" class="link flex min-h-11 items-center">All service areas</a></li>
+        <li><a href="/contact/" class="link flex min-h-11 items-center">Contact us</a></li>
       </ul>
     </div>
   </section>
-
-  <Faq items={faqs} />
 </PageLayout>

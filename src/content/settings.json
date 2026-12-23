@@ -4,6 +4,32 @@
   "base": "Calgary, Alberta",
   "phone": "403-650-8240",
   "email": "brooke@rhinestoneyyc.ca",
-  "footerBlurb": "Renovation and construction support in Greater Calgary.",
-  "serviceArea": "Calgary and surrounding communities"
+  "footerBlurb": "Female-founded. Supporting women in the trades. Proudly serving Calgary and surrounding communities.",
+  "serviceArea": "Proudly serving Calgary and surrounding communities.",
+  "hours": [
+    "Monday to Friday, 8:00 AM to 8:00 PM Mountain Time",
+    "Saturday by appointment",
+    "Sunday and statutory holidays closed",
+    "Project hours vary by contract. Early, evening, weekend or holiday work can be arranged in advance."
+  ],
+  "social": [
+    {
+      "label": "LinkedIn",
+      "handle": "RHINESTONE Inc.",
+      "url": ""
+    },
+    {
+      "label": "Facebook",
+      "handle": "RhinestoneYYC",
+      "url": ""
+    },
+    {
+      "label": "Instagram",
+      "handle": "@rhinestoneyyc",
+      "url": "https://www.instagram.com/rhinestoneyyc/"
+    }
+  ],
+  "legacyLabel": "@rhinestonetiling on Instagram",
+  "legacyUrl": "https://www.instagram.com/rhinestonetiling/",
+  "founderLinkedIn": ""
 }

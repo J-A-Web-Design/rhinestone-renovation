@@ -1,34 +1,41 @@
 {
   "cta": {
-    "heading": "Bring us into your next project",
-    "text": "Tell us what needs doing, where the site is and when you need the work done.",
-    "button": "Partner With Us"
+    "heading": "Every project starts with a conversation.",
+    "text": "We offer complimentary consultations, site visits and estimates. Tell us about your project and we will reply within one business day.",
+    "primary": "Request a Quote",
+    "secondary": "Invite Us to Bid"
   },
   "why": {
     "points": [
-      { "title": "Trade experience shapes the scope", "text": "Our tile-setting roots inform how we plan finish work, from where materials meet to what gets checked in the final walkthrough." },
-      { "title": "Deficiencies tracked by location", "text": "Walkthrough notes and photos show what needs attention and where. Rechecks confirm which items are ready to close." },
-      { "title": "Final cleaning timed for handover", "text": "We coordinate post-construction cleaning around final walkthroughs and turnover so spaces are ready for owners or occupants." }
+      {
+        "title": "Trade experience shapes the scope",
+        "text": "We started as a tile-setting business in 2018. We know how materials, surfaces and trades interact, and we plan around it."
+      },
+      {
+        "title": "Deficiencies tracked by location",
+        "text": "Every issue gets a photo, a precise location, a trade and a status, in the format your team already uses."
+      },
+      {
+        "title": "Cleaning timed to handover",
+        "text": "We clean after the dust-generating trades finish and before your walkthrough, then touch up after corrections."
+      },
+      {
+        "title": "Run by a project manager",
+        "text": "Your work is managed by a PMP-certified founder who has coordinated tile scopes on major Calgary developments."
+      }
     ]
   },
-  "quoteFaq": {
-    "question": "What do I include in a quote request?",
-    "answer": "Your site location, expected dates and the work you need quoted. For bids, include the submission deadline."
-  },
   "faqHeading": "Frequently asked questions",
-  "steps": {
-    "heading": "How it works",
-    "items": [
-      { "title": "Share the scope", "text": "Tell us the site location, dates and the work you need." },
-      { "title": "Get a quote", "text": "" },
-      { "title": "Work through to handover", "text": "" }
-    ],
-    "note": "[Brooke to confirm steps]"
-  },
-  "whoWeWorkWith": [
-    "General and prime contractors",
-    "Residential and commercial developers",
-    "Property managers and real estate professionals",
-    "Homeowners and business owners"
-  ]
+  "testimonials": {
+    "tom": {
+      "heading": "Trusted by clients and contractors",
+      "quote": "[Tom's recommendation goes here. Needs the text and Tom's permission to publish.]",
+      "attribution": "[Tom, role and company]"
+    },
+    "donna": {
+      "heading": "What a client says",
+      "quote": "[Donna's Google review goes here, with her five stars, \"Tile work replacement\" and the five attributes, shown as the review displays them. Needs the review text.]",
+      "attribution": "[Donna, Google review]"
+    }
+  }
 }

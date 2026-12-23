@@ -39,6 +39,9 @@
   .eyebrow { @apply font-body text-[0.8125rem] font-bold uppercase tracking-[0.16em]; }
 
   .display { @apply font-display text-[2.75rem] font-semibold uppercase leading-[1.1] sm:text-6xl lg:text-[5rem]; }
+  /* Inner-page hero text: 40px on phones, 72px at most on desktop. Balanced wrapping only from 768px up. */
+  .display-inner { @apply font-display font-semibold uppercase; font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height: 1.05; text-wrap: pretty; }
+  @media (min-width: 48rem) { .display-inner { text-wrap: balance; } }
   .h2 { @apply font-display text-4xl font-semibold uppercase leading-[1.1] lg:text-[2.75rem]; }
   .h3-caps { @apply font-display text-[1.5rem] font-semibold uppercase leading-[1.2]; }
   .h3 { @apply font-display text-[1.5rem] font-medium leading-[1.2]; }
@@ -54,6 +57,7 @@
   .link-light { @apply underline underline-offset-4 decoration-1; }
   .link-light:hover { @apply decoration-2; }
 
+  .badge-light { @apply inline-flex items-center bg-white px-3 py-1.5 font-semibold text-maroon; }
   .badge { @apply inline-flex items-center bg-plum px-3 py-1.5 font-semibold text-white; }
 
   .mobile-menu {

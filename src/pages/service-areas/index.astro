@@ -1,11 +1,16 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { areasPage as page } from '../../data/content';
+import { areasPage as page, fill } from '../../data/content';
 import { townList } from '../../data/towns';
+import { inquiry } from '../../data/site';
 ---
 
-<PageLayout title={page.seo.title} description={page.seo.description}>
+<PageLayout
+  title={page.seo.title}
+  description={page.seo.description}
+  ctaProps={{ heading: page.cta.heading, text: page.cta.text, buttons: [{ label: page.cta.button, href: inquiry.quote }] }}
+>
   <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Service areas' }]}>
     <p>{page.text}</p>
   </PageHero>
@@ -16,7 +21,7 @@ import { townList } from '../../data/towns';
         {townList.map((town) => (
           <li class="border border-rule bg-cream p-6 lg:px-7 lg:py-8">
             <h2 class="h3-caps lg:text-[2rem]">{town.name}</h2>
-            <a href={town.href} class="link mt-3 flex min-h-11 items-center">View {town.name}</a>
+            <a href={town.href} class="link mt-3 flex min-h-11 items-center">{fill(page.cardLink, { town: town.name })}</a>
           </li>
         ))}
       </ul>

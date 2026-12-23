@@ -1,15 +1,109 @@
 {
   "seo": {
-    "title": "Projects | Rhinestone Renovation Services Inc.",
-    "description": "Stock photography illustrating Rhinestone service scopes. It does not show completed Rhinestone projects."
+    "title": "Experience and Past Work | Rhinestone Calgary",
+    "description": "Experience behind Rhinestone: tile scopes on major Calgary developments and a legacy portfolio of tile feature walls, backsplashes and renovations."
   },
-  "eyebrow": "Projects",
-  "heading": "A closer look at the work",
-  "text": "This preview uses stock photography to illustrate service scopes. It does not represent completed Rhinestone projects.",
-  "button": "Request a Quote",
-  "items": [
-    { "title": "Interior finishes", "text": "A visual reference for working with tile, flooring and millwork in existing spaces.", "photo": { "src": "/src/assets/photos/interior-finishes.jpg", "alt": "Open-plan dining area with a black table, grey chairs and a staircase beside a tiled concrete-look wall." } },
-    { "title": "Turnover-ready spaces", "text": "A visual reference for the clean, finished condition a space needs before occupancy.", "photo": { "src": "/src/assets/photos/turnover-ready.jpg", "alt": "Bright living room with a grey sofa and coffee table, a timber staircase and tall windows, with a dog resting on the floor." } },
-    { "title": "Project planning", "text": "A visual reference for coordinating scope and tracking details through to handover.", "photo": { "src": "/src/assets/photos/project-planning.jpg", "alt": "A person sketching a building section on a drawing sheet, with a scale ruler beside it." } }
-  ]
+  "eyebrow": "Our experience and past work",
+  "heading": "Real work, with the receipts to come.",
+  "text": "Rhinestone Renovation Services Inc. was incorporated in December 2026. The work below comes from Brooke's career and from Rhinestone Tiling, the independent business she began in 2018. Photos and case studies from new projects will be added throughout 2027.",
+  "commercial": {
+    "heading": "Commercial experience",
+    "note": "Earlier employment, not Rhinestone contracts.",
+    "items": [
+      {
+        "title": "Brentwood Village BRIO, Calgary",
+        "text": "A 12-storey, 163-unit, 240,000 square foot mixed-use apartment building. Brooke coordinated the tile scope as a project coordinator."
+      },
+      {
+        "title": "Rhapsody (now Aria), University District, Calgary",
+        "text": "A 288-unit apartment complex. Brooke coordinated the tile scope as a project coordinator."
+      }
+    ]
+  },
+  "legacy": {
+    "heading": "Legacy tile portfolio",
+    "text": "Rhinestone Tiling, 2018 onward.",
+    "photoLabel": "Photo to come",
+    "featured": {
+      "heading": "Diamond tile kitchen, living room and vanity",
+      "items": [
+        {
+          "photo": {
+            "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
+            "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter."
+          },
+          "caption": "Diamond tile feature wall around a kitchen window. Tile installation by Rhinestone Tiling, [YEAR]."
+        },
+        {
+          "photo": {
+            "src": "/src/assets/photos/kitchen-backsplash-wide-view-calgary.jpg",
+            "alt": "Bright white kitchen with an island, gas range and a diamond tile wall beside the window."
+          },
+          "caption": "The same kitchen, wider view."
+        },
+        {
+          "photo": {
+            "src": "/src/assets/photos/kitchen-diamond-tile-accent-wall.jpg",
+            "alt": "White kitchen with a black refrigerator and an island with shelves, diamond tile visible by the window."
+          },
+          "caption": "Diamond tile accent wall beyond the island."
+        },
+        {
+          "photo": {
+            "src": "/src/assets/photos/diamond-tile-vanity-backsplash.jpg",
+            "alt": "Bathroom vanity with a framed mirror and a diamond tile splash."
+          },
+          "caption": "Matching diamond tile at the bathroom vanity, [YEAR]."
+        },
+        {
+          "photo": {
+            "src": "/src/assets/photos/tile-fireplace-surround-living-room.jpg",
+            "alt": "Living room with a gas fireplace in dark tile, built-in shelves and a wall-mounted TV."
+          },
+          "caption": "Fireplace tile, [CONFIRM THIS IS BROOKE'S WORK]."
+        }
+      ]
+    },
+    "second": {
+      "heading": "Gray subway tile kitchen",
+      "items": [
+        {
+          "photo": {
+            "src": "/src/assets/photos/gray-subway-tile-backsplash-1.jpg",
+            "alt": "Dark gray glossy subway tile backsplash behind a black countertop with white cabinets above."
+          },
+          "caption": "Glossy gray ceramic subway tile backsplash. Tile installation by Rhinestone Tiling, [YEAR]."
+        },
+        {
+          "photo": {
+            "src": "/src/assets/photos/gray-subway-tile-backsplash-2.jpg",
+            "alt": "Dark gray glossy subway tile backsplash behind a black countertop with white cabinets above."
+          },
+          "caption": ""
+        },
+        {
+          "photo": {
+            "src": "/src/assets/photos/gray-subway-tile-backsplash-3.jpg",
+            "alt": "Dark gray glossy subway tile backsplash behind a black countertop with white cabinets above."
+          },
+          "caption": ""
+        }
+      ]
+    },
+    "more": {
+      "heading": "Still to come",
+      "items": [
+        "Cork penny-round mosaic feature wall in a wine cellar [PHOTO, YEAR]",
+        "Hexagon fireplace feature wall [PHOTO, YEAR]",
+        "Natural stone feature wall [PHOTO, YEAR]"
+      ]
+    },
+    "linkLead": "More on",
+    "linkTail": "(legacy portfolio on Instagram)."
+  },
+  "coming": {
+    "heading": "Coming in 2027",
+    "text": "New project case studies and client recommendations as Rhinestone grows. Want to be one of them?",
+    "button": "Request a Quote"
+  }
 }

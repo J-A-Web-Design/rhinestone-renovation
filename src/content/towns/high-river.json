@@ -1,11 +1,10 @@
 {
   "name": "High River",
   "order": 6,
-  "intro": "",
+  "intro": "High River is south of Calgary along Highway 2. We cover it for renovations, construction cleaning and deficiency walkthroughs.",
   "localDetail": "",
   "nearby": [
     "okotoks",
-    "calgary",
-    "strathmore"
+    "calgary"
   ]
 }

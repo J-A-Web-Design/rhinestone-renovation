@@ -4,30 +4,90 @@ import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { projects as page } from '../data/content';
-import { toPhoto } from '../data/images';
-import { inquiry } from '../data/site';
+import { toPhotoIfPresent } from '../data/images';
+import { business, inquiry } from '../data/site';
+
+const { commercial, legacy, coming } = page;
+const withPhoto = (items: { photo: { src: string; alt: string }; caption: string }[]) =>
+  items.map((item) => ({ ...item, image: toPhotoIfPresent(item.photo) }));
+const featured = withPhoto(legacy.featured.items);
+const second = withPhoto(legacy.second.items);
 ---
 
 <PageLayout title={page.seo.title} description={page.seo.description} cta={false}>
   <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Projects' }]}>
     <p>{page.text}</p>
-    <a slot="actions" href={inquiry.quote} class="btn">{page.button} <Icon name="arrow" /></a>
   </PageHero>
 
-  <section aria-label="Project references">
+  <section aria-labelledby="commercial-title">
     <div class="wrap section">
-      <ul class="grid gap-10 lg:grid-cols-3 lg:gap-8">
-        {page.items.map((item) => {
-          const photo = toPhoto(item.photo)!;
-          return (
-            <li>
-              <Image src={photo.src} alt={photo.alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 33vw, 100vw" class="aspect-[4/3] w-full object-cover" />
-              <h2 class="h3-caps mt-4 lg:text-[1.75rem]">{item.title}</h2>
-              <p class="mt-1">{item.text}</p>
-            </li>
-          );
-        })}
+      <h2 id="commercial-title" class="h2">{commercial.heading}</h2>
+      <p class="mt-3 font-semibold">{commercial.note}</p>
+      <ul class="mt-8 grid gap-8 border-t border-rule pt-8 lg:grid-cols-2 lg:gap-16">
+        {commercial.items.map((item) => (
+          <li>
+            <h3 class="h3">{item.title}</h3>
+            <p class="mt-2 max-w-[34rem]">{item.text}</p>
+          </li>
+        ))}
       </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="legacy-title" class="bg-cream">
+    <div class="wrap section">
+      <h2 id="legacy-title" class="h2">{legacy.heading}</h2>
+      <p class="mt-3 font-semibold">{legacy.text}</p>
+
+      <h3 class="h3-caps mt-10 lg:text-[1.75rem]">{legacy.featured.heading}</h3>
+      <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {featured.map((item, i) => (
+          <li class:list={[i === 0 && 'sm:col-span-2 lg:col-span-3 lg:max-w-[48rem]']}>
+            {item.image ? (
+              <Image src={item.image.src} alt={item.image.alt} widths={[480, 720, 960, 1280]} sizes={i === 0 ? '(min-width: 1024px) 48rem, 100vw' : '(min-width: 1024px) 30vw, 100vw'} loading={i === 0 ? 'eager' : 'lazy'} class="aspect-[4/3] w-full object-cover" />
+            ) : (
+              <div class="flex aspect-[4/3] w-full items-center justify-center bg-plum font-semibold text-white">{legacy.photoLabel}</div>
+            )}
+            <p class="mt-3">{item.caption}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="h3-caps mt-14 lg:text-[1.75rem]">{legacy.second.heading}</h3>
+      <ul class="mt-6 grid gap-6 sm:grid-cols-3">
+        {second.map((item) => (
+          <li>
+            {item.image ? (
+              <Image src={item.image.src} alt={item.image.alt} widths={[400, 600]} sizes="(min-width: 640px) 600px, 100vw" class="aspect-[4/3] w-full max-w-[600px] object-cover" />
+            ) : (
+              <div class="flex aspect-[4/3] w-full items-center justify-center bg-plum font-semibold text-white">{legacy.photoLabel}</div>
+            )}
+            {item.caption && <p class="mt-3">{item.caption}</p>}
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="h3-caps mt-14 lg:text-[1.75rem]">{legacy.more.heading}</h3>
+      <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {legacy.more.items.map((caption) => (
+          <li>
+            <div class="flex aspect-[4/3] w-full items-center justify-center bg-plum font-semibold text-white">{legacy.photoLabel}</div>
+            <p class="mt-3">{caption}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-10">{legacy.linkLead} <a href={business.legacy.url} class="link">{business.legacy.label}</a> {legacy.linkTail}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="coming-title" class="on-dark bg-maroon text-white">
+    <div class="wrap flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-14">
+      <div>
+        <h2 id="coming-title" class="font-display text-4xl font-semibold uppercase leading-[1.1] lg:text-[2.75rem]">{coming.heading}</h2>
+        <p class="mt-3 max-w-[34rem] text-[1.25rem] leading-normal">{coming.text}</p>
+      </div>
+      <a href={inquiry.quote} class="btn btn-light flex-none self-start lg:self-center">{coming.button} <Icon name="arrow" /></a>
     </div>
   </section>
 </PageLayout>
