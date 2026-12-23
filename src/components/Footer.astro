@@ -40,7 +40,7 @@ const tight = 'absolute inset-x-0 -top-px flex h-11 items-center hover:underline
           <ul class="mt-6 flex gap-3">
             {social.map((item) => (
               <li>
-                <a href={item.url} aria-label={`Rhinestone on ${item.label}`} class="flex size-11 items-center justify-center rounded-lg bg-rose text-plum hover:bg-white">
+                <a href={item.url} aria-label={`Rhinestone on ${item.label}`} class="flex size-11 items-center justify-center rounded-btn bg-rose text-plum hover:bg-white">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={socialIcons[item.label]} />
                 </a>
               </li>

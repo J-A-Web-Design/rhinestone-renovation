@@ -11,7 +11,7 @@ const path = Astro.url.pathname;
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<button type="button" class="flex size-11 cursor-pointer items-center justify-center bg-maroon text-white hover:bg-plum lg:hidden" aria-label="Open menu" aria-haspopup="dialog" data-menu-open>
+<button type="button" class="flex size-11 cursor-pointer rounded-btn items-center justify-center bg-maroon text-white hover:bg-plum lg:hidden" aria-label="Open menu" aria-haspopup="dialog" data-menu-open>
   <Icon name="menu" size={24} />
 </button>
 
@@ -19,7 +19,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   <div class="flex h-full flex-col overflow-y-auto px-4 pt-4 pb-6">
     <div class="flex items-center justify-between pb-4">
       <a href="/"><Logo tone="light" /></a>
-      <button type="button" class="flex size-11 cursor-pointer items-center justify-center bg-maroon text-white hover:bg-crimson" aria-label="Close menu" data-menu-close>
+      <button type="button" class="flex size-11 cursor-pointer rounded-btn items-center justify-center bg-maroon text-white hover:bg-crimson" aria-label="Close menu" data-menu-close>
         <Icon name="close" size={24} />
       </button>
     </div>

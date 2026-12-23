@@ -6,7 +6,7 @@
   --color-white: #ffffff;
   --color-maroon: #651d3c;
   --color-crimson: #ad1f4a;
-  --color-crimson-deep: #8e1840;
+  --color-crimson-deep: #821536;
   --color-plum: #2e1f2e;
   --color-cream: #f5f1e6;
   --color-rose: #d98ba9;
@@ -15,6 +15,8 @@
   --color-rule: #d8d2c8;
   --color-rule-dark: #5b4759;
   --color-field: #7a6678;
+  /* One radius for every solid button. Cards use rounded-lg (8px). */
+  --radius-btn: 6px;
 }
 
 @theme inline {
@@ -50,10 +52,10 @@
   .h3 { @apply font-display text-[1.5rem] font-medium leading-[1.2]; }
 
   /* Solid buttons only */
-  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 bg-crimson px-6 py-3 text-center font-semibold text-white; }
+  .btn { @apply inline-flex cursor-pointer items-center rounded-btn justify-center gap-2.5 bg-crimson px-6 py-3 text-center font-semibold text-white; }
   .btn:hover { background-color: var(--color-crimson-deep); }
   /* Card buttons: solid ruby, 6px corners, 48px tall. Full width on phones, hug the text from 768px. */
-  .btn-card { @apply flex min-h-12 w-full items-center justify-center rounded-md bg-crimson px-5 py-3 text-center text-[1.125rem] font-semibold text-white no-underline md:inline-flex md:w-auto; }
+  .btn-card { @apply flex min-h-12 w-full items-center justify-center rounded-btn bg-crimson px-5 py-3 text-center text-[1.125rem] font-semibold text-white no-underline md:inline-flex md:w-auto; }
   .btn-card:hover, .btn-card:focus-visible { background-color: var(--color-crimson-deep); }
   .btn-card:focus-visible { outline: 3px solid var(--color-plum); outline-offset: 2px; }
   .btn-light { @apply bg-white text-maroon; }
