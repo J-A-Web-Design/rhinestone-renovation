@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import Icon from '../components/Icon.astro';
 import Card from '../components/Card.astro';
+import CardButton from '../components/CardButton.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import Why from '../components/Why.astro';
 import Testimonial from '../components/Testimonial.astro';
@@ -97,7 +98,7 @@ const professionalService = {
           <Card tag="li" class="flex flex-col gap-3">
             <h3 class="h3-caps">{service.cardTitle.split('|').map((line) => <span class="block">{line}</span>)}</h3>
             <p class="flex-1">{service.homeSummary}</p>
-            <a href={service.href} class="link flex min-h-11 items-center">{service.cardLink}</a>
+            <CardButton href={service.href} class="md:self-start">{service.cardLink}</CardButton>
           </Card>
         ))}
       </ul>

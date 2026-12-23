@@ -285,7 +285,8 @@ export default config({
         heading: text('Large line'),
         intro: list('Opening paragraphs', 'Paragraph'),
         tagline: list('Two lines under the opening', 'Line'),
-        pullQuote: long('Large quote at the top'),
+        heroPhoto: slot('Photo beside the opening text', 'For example: Photo: portrait of Brooke (add file)'),
+        pullQuote: long('Large quote'),
         story: fields.object(
           {
             heading: text('Heading'),
@@ -297,7 +298,7 @@ export default config({
               description: 'The paragraph that begins "As an autistic entrepreneur" is [Brooke to confirm before launch].',
               itemLabel: (props) => props.value.slice(0, 40) || 'Paragraph',
             }),
-            quote: long('Large quote after the story'),
+            quote: text('Quote after the story'),
             photo: slot('Photo', 'For example: Photo: diamond tile kitchen, 2018 (add file)'),
             caption: text('Photo caption'),
           },
@@ -313,7 +314,6 @@ export default config({
           },
           { label: 'Four pillars' },
         ),
-        how: fields.object({ heading: text('Heading'), items: list('Sayings', 'Saying') }, { label: 'How we work' }),
         meaning: fields.object({ heading: text('Heading'), items: titled('Items'), closing: text('Closing line') }, { label: 'What the name means' }),
         mission: fields.object(
           { heading: text('Heading'), text: long('Text') },
@@ -323,12 +323,24 @@ export default config({
           { heading: text('Heading'), text: long('Text') },
           { label: 'Vision [Brooke to confirm before launch]' },
         ),
-        credentials: fields.object({ heading: text('Heading'), items: list('Credentials', 'Item') }, { label: 'Experience and credentials' }),
+        credentials: fields.object(
+          {
+            heading: text('Heading'),
+            highlights: fields.array(
+              fields.object({ big: text('Big line'), label: text('Small label') }),
+              { label: 'Highlight cards (three, burgundy)', itemLabel: (props) => props.fields.big.value || 'Highlight' },
+            ),
+            details: list('Detail cards (four, ivory)', 'Detail'),
+          },
+          { label: 'Experience and credentials' },
+        ),
         today: fields.object({ heading: text('Heading'), text: long('Text'), link: text('Link text') }, { label: 'Who we are today' }),
         founder: fields.object(
           {
+            eyebrow: text('Small line above the name'),
             name: text('Name'),
             role: text('Role'),
+            quote: long('Quote under the name'),
             portrait: slot('Portrait', 'For example: Photo: portrait of Brooke (add file)'),
             linkLabel: text('LinkedIn link text'),
           },

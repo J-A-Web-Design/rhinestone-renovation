@@ -10,6 +10,7 @@
   --color-plum: #2e1f2e;
   --color-cream: #f5f1e6;
   --color-rose: #d98ba9;
+  --color-blush: #e9dce3;
   --color-mist: #ebebeb;
   --color-rule: #d8d2c8;
   --color-rule-dark: #5b4759;
@@ -51,6 +52,10 @@
   /* Solid buttons only */
   .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 bg-crimson px-6 py-3 text-center font-semibold text-white; }
   .btn:hover { background-color: var(--color-crimson-deep); }
+  /* Card buttons: solid ruby, 6px corners, 48px tall. Full width on phones, hug the text from 768px. */
+  .btn-card { @apply flex min-h-12 w-full items-center justify-center rounded-md bg-crimson px-5 py-3 text-center text-[1.125rem] font-semibold text-white no-underline md:inline-flex md:w-auto; }
+  .btn-card:hover, .btn-card:focus-visible { background-color: var(--color-crimson-deep); }
+  .btn-card:focus-visible { outline: 3px solid var(--color-plum); outline-offset: 2px; }
   .btn-light { @apply bg-white text-maroon; }
   .btn-light:hover { background-color: var(--color-cream); }
 

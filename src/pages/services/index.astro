@@ -3,6 +3,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import Card from '../../components/Card.astro';
+import CardButton from '../../components/CardButton.astro';
 import { servicesPage as page } from '../../data/content';
 import { services } from '../../data/services';
 import { inquiry } from '../../data/site';
@@ -24,22 +25,20 @@ import { inquiry } from '../../data/site';
         {services.map((service) => (
           <Card tag="li" class="grid gap-4 lg:grid-cols-2 lg:gap-8 lg:px-10">
             <h2 class="h3-caps lg:text-[1.75rem]">{service.name}</h2>
-            <div>
+            <div class="flex flex-col">
               <p>{service.summary}</p>
               {service.highlights.length > 0 && (
                 <ul class="mt-3 list-disc space-y-1 pl-5 marker:text-plum">
                   {service.highlights.map((item) => <li>{item}</li>)}
                 </ul>
               )}
-              {service.status === 'upcoming' ? (
-                <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <span class="badge">{page.rows.upcomingLabel}</span>
-                  <a href={inquiry.safety} class="link flex min-h-11 items-center">{page.rows.timingLink}</a>
-                </div>
-              ) : (
-                <a href={inquiry.quote} class="link mt-2 flex min-h-11 items-center">{page.rows.quoteLink}</a>
-              )}
-              <a href={service.href} class="link flex min-h-11 items-center">{page.rows.detailsLink}</a>
+              {service.status === 'upcoming' && <span class="badge mt-3 self-start">{page.rows.upcomingLabel}</span>}
+              <div class="mt-auto flex flex-col gap-3 pt-5 md:flex-row md:flex-wrap">
+                {service.status === 'upcoming'
+                  ? <CardButton href={inquiry.safety}>{page.rows.timingLink}</CardButton>
+                  : <CardButton href={inquiry.quote}>{page.rows.quoteLink}</CardButton>}
+                <CardButton href={service.href}>{page.rows.detailsLink}</CardButton>
+              </div>
             </div>
           </Card>
         ))}

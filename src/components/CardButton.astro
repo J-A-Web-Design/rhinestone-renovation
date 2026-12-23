@@ -1,0 +1,11 @@
+---
+// The one solid button used at the bottom of service cards (Home and Services page).
+// Style lives in global.css as .btn-card. Full width on phones, hugs the text from 768px.
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className } = Astro.props;
+---
+
+<a href={href} class:list={['btn-card', className]}><slot /></a>

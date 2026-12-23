@@ -21,7 +21,14 @@ const display = tail && tail[1].length + tail[2].length <= 16 ? heading.replace(
     <h1 class="eyebrow mt-4 text-rose lg:mt-8">{eyebrow}</h1>
     {badge && <p class="badge-light mt-4">{badge}</p>}
     <p class="display-inner mt-4 max-w-[62rem]">{display}</p>
-    {Astro.slots.has('default') && (
+    {Astro.slots.has('media') ? (
+      <div class="mt-5 grid gap-8 lg:grid-cols-[42.5rem_30rem] lg:items-start lg:gap-20">
+        <div class="space-y-4 text-[1.25rem] leading-normal">
+          <slot />
+        </div>
+        <div class="lg:mt-6"><slot name="media" /></div>
+      </div>
+    ) : Astro.slots.has('default') && (
       <div class="mt-5 max-w-[40rem] space-y-4 text-[1.25rem] leading-normal">
         <slot />
       </div>

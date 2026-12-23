@@ -23,13 +23,13 @@
       "As an autistic entrepreneur, I also recognize the value of my attention to detail, pattern recognition, systems thinking and eye for aesthetics, particularly in quality control and deficiency management.",
       "That is how Rhinestone Tiling grew into Rhinestone Renovation Services Inc., where all of those paths meet."
     ],
-    "quote": "My first proof of concept was making a living in the trades. The next is building a company for more women to do the same.",
     "photo": {
       "src": "/src/assets/photos/diamond-tile-kitchen-backsplash-calgary.jpg",
       "alt": "Kitchen window framed by a feature wall of diamond tiles in gray, taupe and cream above a white quartz counter.",
       "label": "Photo: diamond tile kitchen, 2018 (add file)"
     },
-    "caption": "Diamond tile feature wall, Rhinestone Tiling, 2018."
+    "caption": "Diamond tile feature wall, Rhinestone Tiling, 2018.",
+    "quote": "My first proof of concept was making a living in the trades. The next is building a company for more women to do the same."
   },
   "meaning": {
     "heading": "What the name means",
@@ -80,10 +80,21 @@
   },
   "credentials": {
     "heading": "Experience and credentials",
-    "items": [
-      "Project Management Professional (PMP), awarded August 2023",
-      "Construction industry experience since 2017",
-      "Rhinestone Tiling established 2018",
+    "highlights": [
+      {
+        "big": "Awarded August 2023",
+        "label": "Project Management Professional (PMP)"
+      },
+      {
+        "big": "Since 2017",
+        "label": "Construction industry experience"
+      },
+      {
+        "big": "Established 2018",
+        "label": "Rhinestone Tiling"
+      }
+    ],
+    "details": [
       "Commercial project coordination on multi-unit residential developments",
       "Residential and commercial tile installation",
       "Alberta Construction Safety Association (ACSA) training",
@@ -103,7 +114,9 @@
       "alt": "Brooke Larsh, founder of Rhinestone, smiling slightly at the camera. She has long brown hair and wears a brown and cream knit top.",
       "label": "Photo: portrait of Brooke (add file)"
     },
-    "linkLabel": "Brooke's LinkedIn profile"
+    "linkLabel": "Brooke's LinkedIn profile",
+    "eyebrow": "Founder",
+    "quote": "My first proof of concept was making a living in the trades. The next is building a company for more women to do the same."
   },
   "cta": {
     "heading": "Want to work with us, or work for us?",
@@ -120,15 +133,6 @@
     "Safer sites. Cleaner spaces. Higher standards."
   ],
   "pullQuote": "What started with a wet saw and a pink hard hat has grown into a vision for a different kind of construction company.",
-  "how": {
-    "heading": "How we work",
-    "items": [
-      "Work smarter, not harder.",
-      "Leave it better than you found it.",
-      "What do you need from me?",
-      "It's all in the details."
-    ]
-  },
   "testimonialHeading": "A professional recommendation from a former employer",
   "mission": {
     "heading": "Mission",
@@ -137,5 +141,10 @@
   "vision": {
     "heading": "Vision",
     "text": "A construction services company that proves you can be commercially successful and still hold high standards for craftsmanship, safety, environmental responsibility and ethical practice."
+  },
+  "heroPhoto": {
+    "label": "Photo: portrait of Brooke (add file)",
+    "src": "/src/assets/photos/brooke-larsh.webp",
+    "alt": "Brooke Larsh, founder of Rhinestone, smiling slightly at the camera. She has long brown hair and wears a brown and cream knit top."
   }
 }
