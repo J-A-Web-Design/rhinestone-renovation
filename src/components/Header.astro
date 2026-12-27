@@ -17,7 +17,7 @@ const menuItems = [
 <header class="sticky top-0 z-30 border-b border-rule bg-white">
   <div class="wrap flex items-center justify-between gap-4 py-3">
     <a href="/"><Logo /></a>
-    <nav aria-label="Main" class="hidden lg:block">
+    <nav aria-label="Main" class="hidden min-[1100px]:block">
       <ul class="flex items-center gap-4 xl:gap-8">
         {navLinks.map((link) => (
           <li class:list={[link.menu && 'relative']} data-dropdown={link.menu ? '' : undefined}>
@@ -49,7 +49,7 @@ const menuItems = [
         ))}
       </ul>
     </nav>
-    <a href={inquiry.quote} class="btn hidden lg:inline-flex">Request a Quote <Icon name="arrow" /></a>
+    <a href={inquiry.quote} class="btn whitespace-nowrap hidden min-[1100px]:inline-flex">Request a Quote <Icon name="arrow" /></a>
     <MobileMenu links={navLinks} items={menuItems} />
   </div>
 </header>

@@ -58,7 +58,8 @@
   .join { white-space: nowrap; }
   @media (min-width: 64rem) and (max-width: 72.75rem) { .join { white-space: normal; } }
   /* From 1024px every inner page hero uses one size: 64px, 66px line, tight tracking */
-  @media (min-width: 64rem) { .display-inner { font-size: 4rem; line-height: 4.125rem; letter-spacing: -1.15px; } }
+  /* It scales between 1024px and 1422px so each sentence stays on its own line, then holds at 64px. */
+  @media (min-width: 64rem) { .display-inner { font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.03; letter-spacing: -1.15px; } }
   .h2 { @apply font-display text-4xl font-semibold uppercase leading-[1.1] lg:text-[2.75rem]; }
   /* Photo captions: one style everywhere. Muted plum passes 4.5:1 on white and ivory. */
   .caption { @apply mt-3 text-left text-base leading-normal text-muted; font-style: normal; text-wrap: pretty; }

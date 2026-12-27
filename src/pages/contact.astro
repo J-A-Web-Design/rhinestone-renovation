@@ -7,12 +7,14 @@ import { contact as page } from '../data/content';
 import { business, inquiryTypes, phoneHref, socialLinks } from '../data/site';
 import { services } from '../data/services';
 import { townList } from '../data/towns';
+import { uploadLimitNote } from '../data/forms';
 
 const field = 'mt-2 block w-full border border-field bg-white px-4 py-3 text-plum';
 const label = 'block font-semibold';
 const group = 'mt-8 border-t border-rule pt-6';
 const groupTitle = 'h3-caps';
 const yesNo = ['Yes', 'No', 'Not sure'];
+const formError = page.errorMessage.replace('{phone}', business.phone).replace('{email}', business.email);
 ---
 
 <PageLayout title={page.seo.title} description={page.seo.description} cta={false}>
@@ -80,14 +82,15 @@ const yesNo = ['Yes', 'No', 'Not sure'];
         </div>
       </div>
 
-      <form id="inquiry-form" class="scroll-mt-24 border border-rule bg-cream p-6 lg:p-9" novalidate>
+      <form id="inquiry-form" name="inquiry" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" enctype="multipart/form-data" class="scroll-mt-24 border border-rule bg-cream p-6 lg:p-9">
+        <input type="hidden" name="form-name" value="inquiry" />
+        <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
         <h2 class="h3-caps lg:text-[2rem]">{page.formHeading}</h2>
-        <p class="mt-2">{page.formNote}</p>
 
         <div class="mt-6 grid gap-5 sm:grid-cols-2">
-          <div><label for="name" class={label}>Name</label><input id="name" name="name" type="text" autocomplete="name" class={field} /></div>
+          <div><label for="name" class={label}>Name</label><input id="name" name="name" type="text" autocomplete="name" required class={field} /></div>
           <div><label for="company" class={label}>Company (optional)</label><input id="company" name="company" type="text" autocomplete="organization" class={field} /></div>
-          <div><label for="email" class={label}>Email</label><input id="email" name="email" type="email" autocomplete="email" class={field} /></div>
+          <div><label for="email" class={label}>Email</label><input id="email" name="email" type="email" autocomplete="email" required class={field} /></div>
           <div><label for="phone" class={label}>Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" class={field} /></div>
         </div>
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
@@ -119,7 +122,7 @@ const yesNo = ['Yes', 'No', 'Not sure'];
         </div>
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
           <div><label for="timing" class={label}>Preferred timing</label><input id="timing" name="timing" type="text" class={field} /></div>
-          <div><label for="files" class={label}>Files (optional)</label><input id="files" name="files" type="file" multiple class={field} /></div>
+          <div><label for="files" class={label}>Files (optional)</label><input id="files" name="files" type="file" multiple aria-describedby="files-note" class={field} /><p id="files-note" class="mt-1">{uploadLimitNote}</p></div>
         </div>
 
         <fieldset class={group} data-group="renovations" hidden>
@@ -165,7 +168,7 @@ const yesNo = ['Yes', 'No', 'Not sure'];
           <div class="mt-5"><label for="scope" class={label}>Scope</label><textarea id="scope" name="scope" rows="3" class={field}></textarea></div>
           <div class="mt-5"><label for="access" class={label}>Site access and safety requirements</label><textarea id="access" name="access" rows="3" class={field}></textarea></div>
           <div class="mt-5"><label for="reporting" class={label}>Reporting needs</label><textarea id="reporting" name="reporting" rows="3" class={field}></textarea></div>
-          <div class="mt-5"><label for="drawings" class={label}>Drawings and finish schedules (upload)</label><input id="drawings" name="drawings" type="file" multiple class={field} /></div>
+          <div class="mt-5"><label for="drawings" class={label}>Drawings and finish schedules (upload)</label><input id="drawings" name="drawings" type="file" multiple aria-describedby="files-note" class={field} /></div>
         </fieldset>
 
         <fieldset class={group} data-group="safety" hidden>
@@ -183,13 +186,15 @@ const yesNo = ['Yes', 'No', 'Not sure'];
         </fieldset>
 
         <button type="submit" class="btn mt-6">{page.button} <Icon name="arrow" /></button>
-        <p id="form-status" role="status" class="mt-4 font-semibold" data-message={page.previewMessage}></p>
+        <p id="form-status" role="status" class="mt-4 font-semibold" data-status data-success={page.confirmation} data-error={formError} data-too-big={`Your files are over the 6 MB limit. ${formError}`}></p>
       </form>
     </div>
   </section>
 </PageLayout>
 
 <script>
+  import { wireNetlifyForm } from '../scripts/netlify-form';
+
   // Preselect the form from links such as /contact/?type=bid&town=Calgary
   const form = document.querySelector<HTMLFormElement>('#inquiry-form')!;
   const params = new URLSearchParams(location.search);
@@ -220,12 +225,7 @@ const yesNo = ['Yes', 'No', 'Not sure'];
   });
   show();
 
-  // TODO: connect this form to a real handler (email or CRM) once the client confirms where inquiries should go.
-  // Until then it only shows the preview message. Nothing is sent or stored.
-  // Once it is connected, show the confirmation text from the Contact page content instead.
-  const status = document.querySelector<HTMLElement>('#form-status')!;
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    status.textContent = status.dataset.message ?? '';
-  });
+  wireNetlifyForm(form);
+  // After a successful send the form resets, so show the extra questions that fit the reset choice
+  form.addEventListener('form:reset', show);
 </script>

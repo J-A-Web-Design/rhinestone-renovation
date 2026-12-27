@@ -20,9 +20,12 @@ const { eyebrow, heading, crumbs, badge, media, mediaWidth = 460, mediaGap = 80,
 const hasMedia = media ?? Astro.slots.has('media');
 // A no-wrap span keeps the last two words together, so no word is left alone on the last line.
 // Only when the pair is short, so two long words can never push the page wider than a phone.
-const tail = heading.match(/(\S+)\s+(\S+)$/);
+// From 1024px each sentence of the large line sits on its own line.
+const sentences = heading.split(/(?<=[.!?])\s+/);
+const last = sentences[sentences.length - 1];
+const tail = last.match(/(\S+)\s+(\S+)$/);
 const pair = tail && tail[1].length + tail[2].length <= 16 ? tail : null;
-const lead = pair ? heading.slice(0, pair.index).trimEnd() : heading;
+const lastLead = pair ? last.slice(0, pair.index).trimEnd() : last;
 ---
 
 <section class="on-dark bg-maroon text-white">
@@ -33,7 +36,7 @@ const lead = pair ? heading.slice(0, pair.index).trimEnd() : heading;
         <div class="lg:col-start-1 lg:row-start-1">
           <h1 class="eyebrow mt-4 text-rose lg:mt-8">{eyebrow}</h1>
           {badge && <p class="badge-light mt-4">{badge}</p>}
-          <p class="display-inner mt-4 max-w-[62rem] max-lg:!text-[min(2.65rem,10.4vw)] max-lg:!leading-[1.04]">{lead}{pair && <>{' '}<span class="join">{pair[1]} {pair[2]}</span></>}</p>
+          <p class="display-inner mt-4 max-w-[62rem] max-lg:!text-[min(2.65rem,10.4vw)] max-lg:!leading-[1.04]">{sentences.slice(0, -1).map((sentence) => <><span class="lg:block">{sentence}</span>{' '}</>)}<span class="lg:block">{lastLead}{pair && <>{' '}<span class="join">{pair[1]} {pair[2]}</span></>}</span></p>
         </div>
         <div class:list={['mt-6 w-full lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-8 lg:max-w-none', !mediaFull && 'max-w-[30rem]']}><slot name="media" /></div>
         <div class:list={['max-w-[42.5rem] space-y-4 text-[1.25rem] leading-normal lg:col-start-1 lg:row-start-2', mediaFull ? 'mt-6 lg:mt-5' : 'mt-5']}>
@@ -49,7 +52,7 @@ const lead = pair ? heading.slice(0, pair.index).trimEnd() : heading;
       <>
         <h1 class="eyebrow mt-4 text-rose lg:mt-8">{eyebrow}</h1>
         {badge && <p class="badge-light mt-4">{badge}</p>}
-        <p class="display-inner mt-4 max-w-[62rem]">{lead}{pair && <>{' '}<span class="join">{pair[1]} {pair[2]}</span></>}</p>
+        <p class="display-inner mt-4 max-w-[62rem]">{sentences.slice(0, -1).map((sentence) => <><span class="lg:block">{sentence}</span>{' '}</>)}<span class="lg:block">{lastLead}{pair && <>{' '}<span class="join">{pair[1]} {pair[2]}</span></>}</span></p>
         {Astro.slots.has('default') && (
           <div class="mt-5 max-w-[40rem] space-y-4 text-[1.25rem] leading-normal">
             <slot />

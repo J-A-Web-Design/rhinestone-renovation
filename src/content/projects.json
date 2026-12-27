@@ -55,7 +55,6 @@
   "legacy": {
     "heading": "Legacy tile portfolio",
     "text": "Rhinestone Tiling, 2018 onward.",
-    "photoLabel": "Photo to come",
     "featured": {
       "heading": "Diamond tile kitchen, living room and vanity",
       "items": [
@@ -95,7 +94,7 @@
           "caption": "Hexagon tile fireplace wall, December 2018."
         }
       ],
-      "fargo": "This kitchen, with its custom diamond backsplash, later appeared in an episode of Fargo. [EPISODE AND SCENE TIMESTAMP STILL NEEDED]"
+      "fargo": ""
     },
     "second": {
       "heading": "Gray subway tile kitchen",
@@ -105,7 +104,7 @@
             "src": "/src/assets/photos/kitchen-rhinestone-renovations-01.jpg",
             "alt": "Kitchen with white cabinets, black countertops, a stainless steel range and a dark gray glossy subway tile backsplash, next to a white-framed pantry door."
           },
-          "caption": "Glossy gray subway tile by Rhinestone Tiling, [YEAR, possibly the June 2019 glass subway basement suite, CONFIRM]."
+          "caption": "Glossy gray subway tile by Rhinestone Tiling."
         },
         {
           "photo": {
@@ -121,14 +120,6 @@
           },
           "caption": ""
         }
-      ]
-    },
-    "more": {
-      "heading": "Still to come",
-      "items": [
-        "Cork penny-round wine cellar wall, April 2021 [PHOTO]",
-        "Natural stone feature wall, March 2022 [PHOTO]",
-        "Telus Sky backsplash, April 2020 [PHOTO]"
       ]
     },
     "linkLead": "More on",

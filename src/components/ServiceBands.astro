@@ -53,9 +53,9 @@ if (service.testimonial && testimonial?.approved) bands.push({ kind: 'testimonia
 if (service.faqs.length > 0) bands.push({ kind: 'faq' });
 bands.push({ kind: 'other' });
 
-const tone = (i: number) => (i % 2 === 1 ? 'bg-cream' : 'bg-white');
+const tone = (_i: number) => 'bg-white';
 // A card that stands out from its band: white on ivory, ivory on white
-const cardTone = (i: number) => (i % 2 === 1 ? 'bg-white' : 'bg-cream');
+const cardTone = (_i: number) => 'bg-cream';
 // Two words stay together at the end of a caption so it never ends on a single word
 const tie = (text: string) => text.replace(/\s+(\S+)$/, '\u00a0$1');
 const checkColumns = (count: number) => (count % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2');

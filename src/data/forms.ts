@@ -53,3 +53,7 @@ export const bidFields: Field[] = [
   { name: 'deadline', label: 'Tender submission deadline', type: 'date' },
   { name: 'documents', label: 'Tender documents, drawings and specifications (upload)', type: 'file' },
 ];
+
+// Netlify Forms limits one submission to a few megabytes. The documentation figure is not stable,
+// so we state the lower of the figures Netlify has published (6 MB) and check it in the browser.
+export const uploadLimitNote = 'Attach up to 6 MB in total. For larger files, email them to us.';

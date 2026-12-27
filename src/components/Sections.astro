@@ -21,7 +21,7 @@ const { sections, prefix = 'section', start = 0 } = Astro.props;
 ---
 
 {sections.map((section, i) => (
-  <section aria-labelledby={`${prefix}-${i}`} class={(i + start) % 2 === 1 ? 'bg-cream' : ''}>
+  <section aria-labelledby={`${prefix}-${i}`} >
     <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
       <h2 id={`${prefix}-${i}`} class="h2">{section.heading}</h2>
       <div class="max-w-[40rem] space-y-4">

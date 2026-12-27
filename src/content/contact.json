@@ -40,10 +40,9 @@
     }
   ],
   "formHeading": "Send an enquiry",
-  "formNote": "Preview only. Entries are not sent or stored yet.",
   "button": "Send Enquiry",
-  "previewMessage": "This form is a preview. Nothing was sent or stored.",
   "confirmation": "Thanks. We have your enquiry and aim to reply within one business day.",
+  "errorMessage": "Sorry, your message did not send. Please call {phone} or email {email}.",
   "responseHeading": "Response times",
   "responseTimes": [
     {
@@ -83,5 +82,5 @@
   "includeHeading": "What to include",
   "includeText": "Share your site location, anticipated dates and the work you need quoted. For bids, include the submission deadline.",
   "callHeading": "Call or email",
-  "timeZoneNote": "[Brooke to confirm time zone wording]"
+  "timeZoneNote": ""
 }

@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<button type="button" class="flex size-11 cursor-pointer rounded-btn items-center justify-center bg-maroon text-white hover:bg-plum lg:hidden" aria-label="Open menu" aria-haspopup="dialog" data-menu-open>
+<button type="button" class="flex size-11 cursor-pointer rounded-btn items-center justify-center bg-maroon text-white hover:bg-plum min-[1100px]:hidden" aria-label="Open menu" aria-haspopup="dialog" data-menu-open>
   <Icon name="menu" size={24} />
 </button>
 
@@ -74,5 +74,5 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
     list.hidden = !list.hidden;
     accordion.setAttribute('aria-expanded', String(!list.hidden));
   });
-  matchMedia('(min-width: 64rem)').addEventListener('change', (event) => event.matches && menu.close());
+  matchMedia('(min-width: 1100px)').addEventListener('change', (event) => event.matches && menu.close());
 </script>

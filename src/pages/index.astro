@@ -42,12 +42,9 @@ const professionalService = {
   <section class="on-dark bg-maroon text-white">
     <div class="grid lg:grid-cols-2">
       <div class="relative overflow-hidden px-4 py-12 sm:px-8 lg:py-[4.5rem] lg:pr-16 lg:pl-[max(4rem,calc((100vw-90rem)/2+4rem))]">
-        <svg class="pointer-events-none absolute bottom-0 left-0 hidden h-[26rem] w-[44rem] text-white opacity-[0.12] lg:block" viewBox="0 0 704 416" fill="none" stroke="currentColor" aria-hidden="true">
-          <path d="M0 416 L260 80 L420 416 M260 80 L704 200 M420 416 L704 120 M0 330 L420 416 M260 80 L360 0" />
-        </svg>
         <div class="relative">
           <h1 class="eyebrow text-rose">{hero.eyebrow}</h1>
-          <p class="display mt-5 lg:text-[4rem]">{hero.heading.split(/(?<=\.)\s+/).map((line) => <span class="block">{line}</span>)}</p>
+          <p class="display mt-5 max-sm:!text-[min(2.5rem,10.4vw)] max-sm:!leading-[1.05] lg:!text-[clamp(2.5rem,4.5vw,4rem)] lg:!leading-[1.05]">{hero.heading.split(/(?<=\.)\s+/).map((line) => <span class="block">{line}</span>)}</p>
           <p class="mt-6 max-w-[32rem] text-[1.25rem] leading-normal">{hero.text}</p>
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href={inquiry.quote} class="btn">{hero.primaryButton} <Icon name="arrow" /></a>
@@ -70,7 +67,7 @@ const professionalService = {
     </ul>
   </section>
 
-  <section aria-labelledby="story-title" class="bg-cream">
+  <section aria-labelledby="story-title">
     <div class="wrap section grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
       <figure class="max-lg:order-2">
         <PhotoSlot photo={story.featured.photo} ratio="aspect-[16/10]" sizes="(min-width: 1024px) 50vw, 100vw" />
@@ -107,7 +104,7 @@ const professionalService = {
     </div>
   </section>
 
-  <section aria-labelledby="why-title" class="bg-cream">
+  <section aria-labelledby="why-title">
     <div class="wrap section grid gap-8 lg:grid-cols-[30.8rem_minmax(0,1fr)] lg:gap-20">
       <div>
         <p class="eyebrow text-crimson">{why.eyebrow}</p>

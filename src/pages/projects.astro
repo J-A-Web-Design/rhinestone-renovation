@@ -9,8 +9,8 @@ import { toPhotoIfPresent } from '../data/images';
 import { business, inquiry } from '../data/site';
 
 const { reference, commercial, legacy, coming } = page;
+const referenceItems = reference.items.filter((item) => toPhotoIfPresent(item.photo));
 const heroPhoto = toPhotoIfPresent(page.heroPhoto);
-const withLabel = (photo: { src?: string | null; alt?: string }) => ({ ...photo, label: legacy.photoLabel });
 const [lead, ...rest] = legacy.featured.items;
 ---
 
@@ -20,30 +20,32 @@ const [lead, ...rest] = legacy.featured.items;
     <p>{page.text}</p>
   </PageHero>
 
-  <section aria-labelledby="reference-title">
-    <div class="wrap section">
-      <h2 id="reference-title" class="sr-only">{reference.heading}</h2>
-      <ul class="grid gap-6 md:grid-cols-3">
-        {reference.items.map((item) => (
-          <Card tag="li" class="flex flex-col overflow-hidden p-0 lg:p-0">
-            <PhotoSlot photo={item.photo} rounded="rounded-none" sizes="(min-width: 768px) 33vw, 100vw" />
-            <div class="p-6">
-              <h3 class="h3-caps">{item.title}</h3>
-              <p class="mt-2">{item.text}</p>
-            </div>
-          </Card>
-        ))}
-      </ul>
-    </div>
-  </section>
+  {referenceItems.length > 0 && (
+    <section aria-labelledby="reference-title">
+      <div class="wrap section">
+        <h2 id="reference-title" class="sr-only">{reference.heading}</h2>
+        <ul class="grid gap-6 md:grid-cols-3">
+          {referenceItems.map((item) => (
+            <Card tag="li" class="flex flex-col overflow-hidden p-0 lg:p-0">
+              <PhotoSlot photo={item.photo} rounded="rounded-none" sizes="(min-width: 768px) 33vw, 100vw" />
+              <div class="p-6">
+                <h3 class="h3-caps">{item.title}</h3>
+                <p class="mt-2">{item.text}</p>
+              </div>
+            </Card>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
-  <section aria-labelledby="commercial-title" class="bg-cream">
+  <section aria-labelledby="commercial-title">
     <div class="wrap section">
       <h2 id="commercial-title" class="h2">{commercial.heading}</h2>
       <p class="mt-3 font-semibold">{commercial.note}</p>
       <ul class="mt-8 grid gap-6 lg:grid-cols-2">
         {commercial.items.map((item) => (
-          <Card tag="li" variant="white">
+          <Card tag="li">
             <h3 class="h3">{item.title}</h3>
             <p class="mt-2 max-w-[34rem]">{item.text}</p>
           </Card>
@@ -58,18 +60,18 @@ const [lead, ...rest] = legacy.featured.items;
       <p class="mt-3 font-semibold">{legacy.text}</p>
 
       <h3 class="h3-caps mt-10 lg:text-[1.75rem]">{legacy.featured.heading}</h3>
-      <div class="mt-6 grid items-start gap-8 lg:grid-cols-[2fr_1fr] lg:gap-12">
-        <figure>
-          <PhotoSlot photo={withLabel(lead.photo)} sizes="(min-width: 1024px) 48rem, 100vw" loading="eager" />
+      <div class:list={['mt-6 grid items-start gap-8 lg:gap-12', legacy.featured.fargo && 'lg:grid-cols-[2fr_1fr]']}>
+        <figure class="max-w-[48rem]">
+          <PhotoSlot photo={lead.photo} sizes="(min-width: 1024px) 48rem, 100vw" loading="eager" />
           <figcaption class="caption">{lead.caption}</figcaption>
         </figure>
-        <p class="quote text-[1.5rem] leading-[1.4]">{legacy.featured.fargo}</p>
+        {legacy.featured.fargo && <p class="quote text-[1.5rem] leading-[1.4]">{legacy.featured.fargo}</p>}
       </div>
       <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {rest.map((item) => (
           <li>
             <figure>
-              <PhotoSlot photo={withLabel(item.photo)} sizes="(min-width: 1024px) 22vw, 100vw" />
+              <PhotoSlot photo={item.photo} sizes="(min-width: 1024px) 22vw, 100vw" />
               <figcaption class="caption">{item.caption}</figcaption>
             </figure>
           </li>
@@ -81,20 +83,8 @@ const [lead, ...rest] = legacy.featured.items;
         {legacy.second.items.map((item) => (
           <li>
             <figure>
-              <PhotoSlot photo={withLabel(item.photo)} sizes="(min-width: 640px) 30vw, 100vw" />
+              <PhotoSlot photo={item.photo} sizes="(min-width: 640px) 30vw, 100vw" />
               {item.caption && <figcaption class="caption">{item.caption}</figcaption>}
-            </figure>
-          </li>
-        ))}
-      </ul>
-
-      <h3 class="h3-caps mt-14 lg:text-[1.75rem]">{legacy.more.heading}</h3>
-      <ul class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {legacy.more.items.map((caption) => (
-          <li>
-            <figure>
-              <PhotoSlot label={legacy.photoLabel} />
-              <figcaption class="caption">{caption}</figcaption>
             </figure>
           </li>
         ))}

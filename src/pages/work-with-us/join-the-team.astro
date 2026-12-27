@@ -13,7 +13,7 @@ import { teamFields } from '../../data/forms';
     {page.intro.map((paragraph) => <p>{paragraph}</p>)}
   </PageHero>
 
-  <section aria-label="At a glance" class="border-b border-rule bg-cream">
+  <section aria-label="At a glance" class="border-b border-rule">
     <ul class="wrap grid gap-3 py-6 font-semibold sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
       {page.facts.map((fact) => <li>{fact}</li>)}
     </ul>
@@ -21,7 +21,7 @@ import { teamFields } from '../../data/forms';
 
   <Sections sections={page.sections} prefix="team" />
 
-  <section aria-labelledby="apply-title" class="bg-cream">
+  <section aria-labelledby="apply-title">
     <div class="wrap section grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <div class="space-y-4">
         <h2 id="apply-title" class="h2">{page.apply.heading}</h2>
