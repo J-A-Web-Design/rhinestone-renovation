@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Recommendations",
+  "heading": "Trusted by clients and contractors",
+  "intro": "From a general contractor and a tile customer.",
+  "note": "These recommendations relate to Brooke's earlier work and the legacy Rhinestone Tiling business.",
+  "tom": {
+    "approved": true,
+    "quote": "Brooke is a detail oriented lateral thinker. If you are looking for a team member to bring their best to the table in even the most difficult time, She will be the asset you are looking for. Enjoyed working with her in the past.",
+    "name": "Tom Lecerf",
+    "role": "Business Owner, Quest Construction and Management Ltd.",
+    "source": "LinkedIn recommendation, June 2024"
+  },
+  "donna": {
+    "approved": true,
+    "service": "Tile work replacement",
+    "attributes": ["Responsiveness", "Punctuality", "Quality", "Professionalism", "Value"],
+    "name": "Donna",
+    "source": "Google review, Rhinestone Tiling customer"
+  }
+}

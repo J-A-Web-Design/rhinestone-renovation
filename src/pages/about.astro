@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import IconTile from '../components/IconTile.astro';
 import Card from '../components/Card.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
+import Reviews from '../components/Reviews.astro';
 import { about } from '../data/content';
 import { toPhotoIfPresent } from '../data/images';
 import { business, inquiry } from '../data/site';
@@ -115,4 +116,6 @@ const storyHasPhoto = Boolean(toPhotoIfPresent(story.photo));
       </ul>
     </div>
   </section>
+
+  <Reviews />
 </PageLayout>

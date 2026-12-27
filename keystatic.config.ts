@@ -522,34 +522,36 @@ export default config({
           { label: 'Why teams call Rhinestone' },
         ),
         faqHeading: text('Heading above questions'),
-        testimonials: fields.object(
+      },
+    }),
+    reviews: singleton({
+      label: 'Reviews and recommendations',
+      path: 'src/content/reviews',
+      format: { data: 'json' },
+      schema: {
+        eyebrow: text('Small label above the heading'),
+        heading: text('Heading'),
+        intro: text('Line under the heading (shown only when both cards show)'),
+        note: long('Line under the cards'),
+        tom: fields.object(
           {
-            note: long('Line under both recommendations'),
-            tom: fields.object(
-              {
-                approved: fields.checkbox({ label: 'Permission confirmed (the recommendation shows on the site only when this is ticked)' }),
-                heading: text('Heading'),
-                quote: long('Words'),
-                name: text('Name'),
-                role: text('Role and company'),
-                source: text('Where it was given'),
-              },
-              { label: 'Tom' },
-            ),
-            donna: fields.object(
-              {
-                approved: fields.checkbox({ label: 'Permission confirmed (the review shows on the site only when this is ticked)' }),
-                heading: text('Heading'),
-                name: text('Name'),
-                role: text('Role'),
-                source: text('Where it was given'),
-                service: text('Service on the review'),
-                attributes: list('Attributes on the review', 'Attribute'),
-              },
-              { label: 'Donna' },
-            ),
+            approved: fields.checkbox({ label: 'Permission confirmed (untick to hide this card everywhere)', defaultValue: true }),
+            quote: long('Words, exactly as given'),
+            name: text('Name'),
+            role: text('Role and company'),
+            source: text('Where it was given'),
           },
-          { label: 'Client recommendations' },
+          { label: 'Tom (no stars: not a rated review)' },
+        ),
+        donna: fields.object(
+          {
+            approved: fields.checkbox({ label: 'Permission confirmed (untick to hide this card everywhere)', defaultValue: true }),
+            service: text('Job named on the review'),
+            attributes: list('Attributes listed on the review', 'Attribute'),
+            name: text('Name'),
+            source: text('Where it was given'),
+          },
+          { label: 'Donna (five stars, no quote)' },
         ),
       },
     }),

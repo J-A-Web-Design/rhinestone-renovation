@@ -1,0 +1,73 @@
+---
+// Client recommendations. One component, one data file (src/content/reviews.json, edited in /keystatic).
+// show: which cards to use. Both cards sit side by side; a single card keeps a readable width and never leaves an empty column.
+// A card stays hidden until "Permission confirmed" is ticked for it in Keystatic.
+import Card from './Card.astro';
+import Icon from './Icon.astro';
+import reviews from '../content/reviews.json';
+
+interface Props {
+  show?: ('tom' | 'donna')[];
+  /** Service page bands use their own side padding and heading size */
+  band?: boolean;
+  id?: string;
+}
+const { show = ['tom', 'donna'], band = false, id = 'reviews-title' } = Astro.props;
+const { tom, donna } = reviews;
+const cards = show.filter((who) => (who === 'tom' ? tom.approved : donna.approved));
+const both = cards.length > 1;
+---
+
+{cards.length > 0 && (
+  <section aria-labelledby={id}>
+    <div class:list={[band ? 'band-wrap band' : 'wrap section']}>
+      <p class="eyebrow text-crimson">{reviews.eyebrow}</p>
+      <h2 id={id} class:list={['mt-3', band ? 'h2-band' : 'h2']}>{reviews.heading}</h2>
+      {both && <p class="mt-4 max-w-[40rem]">{reviews.intro}</p>}
+      <ul class:list={['mt-8 grid gap-6 lg:mt-10', both ? 'md:grid-cols-2' : 'max-w-[44rem]']}>
+        {cards.map((who) => (
+          <Card tag="li" class="flex flex-col">
+            <figure class="flex h-full flex-col">
+              {who === 'donna' && (
+                <div>
+                  <p class="flex items-center gap-1 text-crimson" role="img" aria-label="5 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map(() => (
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5L9 8.9z" /></svg>
+                    ))}
+                  </p>
+                  <p class="mt-4 text-[1.25rem] font-semibold">{donna.service}</p>
+                  <ul class="mt-3 space-y-2">
+                    {donna.attributes.map((attribute) => (
+                      <li class="flex items-start gap-3">
+                        <Icon name="check" size={24} class="mt-px flex-none text-maroon" />
+                        <span>{attribute}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {who === 'tom' && (
+                <blockquote class="quote text-[1.375rem] leading-[1.45]"><p>{tom.quote}</p></blockquote>
+              )}
+              <figcaption class="mt-auto pt-6">
+                {who === 'tom' ? (
+                  <>
+                    <span class="block font-semibold">{tom.name}</span>
+                    <span class="block">{tom.role}</span>
+                    <span class="block">{tom.source}</span>
+                  </>
+                ) : (
+                  <>
+                    <span class="block font-semibold">{donna.name}</span>
+                    <span class="block">{donna.source}</span>
+                  </>
+                )}
+              </figcaption>
+            </figure>
+          </Card>
+        ))}
+      </ul>
+      <p class="mt-6 max-w-[40rem]">{reviews.note}</p>
+    </div>
+  </section>
+)}
