@@ -14,14 +14,12 @@ interface Section {
 interface Props {
   sections: Section[];
   prefix?: string;
-  // 1 starts with a cream band, so the sections after a white hero alternate the other way
-  start?: 0 | 1;
 }
-const { sections, prefix = 'section', start = 0 } = Astro.props;
+const { sections, prefix = 'section' } = Astro.props;
 ---
 
 {sections.map((section, i) => (
-  <section aria-labelledby={`${prefix}-${i}`} >
+  <section aria-labelledby={`${prefix}-${i}`}>
     <div class="wrap section grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
       <h2 id={`${prefix}-${i}`} class="h2">{section.heading}</h2>
       <div class="max-w-[40rem] space-y-4">
@@ -32,9 +30,9 @@ const { sections, prefix = 'section', start = 0 } = Astro.props;
           </ul>
         )}
         {section.items.length > 0 && section.itemsStyle === 'steps' && (
-          <ol class="border-t border-rule">
+          <ol class="space-y-4">
             {section.items.map((item) => (
-              <li class="flex items-start gap-3 border-b border-rule py-4">
+              <li class="card flex items-start gap-3 !p-5">
                 <Icon name="arrow" class="mt-1 flex-none text-crimson" />
                 <div>
                   <h3 class="h3">{item.title}</h3>
@@ -45,9 +43,9 @@ const { sections, prefix = 'section', start = 0 } = Astro.props;
           </ol>
         )}
         {section.items.length > 0 && section.itemsStyle !== 'steps' && (
-          <dl class="border-t border-rule">
+          <dl class="space-y-4">
             {section.items.map((item) => (
-              <div class="border-b border-rule py-4">
+              <div class="card !p-5">
                 <dt class="font-bold">{item.title}</dt>
                 <dd class="mt-1">{item.text}</dd>
               </div>

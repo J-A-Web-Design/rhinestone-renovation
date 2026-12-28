@@ -59,7 +59,7 @@ const professionalService = {
   <section aria-label="Why choose Rhinestone">
     <ul class="wrap grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:py-10">
       {hero.badges.map((badge, i) => (
-        <li class="flex items-start gap-4 lg:px-8 lg:first:pl-0 lg:last:pr-0 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-rule">
+        <li class="flex items-start gap-4 lg:px-8 lg:first:pl-0 lg:last:pr-0">
           <Icon name={trustIcons[i % trustIcons.length]} size={32} class="mt-0.5 flex-none text-maroon" />
           <span>{badge}</span>
         </li>

@@ -8,9 +8,9 @@ interface Props {
 }
 const { icons = false } = Astro.props;
 ---
-<div class="divide-y divide-rule">
+<div class="space-y-4">
   {shared.why.points.map((point) => (
-    <div class:list={['py-6 first:pt-0 last:pb-0', icons && 'flex items-start gap-5']}>
+    <div class:list={['card', icons && 'flex items-start gap-5']}>
       {icons && <IconTile name={point.icon} size={44} />}
       <div class:list={[icons && 'min-w-0 flex-1']}>
         <h3 class="h3">{point.title}</h3>

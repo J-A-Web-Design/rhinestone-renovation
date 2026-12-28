@@ -54,9 +54,9 @@ if (service.testimonial && reviews[service.testimonial].approved) bands.push({ k
 if (service.faqs.length > 0) bands.push({ kind: 'faq' });
 bands.push({ kind: 'other' });
 
-const tone = (_i: number) => 'bg-white';
+const tone = (_i: number) => '';
 // A card that stands out from its band: white on ivory, ivory on white
-const cardTone = (_i: number) => 'bg-cream';
+const cardTone = (_i: number) => '';
 // Two words stay together at the end of a caption so it never ends on a single word
 const tie = (text: string) => text.replace(/\s+(\S+)$/, '\u00a0$1');
 const checkColumns = (count: number) => (count % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2');
@@ -91,7 +91,7 @@ const head = 'mt-7 lg:mt-10';
             {s.layout === 'audience' && (
               <ul class:list={[head, 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4']}>
                 {s.bullets.map((item, n) => (
-                  <li class:list={['flex items-center gap-4 rounded-lg border border-blush p-6 sm:flex-col sm:items-start', cardTone(i)]}>
+                  <li class:list={['flex items-center gap-4 surface p-6 sm:flex-col sm:items-start', cardTone(i)]}>
                     <IconTile name={s.icons[n] ?? 'building-2'} size={44} iconSize={22} />
                     <p class="text-[1.25rem] font-semibold leading-[1.3]">{item}</p>
                   </li>
@@ -104,7 +104,7 @@ const head = 'mt-7 lg:mt-10';
                 {s.paragraphs.length > 0 && <div class="mt-4 max-w-[45rem] space-y-4">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
                 <ul class:list={[head, 'grid gap-4 md:grid-cols-2 lg:grid-cols-3']}>
                   {s.items.map((item) => (
-                    <li class:list={['rounded-lg border border-blush p-6', cardTone(i)]}>
+                    <li class:list={['surface p-6', cardTone(i)]}>
                       <div class="flex items-center gap-3">
                         {item.icon && <IconTile name={item.icon} size={44} iconSize={22} />}
                         <h3 class="min-w-0 flex-1 text-[1.25rem] font-semibold leading-[1.3]">{item.title}</h3>
@@ -124,7 +124,7 @@ const head = 'mt-7 lg:mt-10';
                   {s.items.map((item, n) => (
                     <>
                       {n > 0 && <li aria-hidden="true" class="flex justify-center text-maroon"><Icon name="arrow-down" size={28} /></li>}
-                      <li class:list={['grid gap-2 rounded-lg border border-blush p-6 md:grid-cols-[17.5rem_minmax(0,1fr)] md:gap-8', cardTone(i)]}>
+                      <li class:list={['grid gap-2 surface p-6 md:grid-cols-[17.5rem_minmax(0,1fr)] md:gap-8', cardTone(i)]}>
                         <h3 class="h3">{item.title}</h3>
                         <p>{item.text}</p>
                       </li>
@@ -142,7 +142,7 @@ const head = 'mt-7 lg:mt-10';
                   {s.note && <p>{s.note}</p>}
                 </div>
                 {s.aside.items.length > 0 && (
-                  <div class:list={['self-start rounded-lg border border-blush p-6 lg:p-8', cardTone(i)]}>
+                  <div class:list={['self-start surface p-6 lg:p-8', cardTone(i)]}>
                     <h3 class="h3">{s.aside.heading}</h3>
                     <ul class="mt-4 space-y-2">
                       {s.aside.items.map((item) => (
@@ -157,7 +157,7 @@ const head = 'mt-7 lg:mt-10';
             {s.layout === 'panels-by-paragraph' && (
               <div class:list={[head, 'grid gap-6 lg:grid-cols-2']}>
                 {s.paragraphs.map((p, n) => (
-                  <div class:list={['rounded-lg p-6 lg:p-10', n % 2 === 0 ? cardTone(i) + ' border border-blush' : 'on-dark bg-plum text-white']}>
+                  <div class:list={['rounded-lg p-6 lg:p-10', n % 2 === 0 ? 'surface' : 'on-dark bg-plum text-white']}>
                     <p>{p}</p>
                   </div>
                 ))}
@@ -196,7 +196,7 @@ const head = 'mt-7 lg:mt-10';
             {band.sections.map((s, n) => {
               const dark = band.sections.length === 1 || n % 2 === 1;
               return (
-                <div class:list={['rounded-lg', band.sections.length === 1 ? 'px-6 py-7 lg:p-12' : 'p-6 lg:p-10', dark ? 'on-dark bg-plum text-white' : cardTone(i) + ' border border-blush']}>
+                <div class:list={['rounded-lg', band.sections.length === 1 ? 'px-6 py-7 lg:p-12' : 'p-6 lg:p-10', dark ? 'on-dark bg-plum text-white' : cardTone(i) + ' surface']}>
                   <h2 class="font-display text-[2rem] font-semibold uppercase leading-[1.1] lg:text-[2.25rem]">{s.heading}</h2>
                   {s.highlight && <p class="mt-4 font-display text-[3rem] font-semibold leading-none text-rose lg:text-[4rem]">{s.highlight}</p>}
                   {s.paragraphs.length > 0 && <div class="mt-4 space-y-4">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
@@ -221,7 +221,7 @@ const head = 'mt-7 lg:mt-10';
         <div class="band-wrap band">
           <div class:list={['grid items-stretch gap-6', band.sections.length === 2 && 'md:grid-cols-2', band.sections.length >= 3 && 'lg:grid-cols-3']}>
             {band.sections.map((s) => (
-              <div class:list={['rounded-lg border border-blush p-6 lg:p-8', cardTone(i)]}>
+              <div class:list={['surface p-6 lg:p-8', cardTone(i)]}>
                 <h2 class="font-display text-[1.75rem] font-semibold uppercase leading-[1.1] lg:text-[2rem]">{s.heading}</h2>
                 {s.paragraphs.length > 0 && <div class="mt-4 space-y-4">{s.paragraphs.map((p) => <p>{p}</p>)}</div>}
                 {s.aside.items.length > 0 && (
@@ -257,7 +257,7 @@ const head = 'mt-7 lg:mt-10';
                         <Icon name="arrow" size={28} class="hidden lg:block" />
                       </li>
                     )}
-                    <li class:list={['flex-1 self-stretch rounded-lg border border-blush p-6', cardTone(i)]}>
+                    <li class:list={['flex-1 self-stretch surface p-6', cardTone(i)]}>
                       <h3 class="h3">{item.title}</h3>
                       <p class="mt-2">{item.text}</p>
                     </li>
@@ -298,7 +298,7 @@ const head = 'mt-7 lg:mt-10';
           <h2 id={`band-${i}`} class="h2-band">{shared.faqHeading}</h2>
           <dl class:list={[head, 'grid gap-4 md:grid-cols-2', service.faqs.length === 3 && 'lg:grid-cols-3']}>
             {service.faqs.map((item) => (
-              <div class:list={['rounded-lg border border-blush p-6', cardTone(i)]}>
+              <div class:list={['surface p-6', cardTone(i)]}>
                 <dt class="text-[1.25rem] font-semibold leading-[1.3]">{item.question}</dt>
                 <dd class="mt-3">{item.answer}</dd>
               </div>
@@ -314,7 +314,7 @@ const head = 'mt-7 lg:mt-10';
           <h2 id={`band-${i}`} class="h2-band">Our other services</h2>
           <ul class:list={[head, 'grid gap-4 md:grid-cols-3']}>
             {others.map((item) => (
-              <li class:list={['rounded-lg border border-blush p-6', cardTone(i)]}>
+              <li class:list={['surface p-6', cardTone(i)]}>
                 <div class="flex items-center gap-3">
                   <IconTile name={item.icon} size={44} iconSize={22} />
                   <h3 class="min-w-0 flex-1 text-[1.25rem] font-semibold leading-[1.3]"><a href={item.href} class="link flex min-h-11 items-center">{item.name}</a></h3>
@@ -323,7 +323,7 @@ const head = 'mt-7 lg:mt-10';
               </li>
             ))}
           </ul>
-          <div class:list={['mt-8 rounded-lg px-6 py-3 lg:mt-10', cardTone(i)]}>
+          <div class:list={['mt-8 surface px-6 py-3 lg:mt-10', cardTone(i)]}>
             <h3 class="sr-only">Where we work</h3>
             <ul class="flex flex-wrap items-center gap-x-5 lg:gap-x-6">
               <li class="font-bold" aria-hidden="true">Where we work</li>

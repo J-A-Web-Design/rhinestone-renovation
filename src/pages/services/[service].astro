@@ -22,6 +22,8 @@ const upcoming = service.status === 'upcoming';
 const others = services.filter((item) => item.slug !== service.slug);
 const action = upcoming ? inquiry.safety : inquiry.quote;
 const heroPhoto = toPhotoIfPresent(service.heroPhoto);
+// These two pages have more card bands, so starting on blush puts most of the cards on blush
+const flip = ['quality-control', 'renovations'].includes(service.slug);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -38,6 +40,7 @@ const schema = {
   title={service.seo.title}
   description={service.seo.description}
   schema={[schema]}
+  flip={flip}
   ctaProps={{ buttons: [{ label: service.ctaButton, href: action }, { label: 'Work With Us', href: inquiry.work }] }}
 >
   <PageHero eyebrow={service.eyebrow} heading={service.heading} badge={service.badge} crumbs={[{ label: 'Services', href: '/services/' }, { label: service.name }]} media={!!heroPhoto} mediaWidth={600} mediaGap={64} mediaFull>

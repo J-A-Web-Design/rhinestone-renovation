@@ -8,7 +8,8 @@
   --color-crimson: #ad1f4a;
   --color-crimson-deep: #821536;
   --color-plum: #2e1f2e;
-  --color-cream: #f5f1e6;
+  /* Very pale blush: the alternate section background */
+  --color-tint: #faf3f6;
   --color-rose: #d98ba9;
   --color-blush: #e8dee3;
   --color-mist: #ebebeb;
@@ -20,6 +21,7 @@
   --color-field: #7a6678;
   /* One radius for every solid button. Cards use rounded-lg (8px). */
   --radius-btn: 6px;
+  --shadow-card: 0 8px 24px rgb(46 31 46 / 0.1);
 }
 
 @theme inline {
@@ -40,6 +42,14 @@
 }
 
 @layer components {
+  /* One section style: light sections alternate white and blush down the page.
+     Counting only the sections that are on the page means a hidden section can never leave two of the same shade together.
+     The hero and the closing call to action are dark (.on-dark) and keep their own colour. */
+  main > section:not(.on-dark) { background-color: var(--color-white); }
+  main > section:not(.on-dark):nth-child(even) { background-color: var(--color-tint); }
+  main.tones-flip > section:not(.on-dark) { background-color: var(--color-tint); }
+  main.tones-flip > section:not(.on-dark):nth-child(even) { background-color: var(--color-white); }
+
   .wrap { @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-16; }
   .section { @apply py-12 lg:py-[5.5rem]; }
   /* Service page bands: 48px top and bottom on phones, 72px on desktop, 120px side padding on wide screens */
@@ -75,7 +85,7 @@
   .btn-card:hover, .btn-card:focus-visible { background-color: var(--color-crimson-deep); }
   .btn-card:focus-visible { outline: 3px solid var(--color-plum); outline-offset: 2px; }
   .btn-light { @apply bg-white text-maroon; }
-  .btn-light:hover { background-color: var(--color-cream); }
+  .btn-light:hover { background-color: var(--color-tint); }
 
   .link { @apply font-semibold text-crimson underline underline-offset-4 decoration-1; }
   .link:hover { @apply decoration-2; }
@@ -89,10 +99,18 @@
   /* Quotes, pull quotes and taglines: Alice, the only use of this face */
   .quote { @apply font-quote font-normal text-maroon; }
 
-  /* Cards: soft 8px corners, no border, no shadow */
-  .card { @apply rounded-lg p-6 lg:p-8; }
-  .card-ivory { @apply bg-cream text-plum; }
-  .card-white { @apply bg-white text-plum; }
+  /* One card: white, 8px corners, soft plum-tinted shadow. No border. */
+  .surface, .card { @apply rounded-lg bg-white text-plum; box-shadow: var(--shadow-card); }
+  .card { @apply p-6 lg:p-8; }
+  .card-ivory, .card-white { @apply bg-white text-plum; }
+  /* Clickable cards only: lift on hover, ring on keyboard focus. The link inside covers the whole card. */
+  .card-link { position: relative; }
+  .card-link a.card-cover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .card-link:focus-within { outline: 3px solid var(--color-crimson); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-link { transition: translate 0.15s ease, box-shadow 0.15s ease; }
+    .card-link:hover { translate: 0 -4px; box-shadow: 0 14px 32px rgb(46 31 46 / 0.16); }
+  }
   .card-rose { @apply bg-rose text-plum; }
   .card-plum { @apply bg-plum text-white; }
   .badge-light { @apply inline-flex items-center bg-white px-3 py-1.5 font-semibold text-maroon; }

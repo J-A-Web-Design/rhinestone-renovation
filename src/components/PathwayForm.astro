@@ -21,7 +21,7 @@ const hasFile = fields.some((item) => item.type === 'file');
 const error = contact.errorMessage.replace('{phone}', business.phone).replace('{email}', business.email);
 ---
 
-<form id={id} name={id} method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" enctype={hasFile ? 'multipart/form-data' : undefined} class="scroll-mt-24 border border-rule bg-cream p-6 lg:p-9" data-pathway-form>
+<form id={id} name={id} method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" enctype={hasFile ? 'multipart/form-data' : undefined} class="surface scroll-mt-24 p-6 lg:p-9" data-pathway-form>
   <input type="hidden" name="form-name" value={id} />
   <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   <h2 class="h3-caps lg:text-[2rem]">{heading}</h2>

@@ -20,9 +20,9 @@ import { inquiry } from '../../data/site';
     <div class="wrap section">
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {townList.map((town) => (
-          <Card tag="li">
+          <Card tag="li" class="card-link">
             <h2 class="h3-caps lg:text-[2rem]">{town.name}</h2>
-            <a href={town.href} class="link mt-3 flex min-h-11 items-center">{fill(page.cardLink, { town: town.name })}</a>
+            <a href={town.href} class="link card-cover mt-3 flex min-h-11 items-center">{fill(page.cardLink, { town: town.name })}</a>
           </Card>
         ))}
       </ul>

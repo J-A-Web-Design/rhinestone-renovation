@@ -65,7 +65,7 @@ const storyHasPhoto = Boolean(toPhotoIfPresent(story.photo));
     </div>
   </section>
 
-  <section aria-labelledby="founder-title" class="border-t border-line">
+  <section aria-labelledby="founder-title">
     <div class="wrap grid gap-9 py-14 lg:grid-cols-[31.2rem_1fr] lg:gap-16 lg:py-14">
       <PhotoSlot photo={founder.portrait} tone="dark" ratio="aspect-[360/450]" class="max-w-[22.5rem] lg:self-center" sizes="(min-width: 1024px) 360px, 100vw" />
       <div class="lg:self-center">
@@ -91,7 +91,7 @@ const storyHasPhoto = Boolean(toPhotoIfPresent(story.photo));
           </li>
         ))}
       </ul>
-      <ul class="mt-5 grid gap-3 rounded-lg bg-white px-6 py-5 font-bold leading-[1.45] text-plum lg:mt-6 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-3 lg:px-7 lg:py-6">
+      <ul class="surface mt-5 grid gap-3 px-6 py-5 font-bold leading-[1.45] text-plum lg:mt-6 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-3 lg:px-7 lg:py-6">
         {credentials.details.map((item) => (
           <li class="flex items-start gap-3">
             <Icon name={item.icon} size={24} class="mt-px flex-none text-maroon" />
@@ -102,12 +102,12 @@ const storyHasPhoto = Boolean(toPhotoIfPresent(story.photo));
     </div>
   </section>
 
-  <section aria-labelledby="pillars-title" class="border-t border-line">
+  <section aria-labelledby="pillars-title">
     <div class="wrap py-[3.25rem]">
       <h2 id="pillars-title" class="h2">{pillars.heading}</h2>
       <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4 lg:gap-6">
         {pillars.items.map((item) => (
-          <Card tag="li" class="border border-line-soft !p-5 leading-[1.35] lg:!p-7">
+          <Card tag="li" class="!p-5 leading-[1.35] lg:!p-7">
             <h3 class="card-title !leading-[1.35] !text-[1.75rem] lg:!text-[1.875rem]">{item.title}</h3>
             <p class="mt-2 font-bold text-crimson">{item.subtitle}</p>
             <p class="mt-3">{item.text}</p>

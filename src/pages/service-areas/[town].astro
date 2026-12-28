@@ -42,7 +42,7 @@ const heroPhoto = toPhotoIfPresent(entry.heroPhoto);
       <h2 id="do-title" class="h2-band">{say(t.servicesHeading)}</h2>
       <ul class="mt-7 grid gap-6 md:grid-cols-2 lg:mt-10">
         {services.map((service) => (
-          <li class="flex flex-col rounded-lg border border-blush bg-white p-6">
+          <li class="card flex flex-col !p-6">
             <div class="flex items-start gap-4">
               <IconTile name={service.icon} size={44} iconSize={22} />
               <h3 class="h3-caps min-w-0 flex-1">{service.name}</h3>
@@ -72,9 +72,9 @@ const heroPhoto = toPhotoIfPresent(entry.heroPhoto);
   <section aria-labelledby="why-title">
     <div class="wrap band">
       <h2 id="why-title" class="h2-band">{say(t.whyHeading)}</h2>
-      <ul class="mt-7 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:mt-10">
+      <ul class="mt-7 grid gap-6 md:grid-cols-2 lg:mt-10">
         {shared.why.points.map((point) => (
-          <li class="flex items-start gap-4">
+          <li class="card flex items-start gap-4 !p-6">
             <IconTile name={point.icon} size={44} iconSize={22} />
             <div class="min-w-0 flex-1">
               <h3 class="text-[1.25rem] font-semibold leading-[1.3]">{point.title}</h3>
@@ -91,13 +91,13 @@ const heroPhoto = toPhotoIfPresent(entry.heroPhoto);
       <h2 id="faq-title" class="h2-band">{shared.faqHeading}</h2>
       <dl class="mt-7 grid gap-6 md:grid-cols-3 lg:mt-10">
         {faqs.map((item) => (
-          <div class="rounded-lg border border-blush bg-cream p-6">
+          <div class="card !p-6">
             <dt class="text-[1.25rem] font-semibold leading-[1.3]">{item.question}</dt>
             <dd class="mt-2 [text-wrap:pretty]">{item.answer}</dd>
           </div>
         ))}
       </dl>
-      <nav aria-label={t.nearbyHeading} class="mt-8 flex flex-col gap-x-6 gap-y-1 rounded-lg bg-cream px-6 py-5 md:flex-row md:flex-wrap md:items-center">
+      <nav aria-label={t.nearbyHeading} class="surface mt-8 flex flex-col gap-x-6 gap-y-1 px-6 py-5 md:flex-row md:flex-wrap md:items-center">
         <p class="font-semibold text-maroon">{t.nearbyHeading}</p>
         <ul class="flex flex-wrap gap-x-6">
           {nearby.map((town) => <li><a href={town.href} class="link flex min-h-11 items-center">{town.name}</a></li>)}

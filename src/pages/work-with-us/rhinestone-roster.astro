@@ -12,7 +12,7 @@ const [intro, ...rest] = page.sections;
 <PageLayout title={page.seo.title} description={page.seo.description} ctaProps={{ heading: 'Prefer to talk first?', text: 'Call or email Brooke, or send us a message.', buttons: [{ label: 'Contact Us', href: '/contact/' }] }}>
   <PageHero eyebrow={page.eyebrow} heading={page.heading} crumbs={[{ label: 'Work With Us', href: '/work-with-us/' }, { label: 'Rhinestone Roster' }]} />
 
-  <section aria-label="At a glance" class="border-b border-rule">
+  <section aria-label="At a glance">
     <ul class="wrap grid gap-3 py-6 font-semibold lg:grid-cols-2 lg:gap-8">
       {page.facts.map((fact) => <li>{fact}</li>)}
     </ul>

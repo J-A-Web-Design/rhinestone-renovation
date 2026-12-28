@@ -11,15 +11,17 @@ interface Props {
   noindex?: boolean;
   schema?: object[];
   cta?: boolean;
+  // Starts the light sections on blush instead of white, so the card sections land on blush
+  flip?: boolean;
   ctaProps?: { large?: boolean; heading?: string; text?: string; buttons?: { label: string; href: string }[] };
 }
 
-const { cta = true, ctaProps = {}, ...meta } = Astro.props;
+const { cta = true, ctaProps = {}, flip = false, ...meta } = Astro.props;
 ---
 
 <BaseLayout {...meta}>
   <Header />
-  <main id="main">
+  <main id="main" class:list={[flip && 'tones-flip']}>
     <slot />
     {cta && <Cta {...ctaProps} />}
   </main>

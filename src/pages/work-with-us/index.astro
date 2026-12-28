@@ -11,7 +11,7 @@ import { workWithUs as page } from '../../data/content';
     <div class="wrap section">
       <ul class="grid gap-5 md:grid-cols-2">
         {page.cards.map((card) => (
-          <li class="border border-rule bg-cream p-6 lg:p-8">
+          <li class="card">
             <h2 class="h3-caps lg:text-[2rem]">{card.title}</h2>
             <p class="mt-3 max-w-[30rem]">{card.text}</p>
             <a href={card.href} class="link mt-3 flex min-h-11 items-center">{card.link}</a>

@@ -3,17 +3,16 @@ import { shared } from '../data/content';
 
 interface Props {
   items: { question: string; answer: string }[];
-  bg?: string;
 }
-const { items, bg } = Astro.props;
+const { items } = Astro.props;
 ---
 
-<section aria-labelledby="faq-title" class:list={[bg ?? 'border-t border-rule']}>
+<section aria-labelledby="faq-title">
   <div class="wrap section">
     <h2 id="faq-title" class="h2">{shared.faqHeading}</h2>
-    <dl class="mt-8 max-w-[52rem]">
+    <dl class="mt-8 max-w-[52rem] space-y-4">
       {items.map((item) => (
-        <div class="border-b border-rule py-5 first:pt-0 last:border-b-0">
+        <div class="card !p-5">
           <dt class="font-bold">{item.question}</dt>
           <dd class="mt-1">{item.answer}</dd>
         </div>

@@ -57,22 +57,24 @@ const heroPhoto = toPhotoIfPresent(page.heroPhoto);
   <section aria-labelledby="fit-title">
     <div class="wrap section">
       <h2 id="fit-title" class="h2">{page.fit.heading}</h2>
-      <table class="mt-8 w-full max-w-[56rem] border-collapse text-left">
+      <div class="surface mt-8 max-w-[56rem] overflow-x-auto p-6 lg:p-8">
+      <table class="w-full border-collapse text-left">
         <thead>
-          <tr class="border-b border-plum">
+          <tr>
             <th scope="col" class="py-3 pr-6 font-semibold">{page.fit.youAre}</th>
             <th scope="col" class="py-3 font-semibold">{page.fit.startWith}</th>
           </tr>
         </thead>
         <tbody>
           {page.fit.rows.map((row) => (
-            <tr class="border-b border-rule align-top">
+            <tr class="align-top">
               <th scope="row" class="py-4 pr-6 font-normal">{row.who}</th>
               <td class="py-4">{row.start}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   </section>
 </PageLayout>

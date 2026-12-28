@@ -10,9 +10,9 @@ import { faq as page } from '../../data/content';
 
   <section aria-label="Questions">
     <div class="wrap section">
-      <dl class="max-w-[52rem]">
+      <dl class="max-w-[52rem] space-y-4">
         {page.items.map((item) => (
-          <div class="border-b border-rule py-5 first:pt-0 last:border-b-0">
+          <div class="card !p-5 lg:!p-6">
             <dt class="h3">{item.question}</dt>
             <dd class="mt-2">{item.answer}</dd>
           </div>
@@ -24,9 +24,9 @@ import { faq as page } from '../../data/content';
   <section aria-labelledby="quote-title">
     <div class="wrap section">
       <h2 id="quote-title" class="h2">{page.quote.heading}</h2>
-      <ol class="mt-8 grid gap-0 border-t border-rule md:grid-cols-2 lg:grid-cols-4">
+      <ol class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {page.quote.steps.map((step, i) => (
-          <li class="flex items-start gap-3 border-b border-rule py-5 lg:pr-4">
+          <li class="card flex items-start gap-3 !p-5">
             <Icon name="arrow" class="mt-1 flex-none text-crimson" />
             <p>{step}</p>
           </li>
